@@ -1,0 +1,644 @@
+.charsheet {
+  --ns-paper: #ece9e2;
+  --ns-panel: #f6f4ef;
+  --ns-panel-2: #e6e1d8;
+  --ns-ink: #1f1f1f;
+  --ns-line: #57534e;
+  --ns-line-soft: #8e887f;
+  --ns-accent: #2f8f78;
+  --ns-rust: #8a6a32;
+  --ns-warning-1: #1a1a1a;
+  --ns-warning-2: #d6a11d;
+  --ns-shadow: rgba(0, 0, 0, 0.18);
+
+  box-sizing: border-box;
+  min-width: 860px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.28), rgba(0,0,0,.03)),
+    radial-gradient(circle at top left, rgba(255,255,255,.4), transparent 30%),
+    var(--ns-paper);
+  color: var(--ns-ink);
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 8px;
+}
+
+.charsheet *,
+.charsheet *::before,
+.charsheet *::after {
+  box-sizing: border-box;
+}
+
+/* ---- baza ---- */
+.charsheet .sheet-neuroshima-v3 {
+  position: relative;
+  border: 8px solid transparent;
+  border-image: repeating-linear-gradient(
+    -45deg,
+    var(--ns-warning-1) 0 9px,
+    var(--ns-warning-2) 9px 18px
+  ) 10;
+  background: linear-gradient(180deg, #f4f1eb 0%, #e8e3db 100%);
+  padding: 12px;
+  box-shadow: 0 8px 24px var(--ns-shadow);
+}
+
+.charsheet .sheet-page {
+  display: none;
+}
+
+.charsheet input.sheet-tab {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.charsheet .sheet-tab-label {
+  display: inline-block;
+  margin: 0 6px 10px 0;
+  padding: 7px 14px;
+  border: 2px solid var(--ns-line);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fbfaf7, #ddd7cd);
+  color: var(--ns-ink);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  font-size: 11px;
+  box-shadow: 0 2px 0 rgba(0,0,0,.08);
+  cursor: pointer;
+}
+
+.charsheet input.sheet-tab:checked + .sheet-tab-label {
+  background: linear-gradient(180deg, var(--ns-accent), #236c5a);
+  color: #fff;
+  border-color: #17493d;
+}
+
+.charsheet #sheet-tab-glowna-v3:checked ~ .sheet-page-glowna,
+.charsheet #sheet-tab-ekwipunek-v3:checked ~ .sheet-page-ekwipunek,
+.charsheet #sheet-tab-fabula-v3:checked ~ .sheet-page-fabula {
+  display: block;
+}
+
+/* ---- typografia i elementy wspólne ---- */
+.charsheet .sheet-logo {
+  font-size: 42px;
+  line-height: .9;
+  font-weight: 900;
+  letter-spacing: .03em;
+  font-style: italic;
+}
+
+.charsheet .sheet-sublogo {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #333;
+}
+
+.charsheet .sheet-author {
+  text-align: center;
+  font-size: 10px;
+  color: #444;
+  margin-top: 4px;
+  letter-spacing: .08em;
+  font-style: italic;
+  opacity: 0.75;
+}
+
+.charsheet .sheet-panel-title,
+.charsheet .sheet-attr-head,
+.sheet-rolltemplate-neuro .sheet-rt-head {
+  position: relative;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  font-weight: 900;
+}
+
+.charsheet .sheet-panel-title {
+  display: inline-block;
+  margin: -22px auto 10px;
+  padding: 4px 14px;
+  background: linear-gradient(180deg, #faf9f6, #dfd8ce);
+  border: 2px solid var(--ns-line);
+  border-radius: 999px;
+  font-size: 11px;
+  text-align: center;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.charsheet .sheet-panel-box,
+.charsheet .sheet-attribute-card,
+.charsheet .sheet-logo-box,
+.charsheet .sheet-ident-box,
+.charsheet .sheet-hand-items {
+  position: relative;
+  background: linear-gradient(180deg, var(--ns-panel) 0%, var(--ns-panel-2) 100%);
+  border: 2px solid var(--ns-line);
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45);
+}
+
+.charsheet .sheet-panel-box::before,
+.charsheet .sheet-attribute-card::before,
+.charsheet .sheet-logo-box::before,
+.charsheet .sheet-ident-box::before,
+.charsheet .sheet-hand-items::before,
+.sheet-rolltemplate-neuro .sheet-rt-box::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(87,83,78,.35);
+  border-radius: 5px;
+  pointer-events: none;
+}
+
+.charsheet .sheet-span-2 {
+  grid-column: span 2;
+}
+
+/* ---- formularze ---- */
+.charsheet label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  margin: 0;
+}
+
+.charsheet input[type="text"],
+.charsheet input[type="number"],
+.charsheet textarea,
+.charsheet select {
+  width: 100%;
+  min-height: 28px;
+  margin: 0;
+  border: 1px solid var(--ns-line-soft);
+  border-radius: 4px;
+  background: rgba(255,255,255,.72);
+  color: var(--ns-ink);
+  padding: 4px 7px;
+  font-size: 12px;
+  line-height: 1.25;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.06);
+}
+
+.charsheet input[readonly] {
+  background: rgba(60,60,60,.08);
+  font-weight: 700;
+}
+
+.charsheet textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.charsheet select {
+  padding-right: 22px;
+}
+
+.charsheet input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--ns-accent);
+}
+
+.charsheet .sheet-check-inline {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* ---- przyciski ---- */
+.charsheet button[type="roll"],
+.charsheet button[type="action"] {
+  margin: 0;
+  min-width: 28px;
+  min-height: 28px;
+  border: 1px solid #3f3b37;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #3c3c3c, #1f1f1f);
+  color: #fff;
+  font-weight: 800;
+  text-shadow: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+}
+
+.charsheet button[type="roll"]:hover,
+.charsheet button[type="action"]:hover {
+  background: linear-gradient(180deg, #4b4b4b, #222);
+}
+
+.charsheet .sheet-mini-roll {
+  width: 30px;
+  font-size: 10px;
+  padding: 0;
+}
+
+.charsheet .sheet-attack-btn {
+  background: linear-gradient(180deg, #22594d, #153a31);
+}
+
+.charsheet .sheet-dmg-btn,
+.charsheet .sheet-fuks-button {
+  background: linear-gradient(180deg, #8a6a32, #62491f);
+}
+
+/* ---- header ---- */
+.charsheet .sheet-header-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 2.1fr 1.45fr;
+  gap: 10px;
+  align-items: stretch;
+  margin-bottom: 10px;
+}
+
+.charsheet .sheet-logo-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 112px;
+}
+
+.charsheet .sheet-ident-box {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.charsheet .sheet-ident-box label:first-child,
+.charsheet .sheet-ident-box label:nth-child(2),
+.charsheet .sheet-ident-box label:nth-child(3) {
+  grid-column: span 2;
+}
+
+.charsheet .sheet-hand-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.charsheet .sheet-hand-items .sheet-panel-title {
+  margin-bottom: 8px;
+}
+
+/* ---- główny layout ---- */
+.charsheet .sheet-main-grid {
+  display: grid;
+  grid-template-columns: 1.1fr .95fr 1.35fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.charsheet .sheet-left-column,
+.charsheet .sheet-middle-column,
+.charsheet .sheet-right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---- cechy ---- */
+.charsheet .sheet-attr-head {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(87,83,78,.35);
+  font-size: 14px;
+}
+
+.charsheet .sheet-attr-core {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 6px;
+  align-items: end;
+  margin-bottom: 7px;
+}
+
+.charsheet .sheet-skill-row {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto auto 52px 30px;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 0;
+  border-top: 1px dotted rgba(87,83,78,.35);
+}
+
+.charsheet .sheet-skill-row span {
+  min-width: 0;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+
+.charsheet .sheet-skill-row input[type="number"] {
+  text-align: center;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+/* ---- środek ---- */
+.charsheet .sheet-stats-ribbon {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 8px;
+  padding: 10px;
+  border: 2px solid var(--ns-line);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #f7f5f0, #ddd8cf);
+}
+
+.charsheet .sheet-fuks-box {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  align-items: end;
+}
+
+.charsheet .sheet-vitals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 10px;
+}
+
+.charsheet .sheet-row-2,
+.charsheet .sheet-row-3,
+.charsheet .sheet-death-box,
+.charsheet .sheet-weapon-prof-grid,
+.charsheet .sheet-load-grid,
+.charsheet .sheet-armor-grid,
+.charsheet .sheet-eq-grid,
+.charsheet .sheet-fab-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.charsheet .sheet-row-2 {
+  grid-template-columns: repeat(2, minmax(0,1fr));
+}
+
+.charsheet .sheet-row-3 {
+  grid-template-columns: repeat(3, minmax(0,1fr));
+}
+
+.charsheet .sheet-death-box {
+  grid-template-columns: repeat(3, minmax(0,1fr));
+}
+
+.charsheet .sheet-injury-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.charsheet .sheet-injury-option {
+  display: grid;
+  grid-template-columns: 16px 12px minmax(64px,auto) 1fr;
+  gap: 6px;
+  align-items: center;
+  font-size: 10px;
+}
+
+.charsheet .sheet-injury-option input {
+  justify-self: center;
+}
+
+.charsheet .sheet-injury-mark {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--ns-line);
+  transform: rotate(45deg);
+  background: #f8f7f3;
+}
+
+.charsheet .sheet-injury-name {
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.charsheet .sheet-injury-desc {
+  color: #444;
+}
+
+.charsheet .sheet-armor-grid {
+  grid-template-columns: repeat(3, minmax(0,1fr));
+}
+
+.charsheet .sheet-armor-grid > span {
+  display: none;
+}
+
+.charsheet .sheet-weapon-prof-grid {
+  grid-template-columns: repeat(2, minmax(0,1fr));
+}
+
+.charsheet .sheet-talent-row {
+  display: grid;
+  grid-template-columns: 1.2fr 2fr 1fr;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.charsheet .sheet-talent-row textarea {
+  min-height: 70px;
+}
+
+.charsheet .sheet-talent-side {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+/* ---- broń ---- */
+.charsheet .sheet-weapon-header,
+.charsheet .sheet-weapon-fixed-row,
+.charsheet .sheet-ammo-grid-header,
+.charsheet .sheet-ammo-grid-row,
+.charsheet .sheet-item-row {
+  width: 100%;
+}
+
+.charsheet .sheet-weapon-header,
+.charsheet .sheet-item-head,
+.charsheet .sheet-ammo-grid-header {
+  padding: 0 0 5px;
+  border-bottom: 2px solid rgba(87,83,78,.45);
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.charsheet .sheet-weapon-fixed-row,
+.charsheet .sheet-ammo-grid-row,
+.charsheet .sheet-item-row {
+  margin-top: 6px;
+}
+
+.charsheet .sheet-weapon-fixed-row input,
+.charsheet .sheet-ammo-grid-row input,
+.charsheet .sheet-item-row input {
+  min-width: 0;
+}
+
+/* ---- eq/fabuła ---- */
+.charsheet .sheet-eq-grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 10px;
+}
+
+.charsheet .sheet-load-grid {
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  margin-top: 10px;
+}
+
+.charsheet .sheet-fab-grid {
+  grid-template-columns: 1fr 1fr 1.15fr;
+  align-items: start;
+}
+
+.charsheet .sheet-fab-grid textarea {
+  min-height: 140px;
+}
+
+.charsheet .sheet-page-fabula .sheet-panel-box:nth-child(1) textarea,
+.charsheet .sheet-page-fabula .sheet-panel-box:nth-child(2) textarea {
+  min-height: 72px;
+}
+
+/* ---- repeating fieldsets ---- */
+.charsheet fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.charsheet .repcontrol,
+.charsheet .repcontainer .repitem + .repitem {
+  margin-top: 8px;
+}
+
+.charsheet .repcontrol_add,
+.charsheet .repcontrol_edit,
+.charsheet .repcontrol_del,
+.charsheet .repcontrol_move {
+  border: 1px solid var(--ns-line);
+  border-radius: 4px;
+  background: linear-gradient(180deg, #efebe3, #d5cec2);
+  color: var(--ns-ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ---- roll template ---- */
+.sheet-rolltemplate-neuro {
+  margin-left: -30px;
+}
+
+.sheet-rolltemplate-neuro .sheet-rt-box {
+  position: relative;
+  border: 4px solid transparent;
+  border-image: repeating-linear-gradient(-45deg, #1a1a1a 0 7px, #d6a11d 7px 14px) 8;
+  background: linear-gradient(180deg, #f7f4ee, #e6e1d8);
+  color: #222;
+  box-shadow: 0 6px 18px rgba(0,0,0,.22);
+}
+
+.sheet-rolltemplate-neuro .sheet-rt-head {
+  padding: 10px 12px 8px;
+  border-bottom: 2px solid rgba(87,83,78,.35);
+}
+
+.sheet-rolltemplate-neuro .sheet-rt-title {
+  font-size: 18px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.sheet-rolltemplate-neuro .sheet-rt-sub {
+  font-size: 11px;
+  color: #444;
+  letter-spacing: .04em;
+}
+
+.sheet-rolltemplate-neuro .sheet-rt-body {
+  padding: 10px 12px 12px;
+}
+
+.sheet-rolltemplate-neuro .sheet-rt-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 0;
+  border-top: 1px dotted rgba(87,83,78,.35);
+  font-size: 12px;
+}
+
+.sheet-rolltemplate-neuro .sheet-rt-row:first-child {
+  border-top: 0;
+}
+
+.sheet-rolltemplate-neuro .inlinerollresult,
+.sheet-rolltemplate-neuro .fullcrit,
+.sheet-rolltemplate-neuro .fullfail,
+.sheet-rolltemplate-neuro .importantroll {
+  border: 0 !important;
+  background: rgba(255,255,255,.55) !important;
+  border-radius: 4px;
+  padding: 0 4px;
+  color: #111 !important;
+}
+
+/* ---- responsywność pod Roll20 ---- */
+@media screen and (max-width: 1400px) {
+  .charsheet .sheet-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .charsheet .sheet-header-grid,
+  .charsheet .sheet-eq-grid,
+  .charsheet .sheet-fab-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .charsheet .sheet-span-2 {
+    grid-column: span 1;
+  }
+}
+
+/* ---- drobne poprawki pod czytelność ---- */
+.charsheet .sheet-page-glowna .sheet-panel-box,
+.charsheet .sheet-page-ekwipunek .sheet-panel-box,
+.charsheet .sheet-page-fabula .sheet-panel-box,
+.charsheet .sheet-attribute-card {
+  overflow: hidden;
+}
+
+.charsheet .sheet-weapon-fixed-row input[type="text"],
+.charsheet .sheet-weapon-header span,
+.charsheet .sheet-ammo-grid-header span,
+.charsheet .sheet-item-head span {
+  min-width: 0;
+}
+
+.charsheet ::placeholder {
+  color: #777;
+  opacity: .9;
+}

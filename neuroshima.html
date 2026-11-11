@@ -1,0 +1,914 @@
+<div class="sheet-neuroshima-v3">
+  <input type="radio" id="sheet-tab-glowna-v3" class="sheet-tab" name="attr_sheet_tab" value="glowna" checked="checked">
+  <label class="sheet-tab-label" for="sheet-tab-glowna-v3">Główna</label>
+  <input type="radio" id="sheet-tab-ekwipunek-v3" class="sheet-tab" name="attr_sheet_tab" value="ekwipunek">
+  <label class="sheet-tab-label" for="sheet-tab-ekwipunek-v3">Ekwipunek</label>
+  <input type="radio" id="sheet-tab-fabula-v3" class="sheet-tab" name="attr_sheet_tab" value="fabula">
+  <label class="sheet-tab-label" for="sheet-tab-fabula-v3">Fabularna</label>
+
+  <div class="sheet-page sheet-page-glowna">
+    <div class="sheet-header-grid">
+      <div class="sheet-logo-box">
+        <div class="sheet-logo">NEUROSHIMA</div>
+        <div class="sheet-sublogo">OSTATNIA ERA</div>
+        <div class="sheet-author">made by Polakko, v. 4.7</div>
+      </div>
+      <div class="sheet-ident-box">
+        <label>Imię<input type="text" name="attr_imie"></label>
+        <label>Klasa / profesja<input type="text" name="attr_klasa_profesja"></label>
+        <label>Pochodzenie<input type="text" name="attr_pochodzenie"></label>
+        <label>Poziom<input type="number" name="attr_poziom" value="1" readonly></label>
+        <label>PD<input type="number" name="attr_pd" value="0" style="width: 5.5em;"></label>
+        <label>Szybkość (metry)<input type="text" name="attr_szybkosc_metry"></label>
+        <label>Szybkość (kwadraty)<input type="text" name="attr_szybkosc_kwadraty"></label>
+      </div>
+      <div class="sheet-hand-items">
+        <div class="sheet-panel-title">Przedmioty podręczne</div>
+        <input type="text" name="attr_przedmiot_podreczny_1" placeholder="Slot 1">
+        <input type="text" name="attr_przedmiot_podreczny_2" placeholder="Slot 2">
+        <input type="text" name="attr_przedmiot_podreczny_3" placeholder="Slot 3">
+      </div>
+    </div>
+
+    <div class="sheet-main-grid">
+      <div class="sheet-left-column">
+        <div class="sheet-attribute-card">
+          <div class="sheet-attr-head"><span>Siła</span><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Test Cechy}} {{subtitle=Siła}} {{roll=[[1d20+@{sila_mod}+@{kara_globalna}]]}} {{details=Test k20 + mod Siły + kary}}">T</button><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Rzut Obronny}} {{subtitle=Siła}} {{roll=[[1d20+@{sila_mod}+@{sila_ro_bonus}+@{kara_globalna}]]}} {{details=RO na Siłę}}">RO</button></div>
+          <div class="sheet-attr-core">
+            <label>Cecha<input type="number" name="attr_sila" value="10" style="width: 5.5em;"></label>
+            <label>Mod.<input type="number" name="attr_sila_mod" value="0" readonly></label>
+            <label class="sheet-check-inline">RO biegły<input type="checkbox" name="attr_sila_ro_prof" value="1"></label>
+          </div>
+          <div class="sheet-skill-row"><span>Atletyka</span><label class="sheet-check-inline">B<input type="checkbox" name="attr_atletyka_prof" value="1"></label><label class="sheet-check-inline">S<input type="checkbox" name="attr_atletyka_spec" value="1"></label><input type="number" name="attr_atletyka_bonus" value="0" readonly><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Test Umiejętności}} {{subtitle=Atletyka}} {{roll=[[1d20+@{atletyka_bonus}+@{kara_globalna}]]}} {{details=Siła + biegłość/specjalizacja}}">T</button></div>
+        </div>
+
+        <div class="sheet-attribute-card">
+          <div class="sheet-attr-head"><span>Zręczność</span><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Test Cechy}} {{subtitle=Zręczność}} {{roll=[[1d20+@{zrecznosc_mod}+@{kara_globalna}]]}} {{details=Test k20 + mod Zręczności + kary}}">T</button><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Rzut Obronny}} {{subtitle=Zręczność}} {{roll=[[1d20+@{zrecznosc_mod}+@{zrecznosc_ro_bonus}+@{kara_globalna}]]}} {{details=RO na Zręczność}}">RO</button></div>
+          <div class="sheet-attr-core">
+            <label>Cecha<input type="number" name="attr_zrecznosc" value="10" style="width: 5.5em;"></label>
+            <label>Mod.<input type="number" name="attr_zrecznosc_mod" value="0" readonly></label>
+            <label class="sheet-check-inline">RO biegły<input type="checkbox" name="attr_zrecznosc_ro_prof" value="1"></label>
+          </div>
+          <div class="sheet-skill-row"><span>Akrobatyka</span><label class="sheet-check-inline">B<input type="checkbox" name="attr_akrobatyka_prof" value="1"></label><label class="sheet-check-inline">S<input type="checkbox" name="attr_akrobatyka_spec" value="1"></label><input type="number" name="attr_akrobatyka_bonus" value="0" readonly><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Test Umiejętności}} {{subtitle=Akrobatyka}} {{roll=[[1d20+@{akrobatyka_bonus}+@{kara_globalna}]]}} {{details=Zręczność + biegłość/specjalizacja}}">T</button></div>
+          <div class="sheet-skill-row"><span>Skradanie się</span><label class="sheet-check-inline">B<input type="checkbox" name="attr_skradanie_prof" value="1"></label><label class="sheet-check-inline">S<input type="checkbox" name="attr_skradanie_spec" value="1"></label><input type="number" name="attr_skradanie_bonus" value="0" readonly><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Test Umiejętności}} {{subtitle=Skradanie się}} {{roll=[[1d20+@{skradanie_bonus}+@{kara_globalna}]]}} {{details=Zręczność + biegłość/specjalizacja}}">T</button></div>
+          <div class="sheet-skill-row"><span>Zwinne dłonie</span><label class="sheet-check-inline">B<input type="checkbox" name="attr_zwinne_dlonie_prof" value="1"></label><label class="sheet-check-inline">S<input type="checkbox" name="attr_zwinne_dlonie_spec" value="1"></label><input type="number" name="attr_zwinne_dlonie_bonus" value="0" readonly><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Test Umiejętności}} {{subtitle=Zwinne dłonie}} {{roll=[[1d20+@{zwinne_dlonie_bonus}+@{kara_globalna}]]}} {{details=Zręczność + biegłość/specjalizacja}}">T</button></div>
+        </div>
+
+        <div class="sheet-attribute-card">
+          <div class="sheet-attr-head"><span>Kondycja</span><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Test Cechy}} {{subtitle=Kondycja}} {{roll=[[1d20+@{kondycja_mod}+@{kara_globalna}]]}} {{details=Test k20 + mod Kondycji + kary}}">T</button><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Rzut Obronny}} {{subtitle=Kondycja}} {{roll=[[1d20+@{kondycja_mod}+@{kondycja_ro_bonus}+@{kara_globalna}]]}} {{details=RO na Kondycję}}">RO</button></div>
+          <div class="sheet-attr-core">
+            <label>Cecha<input type="number" name="attr_kondycja" value="10" style="width: 5.5em;"></label>
+            <label>Mod.<input type="number" name="attr_kondycja_mod" value="0" readonly></label>
+            <label class="sheet-check-inline">RO biegły<input type="checkbox" name="attr_kondycja_ro_prof" value="1"></label>
+          </div>
+        </div>
+
+        <div class="sheet-attribute-card">
+          <div class="sheet-attr-head"><span>Inteligencja</span><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Test Cechy}} {{subtitle=Inteligencja}} {{roll=[[1d20+@{inteligencja_mod}+@{kara_globalna}]]}} {{details=Test k20 + mod Inteligencji + kary}}">T</button><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Rzut Obronny}} {{subtitle=Inteligencja}} {{roll=[[1d20+@{inteligencja_mod}+@{inteligencja_ro_bonus}+@{kara_globalna}]]}} {{details=RO na Inteligencję}}">RO</button></div>
+          <div class="sheet-attr-core">
+            <label>Cecha<input type="number" name="attr_inteligencja" value="10" style="width: 5.5em;"></label>
+            <label>Mod.<input type="number" name="attr_inteligencja_mod" value="0" readonly></label>
+            <label class="sheet-check-inline">RO biegły<input type="checkbox" name="attr_inteligencja_ro_prof" value="1"></label>
+          </div>
+          <div class="sheet-skill-row"><span>Historia</span><label class="sheet-check-inline">B<input type="checkbox" name="attr_historia_prof" value="1"></label><label class="sheet-check-inline">S<input type="checkbox" name="attr_historia_spec" value="1"></label><input type="number" name="attr_historia_bonus" value="0" readonly><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Test Umiejętności}} {{subtitle=Historia}} {{roll=[[1d20+@{historia_bonus}+@{kara_globalna}]]}} {{details=Inteligencja + biegłość/specjalizacja}}">T</button></div>
+          <div class="sheet-skill-row"><span>Medycyna</span><label class="sheet-check-inline">B<input type="checkbox" name="attr_medycyna_prof" value="1"></label><label class="sheet-check-inline">S<input type="checkbox" name="attr_medycyna_spec" value="1"></label><input type="number" name="attr_medycyna_bonus" value="0" readonly><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Test Umiejętności}} {{subtitle=Medycyna}} {{roll=[[1d20+@{medycyna_bonus}+@{kara_globalna}]]}} {{details=Inteligencja + biegłość/specjalizacja}}">T</button></div>
+          <div class="sheet-skill-row"><span>Przyroda</span><label class="sheet-check-inline">B<input type="checkbox" name="attr_przyroda_prof" value="1"></label><label class="sheet-check-inline">S<input type="checkbox" name="attr_przyroda_spec" value="1"></label><input type="number" name="attr_przyroda_bonus" value="0" readonly><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Test Umiejętności}} {{subtitle=Przyroda}} {{roll=[[1d20+@{przyroda_bonus}+@{kara_globalna}]]}} {{details=Inteligencja + biegłość/specjalizacja}}">T</button></div>
+          <div class="sheet-skill-row"><span>Śledztwo</span><label class="sheet-check-inline">B<input type="checkbox" name="attr_sledztwo_prof" value="1"></label><label class="sheet-check-inline">S<input type="checkbox" name="attr_sledztwo_spec" value="1"></label><input type="number" name="attr_sledztwo_bonus" value="0" readonly><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Test Umiejętności}} {{subtitle=Śledztwo}} {{roll=[[1d20+@{sledztwo_bonus}+@{kara_globalna}]]}} {{details=Inteligencja + biegłość/specjalizacja}}">T</button></div>
+          <div class="sheet-skill-row"><span>Technika</span><label class="sheet-check-inline">B<input type="checkbox" name="attr_technika_prof" value="1"></label><label class="sheet-check-inline">S<input type="checkbox" name="attr_technika_spec" value="1"></label><input type="number" name="attr_technika_bonus" value="0" readonly><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Test Umiejętności}} {{subtitle=Technika}} {{roll=[[1d20+@{technika_bonus}+@{kara_globalna}]]}} {{details=Inteligencja + biegłość/specjalizacja}}">T</button></div>
+        </div>
+
+        <div class="sheet-attribute-card">
+          <div class="sheet-attr-head"><span>Mądrość</span><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Test Cechy}} {{subtitle=Mądrość}} {{roll=[[1d20+@{madrosc_mod}+@{kara_globalna}]]}} {{details=Test k20 + mod Mądrości + kary}}">T</button><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Rzut Obronny}} {{subtitle=Mądrość}} {{roll=[[1d20+@{madrosc_mod}+@{madrosc_ro_bonus}+@{kara_globalna}]]}} {{details=RO na Mądrość}}">RO</button></div>
+          <div class="sheet-attr-core">
+            <label>Cecha<input type="number" name="attr_madrosc" value="10" style="width: 5.5em;"></label>
+            <label>Mod.<input type="number" name="attr_madrosc_mod" value="0" readonly></label>
+            <label class="sheet-check-inline">RO biegły<input type="checkbox" name="attr_madrosc_ro_prof" value="1"></label>
+          </div>
+          <div class="sheet-skill-row"><span>Intuicja</span><label class="sheet-check-inline">B<input type="checkbox" name="attr_intuicja_prof" value="1"></label><label class="sheet-check-inline">S<input type="checkbox" name="attr_intuicja_spec" value="1"></label><input type="number" name="attr_intuicja_bonus" value="0" readonly><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Test Umiejętności}} {{subtitle=Intuicja}} {{roll=[[1d20+@{intuicja_bonus}+@{kara_globalna}]]}} {{details=Mądrość + biegłość/specjalizacja}}">T</button></div>
+          <div class="sheet-skill-row"><span>Pojazdy</span><label class="sheet-check-inline">B<input type="checkbox" name="attr_pojazdy_prof" value="1"></label><label class="sheet-check-inline">S<input type="checkbox" name="attr_pojazdy_spec" value="1"></label><input type="number" name="attr_pojazdy_bonus" value="0" readonly><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Test Umiejętności}} {{subtitle=Pojazdy}} {{roll=[[1d20+@{pojazdy_bonus}+@{kara_globalna}]]}} {{details=Mądrość + biegłość/specjalizacja}}">T</button></div>
+          <div class="sheet-skill-row"><span>Percepcja</span><label class="sheet-check-inline">B<input type="checkbox" name="attr_percepcja_prof" value="1"></label><label class="sheet-check-inline">S<input type="checkbox" name="attr_percepcja_spec" value="1"></label><input type="number" name="attr_percepcja_bonus" value="0" readonly><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Test Umiejętności}} {{subtitle=Percepcja}} {{roll=[[1d20+@{percepcja_bonus}+@{kara_globalna}]]}} {{details=Mądrość + biegłość/specjalizacja}}">T</button></div>
+          <div class="sheet-skill-row"><span>Survival</span><label class="sheet-check-inline">B<input type="checkbox" name="attr_survival_prof" value="1"></label><label class="sheet-check-inline">S<input type="checkbox" name="attr_survival_spec" value="1"></label><input type="number" name="attr_survival_bonus" value="0" readonly><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Test Umiejętności}} {{subtitle=Survival}} {{roll=[[1d20+@{survival_bonus}+@{kara_globalna}]]}} {{details=Mądrość + biegłość/specjalizacja}}">T</button></div>
+          <div class="sheet-skill-row"><span>Tresura</span><label class="sheet-check-inline">B<input type="checkbox" name="attr_tresura_prof" value="1"></label><label class="sheet-check-inline">S<input type="checkbox" name="attr_tresura_spec" value="1"></label><input type="number" name="attr_tresura_bonus" value="0" readonly><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Test Umiejętności}} {{subtitle=Tresura}} {{roll=[[1d20+@{tresura_bonus}+@{kara_globalna}]]}} {{details=Mądrość + biegłość/specjalizacja}}">T</button></div>
+        </div>
+
+        <div class="sheet-attribute-card">
+          <div class="sheet-attr-head"><span>Charyzma</span><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Test Cechy}} {{subtitle=Charyzma}} {{roll=[[1d20+@{charyzma_mod}+@{kara_globalna}]]}} {{details=Test k20 + mod Charyzmy + kary}}">T</button><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Rzut Obronny}} {{subtitle=Charyzma}} {{roll=[[1d20+@{charyzma_mod}+@{charyzma_ro_bonus}+@{kara_globalna}]]}} {{details=RO na Charyzmę}}">RO</button></div>
+          <div class="sheet-attr-core">
+            <label>Cecha<input type="number" name="attr_charyzma" value="10" style="width: 5.5em;"></label>
+            <label>Mod.<input type="number" name="attr_charyzma_mod" value="0" readonly></label>
+            <label class="sheet-check-inline">RO biegły<input type="checkbox" name="attr_charyzma_ro_prof" value="1"></label>
+          </div>
+          <div class="sheet-skill-row"><span>Oszustwo</span><label class="sheet-check-inline">B<input type="checkbox" name="attr_oszustwo_prof" value="1"></label><label class="sheet-check-inline">S<input type="checkbox" name="attr_oszustwo_spec" value="1"></label><input type="number" name="attr_oszustwo_bonus" value="0" readonly><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Test Umiejętności}} {{subtitle=Oszustwo}} {{roll=[[1d20+@{oszustwo_bonus}+@{kara_globalna}]]}} {{details=Charyzma + biegłość/specjalizacja}}">T</button></div>
+          <div class="sheet-skill-row"><span>Perswazja</span><label class="sheet-check-inline">B<input type="checkbox" name="attr_perswazja_prof" value="1"></label><label class="sheet-check-inline">S<input type="checkbox" name="attr_perswazja_spec" value="1"></label><input type="number" name="attr_perswazja_bonus" value="0" readonly><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Test Umiejętności}} {{subtitle=Perswazja}} {{roll=[[1d20+@{perswazja_bonus}+@{kara_globalna}]]}} {{details=Charyzma + biegłość/specjalizacja}}">T</button></div>
+          <div class="sheet-skill-row"><span>Występy</span><label class="sheet-check-inline">B<input type="checkbox" name="attr_wystepy_prof" value="1"></label><label class="sheet-check-inline">S<input type="checkbox" name="attr_wystepy_spec" value="1"></label><input type="number" name="attr_wystepy_bonus" value="0" readonly><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Test Umiejętności}} {{subtitle=Występy}} {{roll=[[1d20+@{wystepy_bonus}+@{kara_globalna}]]}} {{details=Charyzma + biegłość/specjalizacja}}">T</button></div>
+          <div class="sheet-skill-row"><span>Zastraszanie</span><label class="sheet-check-inline">B<input type="checkbox" name="attr_zastraszanie_prof" value="1"></label><label class="sheet-check-inline">S<input type="checkbox" name="attr_zastraszanie_spec" value="1"></label><input type="number" name="attr_zastraszanie_bonus" value="0" readonly><button type="roll" class="sheet-mini-roll" value="&{template:neuro} {{title=Test Umiejętności}} {{subtitle=Zastraszanie}} {{roll=[[1d20+@{zastraszanie_bonus}+@{kara_globalna}]]}} {{details=Charyzma + biegłość/specjalizacja}}">T</button></div>
+        </div>
+      </div>
+
+      <div class="sheet-middle-column">
+        <div class="sheet-stats-ribbon">
+          <label>Premia Biegłości<input type="number" name="attr_premia_bieglosci" value="2" readonly></label>
+          <div class="sheet-fuks-box">
+            <label>Liczba Fuksów<input type="number" name="attr_fuksy" value="0"></label>
+            <button type="roll" class="sheet-fuks-button" value="&{template:neuro} {{title=Fuks}} {{subtitle=Rzut k20}} {{roll=[[1d20]]}} {{details=Interaktywny Fuks}}">Fuks</button>
+          </div>
+          <label>Pasywna percepcja<input type="number" name="attr_pasywna_percepcja" value="10" readonly style="width: 5.5em;"></label>
+          <label>Inicjatywa<input type="number" name="attr_inicjatywa" value="0" readonly></label>
+          <label>Bonus do Inicjatywy<input type="number" name="attr_inicjatywa_bonus" value="0"></label>
+          <input type="hidden" name="attr_tt_ogolne" value="10">
+        </div>
+
+        <div class="sheet-vitals-grid">
+          <div class="sheet-panel-box">
+            <div class="sheet-panel-title">Wytrzymałość</div>
+            <div class="sheet-row-2">
+              <label>Maksymalne<input type="number" name="attr_pw_max" value="0" style="width: 5.5em;"></label>
+              <label>Aktualne<input type="number" name="attr_pw" value="0"></label>
+            </div>
+          </div>
+          <div class="sheet-panel-box">
+            <div class="sheet-panel-title">Kości wytrzymałości</div>
+            <div class="sheet-row-3">
+              <label>Kość<input type="text" name="attr_kosci_wytrzymalosci_typ" placeholder="np. D6"></label>
+              <label>Użyte<input type="number" name="attr_kosci_wytrzymalosci_uzyte" value="0"></label>
+              <label>Maksymalne<input type="number" name="attr_kosci_wytrzymalosci_max" value="0" style="width: 5.5em;"></label>
+            </div>
+          </div>
+          <div class="sheet-panel-box">
+            <div class="sheet-panel-title">Rzuty przeciw śmierci</div>
+            <div class="sheet-death-box">
+              <label class="sheet-check-inline">S1<input type="checkbox" name="attr_smierc_sukces_1"></label>
+              <label class="sheet-check-inline">S2<input type="checkbox" name="attr_smierc_sukces_2"></label>
+              <label class="sheet-check-inline">S3<input type="checkbox" name="attr_smierc_sukces_3"></label>
+              <label class="sheet-check-inline">P1<input type="checkbox" name="attr_smierc_porazka_1"></label>
+              <label class="sheet-check-inline">P2<input type="checkbox" name="attr_smierc_porazka_2"></label>
+              <label class="sheet-check-inline">P3<input type="checkbox" name="attr_smierc_porazka_3"></label>
+            </div>
+          </div>
+          <div class="sheet-panel-box">
+            <div class="sheet-panel-title">Wyczerpanie</div>
+            <select name="attr_wyczerpanie">
+              <option value="0">0</option>
+              <option value="1">1 (-2)</option>
+              <option value="2">2 (-4)</option>
+              <option value="3">3 (-6)</option>
+              <option value="4">4 (-8)</option>
+              <option value="5">5 (-10)</option>
+              <option value="6">6 (-12)</option>
+            </select>
+            <label style="display:block;margin-top:6px;">Źródło<input type="text" name="attr_wyczerpanie_zrodlo" placeholder="np. rana, głód, brak snu"></label>
+          </div>
+          <div class="sheet-panel-box sheet-injury-box">
+            <div class="sheet-panel-title">Stopień zranienia</div>
+            <div class="sheet-injury-list">
+              <label class="sheet-injury-option"><input type="checkbox" name="attr_zranienie_lekki" value="1"><span class="sheet-injury-mark"></span><span class="sheet-injury-name">Lekki</span><span class="sheet-injury-desc">-4,5 m Szybkości</span></label>
+              <label class="sheet-injury-option"><input type="checkbox" name="attr_zranienie_znaczny" value="1"><span class="sheet-injury-mark"></span><span class="sheet-injury-name">Znaczny</span><span class="sheet-injury-desc">Brak Reakcji</span></label>
+              <label class="sheet-injury-option"><input type="checkbox" name="attr_zranienie_powazny" value="1"><span class="sheet-injury-mark"></span><span class="sheet-injury-name">Poważny</span><span class="sheet-injury-desc">Brak Akcji Bonusowych</span></label>
+              <label class="sheet-injury-option"><input type="checkbox" name="attr_zranienie_krytyczny" value="1"><span class="sheet-injury-mark"></span><span class="sheet-injury-name">Krytyczny</span><span class="sheet-injury-desc">Wyczerpanie</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="sheet-panel-box">
+          <div class="sheet-panel-title">Pancerz i TT</div>
+          <div class="sheet-armor-grid">
+            <label>Nazwa<input type="text" name="attr_pancerz_nazwa"></label>
+            <label>Mod. pancerza do TT<input type="number" name="attr_pancerz_mod_tt" value="0"></label>
+            <label>TT ogólne<input type="number" name="attr_tt_ogolne_copy" value="10" readonly style="width: 5.5em;"></label>
+            <label>Waga pancerza<input type="number" step="0.1" name="attr_pancerz_waga" value="0" style="width: 5.5em;"></label>
+            <label>Nazwa hełmu<input type="text" name="attr_helm_nazwa"></label>
+            <label>Waga hełmu<input type="number" step="0.1" name="attr_helm_waga" value="0" style="width: 5.5em;"></label>
+            <span></span>
+            <label>Inny modyfikator - nazwa<input type="text" name="attr_inny_mod_nazwa"></label>
+            <label>Inny modyfikator - waga<input type="number" step="0.1" name="attr_inny_mod_waga" value="0" style="width: 5.5em;"></label>
+            <label>Inny modyfikator - bonus TT<input type="number" name="attr_inny_mod_tt" value="0"></label>
+          </div>
+        </div>
+
+
+        <div class="sheet-panel-box">
+          <div class="sheet-panel-title">Biegłość w broni</div>
+          <div class="sheet-weapon-prof-grid">
+            <label class="sheet-check-inline"><input type="checkbox" name="attr_prof_bron_biala" value="1">Broń Biała</label>
+            <label class="sheet-check-inline"><input type="checkbox" name="attr_prof_bron_krotka" value="1">Broń Palna Krótka</label>
+            <label class="sheet-check-inline"><input type="checkbox" name="attr_prof_bron_dluga" value="1">Broń Palna Długa</label>
+            <label class="sheet-check-inline"><input type="checkbox" name="attr_prof_bron_miotana" value="1">Broń Miotana</label>
+            <label class="sheet-check-inline"><input type="checkbox" name="attr_prof_bron_posrednia" value="1">Broń Palna Pośrednia</label>
+            <label class="sheet-check-inline"><input type="checkbox" name="attr_prof_bron_ciezka" value="1">Broń Palna Ciężka</label>
+          </div>
+        </div>
+
+        <div class="sheet-panel-box">
+          <div class="sheet-panel-title">Zdolności i sztuczki</div>
+          <fieldset class="repeating_talents">
+            <div class="sheet-talent-row">
+              <input type="text" name="attr_talent_nazwa" placeholder="Nazwa zdolności lub sztuczki">
+              <textarea name="attr_talent_opis" placeholder="Opis"></textarea>
+              <div class="sheet-talent-side">
+                <label>Maks.<input type="number" name="attr_talent_max" value="0"></label>
+                <label>Akt.<input type="number" name="attr_talent_akt" value="0"></label>
+                <label>Odnowienie<input type="text" name="attr_talent_odnowienie"></label>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <div class="sheet-right-column">
+        <div class="sheet-panel-box">
+          <div class="sheet-panel-title">Broń biała</div>
+          <div class="sheet-weapon-header" style="display:grid;grid-template-columns:2.2fr 0.9fr 1.3fr 2fr 0.9fr 0.7fr 0.7fr;gap:6px;align-items:center;">
+            <span>Nazwa</span><span>Atak</span><span>Obrażenia</span><span>Właściwości</span><span>Waga</span><span></span><span></span>
+          </div>
+          <div class="sheet-weapon-fixed-row" style="display:grid;grid-template-columns:2.2fr 0.9fr 1.3fr 2fr 0.9fr 0.7fr 0.7fr;gap:6px;align-items:center;">
+            <input type="text" name="attr_melee1_nazwa" placeholder="Broń 1">
+            <input type="number" name="attr_melee1_atak" value="0" placeholder="Atak">
+            <input type="text" name="attr_melee1_obrazenia" placeholder="D6 / 2D6+1">
+            <input type="text" name="attr_melee1_wlasciwosci" placeholder="Właściwości">
+            <input type="number" step="0.1" name="attr_melee1_waga" value="0" placeholder="Waga" style="width: 5.5em;">
+            <button type="roll" class="sheet-attack-btn" value="&{template:neuro} {{title=@{melee1_nazwa}}} {{subtitle=Atak wręcz}} {{roll=[[1d20+@{melee1_atak}+@{kara_globalna}]]}} {{details=@{melee1_wlasciwosci}}}">At</button>
+            <button type="roll" class="sheet-dmg-btn" value="&{template:neuro} {{title=@{melee1_nazwa}}} {{subtitle=Obrażenia}} {{damage=[[@{melee1_obrazenia}]]}} {{details=@{melee1_wlasciwosci}}}">Obr</button>
+          </div>
+          <div class="sheet-weapon-fixed-row" style="display:grid;grid-template-columns:2.2fr 0.9fr 1.3fr 2fr 0.9fr 0.7fr 0.7fr;gap:6px;align-items:center;">
+            <input type="text" name="attr_melee2_nazwa" placeholder="Broń 2">
+            <input type="number" name="attr_melee2_atak" value="0" placeholder="Atak">
+            <input type="text" name="attr_melee2_obrazenia" placeholder="D6 / 2D6+1">
+            <input type="text" name="attr_melee2_wlasciwosci" placeholder="Właściwości">
+            <input type="number" step="0.1" name="attr_melee2_waga" value="0" placeholder="Waga" style="width: 5.5em;">
+            <button type="roll" class="sheet-attack-btn" value="&{template:neuro} {{title=@{melee2_nazwa}}} {{subtitle=Atak wręcz}} {{roll=[[1d20+@{melee2_atak}+@{kara_globalna}]]}} {{details=@{melee2_wlasciwosci}}}">At</button>
+            <button type="roll" class="sheet-dmg-btn" value="&{template:neuro} {{title=@{melee2_nazwa}}} {{subtitle=Obrażenia}} {{damage=[[@{melee2_obrazenia}]]}} {{details=@{melee2_wlasciwosci}}}">Obr</button>
+          </div>
+          <div class="sheet-weapon-fixed-row" style="display:grid;grid-template-columns:2.2fr 0.9fr 1.3fr 2fr 0.9fr 0.7fr 0.7fr;gap:6px;align-items:center;">
+            <input type="text" name="attr_melee3_nazwa" placeholder="Broń 3">
+            <input type="number" name="attr_melee3_atak" value="0" placeholder="Atak">
+            <input type="text" name="attr_melee3_obrazenia" placeholder="D6 / 2D6+1">
+            <input type="text" name="attr_melee3_wlasciwosci" placeholder="Właściwości">
+            <input type="number" step="0.1" name="attr_melee3_waga" value="0" placeholder="Waga" style="width: 5.5em;">
+            <button type="roll" class="sheet-attack-btn" value="&{template:neuro} {{title=@{melee3_nazwa}}} {{subtitle=Atak wręcz}} {{roll=[[1d20+@{melee3_atak}+@{kara_globalna}]]}} {{details=@{melee3_wlasciwosci}}}">At</button>
+            <button type="roll" class="sheet-dmg-btn" value="&{template:neuro} {{title=@{melee3_nazwa}}} {{subtitle=Obrażenia}} {{damage=[[@{melee3_obrazenia}]]}} {{details=@{melee3_wlasciwosci}}}">Obr</button>
+          </div>
+        </div>
+
+        <div class="sheet-panel-box">
+          <div class="sheet-panel-title">Broń zasięgowa</div>
+          <div class="sheet-weapon-header ranged" style="display:grid;grid-template-columns:2fr 0.9fr 1.3fr 1.1fr 2fr 0.9fr 0.7fr 0.7fr;gap:6px;align-items:center;">
+            <span>Nazwa</span><span>Atak</span><span>Obrażenia</span><span>Zasięg</span><span>Właściwości</span><span>Waga</span><span></span><span></span>
+          </div>
+          <div class="sheet-weapon-fixed-row ranged" style="display:grid;grid-template-columns:2fr 0.9fr 1.3fr 1.1fr 2fr 0.9fr 0.7fr 0.7fr;gap:6px;align-items:center;">
+            <input type="text" name="attr_ranged1_nazwa" placeholder="Broń 1">
+            <input type="number" name="attr_ranged1_atak" value="0" placeholder="Atak">
+            <input type="text" name="attr_ranged1_obrazenia" placeholder="D6 / 2D6+1">
+            <input type="text" name="attr_ranged1_zasieg" placeholder="Zasięg">
+            <input type="text" name="attr_ranged1_wlasciwosci" placeholder="Właściwości">
+            <input type="number" step="0.1" name="attr_ranged1_waga" value="0" placeholder="Waga" style="width: 5.5em;">
+            <button type="action" name="act_ranged1_attack" class="sheet-attack-btn">At</button>
+            <button type="roll" class="sheet-dmg-btn" value="&{template:neuro} {{title=@{ranged1_nazwa}}} {{subtitle=Obrażenia}} {{damage=[[@{ranged1_obrazenia}]]}} {{range=@{ranged1_zasieg}}} {{details=@{ranged1_wlasciwosci}}}">Obr</button>
+          </div>
+          <div class="sheet-weapon-fixed-row ranged" style="display:grid;grid-template-columns:2fr 0.9fr 1.3fr 1.1fr 2fr 0.9fr 0.7fr 0.7fr;gap:6px;align-items:center;">
+            <input type="text" name="attr_ranged2_nazwa" placeholder="Broń 2">
+            <input type="number" name="attr_ranged2_atak" value="0" placeholder="Atak">
+            <input type="text" name="attr_ranged2_obrazenia" placeholder="D6 / 2D6+1">
+            <input type="text" name="attr_ranged2_zasieg" placeholder="Zasięg">
+            <input type="text" name="attr_ranged2_wlasciwosci" placeholder="Właściwości">
+            <input type="number" step="0.1" name="attr_ranged2_waga" value="0" placeholder="Waga" style="width: 5.5em;">
+            <button type="action" name="act_ranged2_attack" class="sheet-attack-btn">At</button>
+            <button type="roll" class="sheet-dmg-btn" value="&{template:neuro} {{title=@{ranged2_nazwa}}} {{subtitle=Obrażenia}} {{damage=[[@{ranged2_obrazenia}]]}} {{range=@{ranged2_zasieg}}} {{details=@{ranged2_wlasciwosci}}}">Obr</button>
+          </div>
+          <div class="sheet-weapon-fixed-row ranged" style="display:grid;grid-template-columns:2fr 0.9fr 1.3fr 1.1fr 2fr 0.9fr 0.7fr 0.7fr;gap:6px;align-items:center;">
+            <input type="text" name="attr_ranged3_nazwa" placeholder="Broń 3">
+            <input type="number" name="attr_ranged3_atak" value="0" placeholder="Atak">
+            <input type="text" name="attr_ranged3_obrazenia" placeholder="D6 / 2D6+1">
+            <input type="text" name="attr_ranged3_zasieg" placeholder="Zasięg">
+            <input type="text" name="attr_ranged3_wlasciwosci" placeholder="Właściwości">
+            <input type="number" step="0.1" name="attr_ranged3_waga" value="0" placeholder="Waga" style="width: 5.5em;">
+            <button type="action" name="act_ranged3_attack" class="sheet-attack-btn">At</button>
+            <button type="roll" class="sheet-dmg-btn" value="&{template:neuro} {{title=@{ranged3_nazwa}}} {{subtitle=Obrażenia}} {{damage=[[@{ranged3_obrazenia}]]}} {{range=@{ranged3_zasieg}}} {{details=@{ranged3_wlasciwosci}}}">Obr</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-page sheet-page-ekwipunek">
+    <div class="sheet-eq-grid">
+      <div class="sheet-panel-box">
+        <div class="sheet-panel-title">Plecak</div>
+        <div class="sheet-item-row sheet-item-head"><span>Przedmiot</span><span>Gamble</span><span>Waga</span></div>
+        <fieldset class="repeating_plecak">
+          <div class="sheet-item-row">
+            <input type="text" name="attr_przedmiot" placeholder="Przedmiot">
+            <input type="number" name="attr_gamble" value="0" placeholder="Gamble" style="width: 5.5em;">
+            <input type="number" step="0.1" name="attr_waga" value="0" placeholder="Waga" style="width: 5.5em;">
+          </div>
+        </fieldset>
+        <div class="sheet-load-grid">
+          <label>Suma wagi broni<input type="number" step="0.1" name="attr_suma_waga_broni" value="0" readonly style="width: 5.5em;"></label>
+          <label>Suma wagi pancerza<input type="number" step="0.1" name="attr_suma_waga_pancerza" value="0" readonly style="width: 5.5em;"></label>
+          <label>Obciążenie aktualne<input type="number" step="0.1" name="attr_obciazenie_aktualne" value="0" readonly style="width: 5.5em;"></label>
+          <label>Użytkowe<input type="number" step="0.1" name="attr_obciazenie_uzytkowe" value="0" readonly style="width: 5.5em;"></label>
+          <label>Maksymalne<input type="number" step="0.1" name="attr_obciazenie_maksymalne" value="0" readonly style="width: 5.5em;"></label>
+          <label>Kara obciążenia<input type="number" name="attr_kara_obciazenia" value="0" readonly></label>
+        </div>
+      </div>
+
+      <div class="sheet-panel-box">
+        <div class="sheet-panel-title">Amunicja</div>
+        <div class="sheet-ammo-grid-header" style="display:grid;grid-template-columns:0.6fr 2fr 1fr 1fr 1fr;gap:6px;align-items:center;"><span>Slot</span><span>Typ</span><span>W mag.</span><span>Poj.</span><span>Zapas</span></div>
+        <div class="sheet-ammo-grid-row" style="display:grid;grid-template-columns:0.6fr 2fr 1fr 1fr 1fr;gap:6px;align-items:center;"><span>1</span><input type="text" name="attr_ammo1_typ" placeholder="np. 9mm"><input type="number" name="attr_ammo1_current" value="0"><input type="number" name="attr_ammo1_capacity" value="0"><input type="number" name="attr_ammo1_reserve" value="0"></div>
+        <div class="sheet-ammo-grid-row" style="display:grid;grid-template-columns:0.6fr 2fr 1fr 1fr 1fr;gap:6px;align-items:center;"><span>2</span><input type="text" name="attr_ammo2_typ" placeholder="np. 5.56"><input type="number" name="attr_ammo2_current" value="0"><input type="number" name="attr_ammo2_capacity" value="0"><input type="number" name="attr_ammo2_reserve" value="0"></div>
+        <div class="sheet-ammo-grid-row" style="display:grid;grid-template-columns:0.6fr 2fr 1fr 1fr 1fr;gap:6px;align-items:center;"><span>3</span><input type="text" name="attr_ammo3_typ" placeholder="np. 12GA"><input type="number" name="attr_ammo3_current" value="0"><input type="number" name="attr_ammo3_capacity" value="0"><input type="number" name="attr_ammo3_reserve" value="0"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-page sheet-page-fabula">
+    <div class="sheet-fab-grid">
+      <div class="sheet-panel-box">
+        <div class="sheet-panel-title">Choroba</div>
+        <label>Nazwa<input type="text" name="attr_choroba_nazwa"></label>
+        <label>Stan przewlekły<textarea name="attr_choroba_przewlekla"></textarea></label>
+        <label>Stan ostry<textarea name="attr_choroba_ostra"></textarea></label>
+        <label>Stan krytyczny<textarea name="attr_choroba_krytyczna"></textarea></label>
+        <label>Nazwa leku<input type="text" name="attr_nazwa_leku"></label>
+        <label>Liczba dawek<input type="number" name="attr_liczba_dawek" value="0"></label>
+      </div>
+      <div class="sheet-panel-box">
+        <div class="sheet-panel-title">Fobia</div>
+        <label>Nazwa<input type="text" name="attr_fobia_nazwa"></label>
+        <label>Efekt<textarea name="attr_fobia_efekt"></textarea></label>
+        <label>Przełamanie<textarea name="attr_fobia_przelamanie"></textarea></label>
+      </div>
+      <div class="sheet-panel-box">
+        <div class="sheet-panel-title">Pierwsze spotkanie</div>
+        <textarea name="attr_pierwsze_spotkanie"></textarea>
+      </div>
+      <div class="sheet-panel-box sheet-span-2">
+        <div class="sheet-panel-title">Notatki</div>
+        <textarea name="attr_notatki"></textarea>
+      </div>
+      <div class="sheet-panel-box">
+        <div class="sheet-panel-title">Znajomi</div>
+        <textarea name="attr_znajomi"></textarea>
+      </div>
+      <div class="sheet-panel-box">
+        <div class="sheet-panel-title">Nowy obszar</div>
+        <textarea name="attr_nowy_obszar"></textarea>
+      </div>
+      <div class="sheet-panel-box">
+        <div class="sheet-panel-title">W jukach / wozie</div>
+        <div class="sheet-item-row sheet-item-head"><span>Przedmiot</span><span>Gamble</span><span>Waga</span></div>
+        <fieldset class="repeating_juki">
+          <div class="sheet-item-row">
+            <input type="text" name="attr_przedmiot" placeholder="Przedmiot">
+            <input type="number" name="attr_gamble" value="0" placeholder="Gamble" style="width: 5.5em;">
+            <input type="number" step="0.1" name="attr_waga" value="0" placeholder="Waga" style="width: 5.5em;">
+          </div>
+        </fieldset>
+      </div>
+      <div class="sheet-panel-box">
+        <div class="sheet-panel-title">Opis postaci</div>
+        <div class="sheet-row-3">
+          <label>Wzrost<input type="text" name="attr_wzrost"></label>
+          <label>Waga<input type="text" name="attr_waga_postaci"></label>
+          <label>Wiek<input type="number" name="attr_wiek" value="0"></label>
+        </div>
+        <textarea name="attr_opis_postaci"></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<rolltemplate class="sheet-rolltemplate-neuro">
+  <div class="sheet-rt-box">
+    <div class="sheet-rt-head">
+      <div class="sheet-rt-title">{{title}}</div>
+      {{#subtitle}}<div class="sheet-rt-sub">{{subtitle}}</div>{{/subtitle}}
+    </div>
+    <div class="sheet-rt-body">
+      {{#roll}}<div class="sheet-rt-row"><span>Rzut</span><span>{{roll}}</span></div>{{/roll}}
+      {{#damage}}<div class="sheet-rt-row"><span>Obrażenia</span><span>{{damage}}</span></div>{{/damage}}
+      {{#range}}<div class="sheet-rt-row"><span>Zasięg</span><span>{{range}}</span></div>{{/range}}
+      {{#ammo}}<div class="sheet-rt-row"><span>Amunicja</span><span>{{ammo}}</span></div>{{/ammo}}
+    </div>
+  </div>
+</rolltemplate>
+
+<script type="text/worker">
+const toInt = (v) => parseInt(v, 10) || 0;
+const toFloatNum = (v) => {
+  const n = parseFloat(String(v || '').replace(',', '.'));
+  return isNaN(n) ? 0 : n;
+};
+const isChecked = (v) => {
+  const s = String(v || '').toLowerCase();
+  return s === '1' || s === 'on' || s === 'true';
+};
+
+const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+
+function abilityMod(score) {
+  const s = clamp(toInt(score), 1, 30);
+  if (s === 1) return -5;
+  if (s <= 3) return -4;
+  if (s <= 5) return -3;
+  if (s <= 7) return -2;
+  if (s <= 9) return -1;
+  if (s <= 11) return 0;
+  if (s <= 13) return 1;
+  if (s <= 15) return 2;
+  if (s <= 17) return 3;
+  if (s <= 19) return 4;
+  if (s <= 21) return 5;
+  if (s <= 23) return 6;
+  if (s <= 25) return 7;
+  if (s <= 27) return 8;
+  if (s <= 29) return 9;
+  return 10;
+}
+
+function levelFromPd(pd) {
+  const xp = Math.max(0, toInt(pd));
+  if (xp >= 3400) return 12;
+  if (xp >= 2900) return 11;
+  if (xp >= 2400) return 10;
+  if (xp >= 1900) return 9;
+  if (xp >= 1400) return 8;
+  if (xp >= 1100) return 7;
+  if (xp >= 800) return 6;
+  if (xp >= 500) return 5;
+  if (xp >= 300) return 4;
+  if (xp >= 150) return 3;
+  if (xp >= 50) return 2;
+  return 1;
+}
+
+function minPdForLevel(level) {
+  const lvl = clamp(toInt(level), 1, 12);
+  return ({1:0, 2:50, 3:150, 4:300, 5:500, 6:800, 7:1100, 8:1400, 9:1900, 10:2400, 11:2900, 12:3400})[lvl] || 0;
+}
+
+function pbFromLevel(level) {
+  const lvl = clamp(toInt(level), 1, 12);
+  if (lvl <= 4) return 2;
+  if (lvl <= 8) return 3;
+  return 4;
+}
+
+function injuryPenalty(vals) {
+  if (isChecked(vals.zranienie_krytyczny)) return -6;
+  if (isChecked(vals.zranienie_powazny)) return -4;
+  if (isChecked(vals.zranienie_znaczny)) return -2;
+  return 0;
+}
+
+function skillBonus(mod, pb, prof, spec) {
+  return mod + (prof ? pb : 0) + (spec ? pb * 2 : 0);
+}
+
+function syncLevelFromPd() {
+  getAttrs(['pd','poziom'], v => {
+    const lvl = levelFromPd(v.pd);
+    const current = clamp(toInt(v.poziom), 1, 12);
+    if (lvl !== current) {
+      setAttrs({ poziom: lvl }, {silent: true}, updateCore);
+    } else {
+      updateCore();
+    }
+  });
+}
+
+function syncPdFromLevel() {
+  getAttrs(['poziom','pd'], v => {
+    const lvl = clamp(toInt(v.poziom), 1, 12);
+    const minPd = minPdForLevel(lvl);
+    if (toInt(v.pd) !== minPd) {
+      setAttrs({ pd: minPd, poziom: lvl }, {silent: true}, updateCore);
+    } else {
+      updateCore();
+    }
+  });
+}
+
+function updateCore() {
+  getAttrs([
+    'poziom','pd','sila','zrecznosc','kondycja','inteligencja','madrosc','charyzma',
+    'wyczerpanie','zranienie_lekki','zranienie_znaczny','zranienie_powazny','zranienie_krytyczny','pancerz_mod_tt','inny_mod_tt','obciazenie_aktualne','obciazenie_uzytkowe',
+    'atletyka_prof','atletyka_spec','akrobatyka_prof','akrobatyka_spec','skradanie_prof','skradanie_spec','zwinne_dlonie_prof','zwinne_dlonie_spec',
+    'historia_prof','historia_spec','medycyna_prof','medycyna_spec','przyroda_prof','przyroda_spec','sledztwo_prof','sledztwo_spec','technika_prof','technika_spec',
+    'intuicja_prof','intuicja_spec','pojazdy_prof','pojazdy_spec','percepcja_prof','percepcja_spec','survival_prof','survival_spec','tresura_prof','tresura_spec',
+    'oszustwo_prof','oszustwo_spec','perswazja_prof','perswazja_spec','wystepy_prof','wystepy_spec','zastraszanie_prof','zastraszanie_spec',
+    'sila_ro_prof','zrecznosc_ro_prof','kondycja_ro_prof','inteligencja_ro_prof','madrosc_ro_prof','charyzma_ro_prof',
+    'inicjatywa_bonus'
+  ], v => {
+    const level = levelFromPd(v.pd || v.poziom);
+    const pb = pbFromLevel(level);
+    const sila_mod = abilityMod(v.sila);
+    const zrecznosc_mod = abilityMod(v.zrecznosc);
+    const kondycja_mod = abilityMod(v.kondycja);
+    const inteligencja_mod = abilityMod(v.inteligencja);
+    const madrosc_mod = abilityMod(v.madrosc);
+    const charyzma_mod = abilityMod(v.charyzma);
+
+    const fatigue = -2 * toInt(v.wyczerpanie);
+    const wound = injuryPenalty(v);
+    const load = toFloatNum(v.obciazenie_aktualne);
+    const useful = toFloatNum(v.obciazenie_uzytkowe);
+    let loadPenalty = 0;
+    if (useful > 0 && load > useful) loadPenalty = -2;
+    if (useful > 0 && load > useful * 1.5) loadPenalty = -4;
+    if (useful > 0 && load > useful * 2) loadPenalty = -6;
+
+    const tt = 10 + zrecznosc_mod + toInt(v.pancerz_mod_tt) + toInt(v.inny_mod_tt);
+    const passive = 10 + madrosc_mod;
+    const init = zrecznosc_mod + toInt(v.inicjatywa_bonus) + loadPenalty;
+
+    setAttrs({
+      poziom: level,
+      premia_bieglosci: pb,
+      sila_mod, zrecznosc_mod, kondycja_mod, inteligencja_mod, madrosc_mod, charyzma_mod,
+      sila_ro_bonus: isChecked(v.sila_ro_prof) ? pb : 0,
+      zrecznosc_ro_bonus: isChecked(v.zrecznosc_ro_prof) ? pb : 0,
+      kondycja_ro_bonus: isChecked(v.kondycja_ro_prof) ? pb : 0,
+      inteligencja_ro_bonus: isChecked(v.inteligencja_ro_prof) ? pb : 0,
+      madrosc_ro_bonus: isChecked(v.madrosc_ro_prof) ? pb : 0,
+      charyzma_ro_bonus: isChecked(v.charyzma_ro_prof) ? pb : 0,
+      atletyka_bonus: skillBonus(sila_mod, pb, isChecked(v.atletyka_prof), isChecked(v.atletyka_spec)),
+      akrobatyka_bonus: skillBonus(zrecznosc_mod, pb, isChecked(v.akrobatyka_prof), isChecked(v.akrobatyka_spec)),
+      skradanie_bonus: skillBonus(zrecznosc_mod, pb, isChecked(v.skradanie_prof), isChecked(v.skradanie_spec)),
+      zwinne_dlonie_bonus: skillBonus(zrecznosc_mod, pb, isChecked(v.zwinne_dlonie_prof), isChecked(v.zwinne_dlonie_spec)),
+      historia_bonus: skillBonus(inteligencja_mod, pb, isChecked(v.historia_prof), isChecked(v.historia_spec)),
+      medycyna_bonus: skillBonus(inteligencja_mod, pb, isChecked(v.medycyna_prof), isChecked(v.medycyna_spec)),
+      przyroda_bonus: skillBonus(inteligencja_mod, pb, isChecked(v.przyroda_prof), isChecked(v.przyroda_spec)),
+      sledztwo_bonus: skillBonus(inteligencja_mod, pb, isChecked(v.sledztwo_prof), isChecked(v.sledztwo_spec)),
+      technika_bonus: skillBonus(inteligencja_mod, pb, isChecked(v.technika_prof), isChecked(v.technika_spec)),
+      intuicja_bonus: skillBonus(madrosc_mod, pb, isChecked(v.intuicja_prof), isChecked(v.intuicja_spec)),
+      pojazdy_bonus: skillBonus(madrosc_mod, pb, isChecked(v.pojazdy_prof), isChecked(v.pojazdy_spec)),
+      percepcja_bonus: skillBonus(madrosc_mod, pb, isChecked(v.percepcja_prof), isChecked(v.percepcja_spec)),
+      survival_bonus: skillBonus(madrosc_mod, pb, isChecked(v.survival_prof), isChecked(v.survival_spec)),
+      tresura_bonus: skillBonus(madrosc_mod, pb, isChecked(v.tresura_prof), isChecked(v.tresura_spec)),
+      oszustwo_bonus: skillBonus(charyzma_mod, pb, isChecked(v.oszustwo_prof), isChecked(v.oszustwo_spec)),
+      perswazja_bonus: skillBonus(charyzma_mod, pb, isChecked(v.perswazja_prof), isChecked(v.perswazja_spec)),
+      wystepy_bonus: skillBonus(charyzma_mod, pb, isChecked(v.wystepy_prof), isChecked(v.wystepy_spec)),
+      zastraszanie_bonus: skillBonus(charyzma_mod, pb, isChecked(v.zastraszanie_prof), isChecked(v.zastraszanie_spec)),
+      kara_wyczerpanie: fatigue,
+      kara_zranienia: wound,
+      kara_obciazenia: loadPenalty,
+      kara_globalna: fatigue + wound + loadPenalty,
+      tt_ogolne: tt,
+      tt_ogolne_copy: tt,
+      inicjatywa: init,
+      pasywna_percepcja: passive
+    });
+  });
+}
+
+function sumSectionWeights(section, cb) {
+  const sectionName = section.startsWith('repeating_') ? section : `repeating_${section}`;
+  getSectionIDs(sectionName, ids => {
+    if (!ids.length) return cb(0);
+    const names = ids.map(id => `${sectionName}_${id}_waga`);
+    getAttrs(names, vals => cb(names.reduce((s, k) => s + toFloatNum(vals[k]), 0)));
+  });
+}
+
+function updateEncumbrance() {
+  getAttrs(['sila','pancerz_waga','helm_waga','inny_mod_waga','melee1_waga','melee2_waga','melee3_waga','ranged1_waga','ranged2_waga','ranged3_waga'], v => {
+    const useful = toInt(v.sila) * 5;
+    const max = toInt(v.sila) * 10;
+    const armor = +(
+      toFloatNum(v.pancerz_waga) +
+      toFloatNum(v.helm_waga) +
+      toFloatNum(v.inny_mod_waga)
+    ).toFixed(1);
+    const weapons = +(
+      toFloatNum(v.melee1_waga) +
+      toFloatNum(v.melee2_waga) +
+      toFloatNum(v.melee3_waga) +
+      toFloatNum(v.ranged1_waga) +
+      toFloatNum(v.ranged2_waga) +
+      toFloatNum(v.ranged3_waga)
+    ).toFixed(1);
+    sumSectionWeights('plecak', plecak => {
+      sumSectionWeights('juki', juki => {
+        const current = +(plecak + juki + armor + weapons).toFixed(1);
+        setAttrs({
+          suma_waga_broni: weapons,
+          suma_waga_pancerza: armor,
+          obciazenie_aktualne: current,
+          obciazenie_uzytkowe: useful,
+          obciazenie_maksymalne: max
+        });
+        updateCore();
+      });
+    });
+  });
+}
+
+function updateArmorWeightSum() {
+  getAttrs(['pancerz_waga','helm_waga','inny_mod_waga'], v => {
+    const armor = +(
+      toFloatNum(v.pancerz_waga) +
+      toFloatNum(v.helm_waga) +
+      toFloatNum(v.inny_mod_waga)
+    ).toFixed(1);
+    setAttrs({ suma_waga_pancerza: armor });
+  });
+}
+
+function clampAmmo(slot) {
+  getAttrs([`ammo${slot}_current`,`ammo${slot}_capacity`,`ammo${slot}_reserve`], v => {
+    const cap = Math.max(0, toInt(v[`ammo${slot}_capacity`]));
+    const cur = clamp(toInt(v[`ammo${slot}_current`]), 0, cap);
+    const reserve = Math.max(0, toInt(v[`ammo${slot}_reserve`]));
+    setAttrs({[`ammo${slot}_current`]: cur, [`ammo${slot}_reserve`]: reserve});
+  });
+}
+
+function sanitize(s) {
+  return String(s || '').replace(/[{}]/g, '').replace(/\|/g, '/');
+}
+
+function fireRanged(slot) {
+  getAttrs([
+    `ranged${slot}_nazwa`,`ranged${slot}_atak`,`ranged${slot}_obrazenia`,`ranged${slot}_zasieg`,`ranged${slot}_wlasciwosci`,
+    `ammo${slot}_current`,`ammo${slot}_capacity`,`ammo${slot}_reserve`,`kara_globalna`,`ammo${slot}_typ`
+  ], v => {
+    let cur = Math.max(0, toInt(v[`ammo${slot}_current`]));
+    const cap = Math.max(0, toInt(v[`ammo${slot}_capacity`]));
+    const reserve = Math.max(0, toInt(v[`ammo${slot}_reserve`]));
+    const title = sanitize(v[`ranged${slot}_nazwa`] || `Broń zasięgowa ${slot}`);
+    const range = sanitize(v[`ranged${slot}_zasieg`] || '-');
+    const details = sanitize(v[`ranged${slot}_wlasciwosci`] || '-');
+    const ammoType = sanitize(v[`ammo${slot}_typ`] || '-');
+    const attack = toInt(v[`ranged${slot}_atak`]) + toInt(v.kara_globalna);
+    const damage = sanitize(v[`ranged${slot}_obrazenia`] || '0');
+    let subtitle = 'Atak zasięgowy';
+    if (cur > 0) {
+      cur -= 1;
+      setAttrs({[`ammo${slot}_current`]: cur});
+    } else {
+      subtitle = 'Pusta broń';
+    }
+    startRoll(`&{template:neuro} {{title=${title}}} {{subtitle=${subtitle}}} {{roll=[[1d20+${attack}]]}} {{damage=[[${damage}]]}} {{range=${range}}} {{ammo=${cur}/${cap} | zapas ${reserve} | ${ammoType}}} {{details=${details}}}`, r => finishRoll(r.rollId));
+  });
+}
+
+function reloadAmmo(slot) {
+  getAttrs([`ammo${slot}_current`,`ammo${slot}_capacity`,`ammo${slot}_reserve`], v => {
+    let cur = Math.max(0, toInt(v[`ammo${slot}_current`]));
+    const cap = Math.max(0, toInt(v[`ammo${slot}_capacity`]));
+    let reserve = Math.max(0, toInt(v[`ammo${slot}_reserve`]));
+    const need = Math.max(0, cap - cur);
+    const load = Math.min(need, reserve);
+    cur += load;
+    reserve -= load;
+    setAttrs({[`ammo${slot}_current`]: cur, [`ammo${slot}_reserve`]: reserve});
+  });
+}
+
+on('sheet:opened change:pd', syncLevelFromPd);
+on('change:poziom', syncPdFromLevel);
+on('change:sila change:zrecznosc change:kondycja change:inteligencja change:madrosc change:charyzma change:wyczerpanie change:zranienie_lekki change:zranienie_znaczny change:zranienie_powazny change:zranienie_krytyczny change:pancerz_mod_tt change:inny_mod_tt change:obciazenie_aktualne change:obciazenie_uzytkowe change:atletyka_prof change:atletyka_spec change:akrobatyka_prof change:akrobatyka_spec change:skradanie_prof change:skradanie_spec change:zwinne_dlonie_prof change:zwinne_dlonie_spec change:historia_prof change:historia_spec change:medycyna_prof change:medycyna_spec change:przyroda_prof change:przyroda_spec change:sledztwo_prof change:sledztwo_spec change:technika_prof change:technika_spec change:intuicja_prof change:intuicja_spec change:pojazdy_prof change:pojazdy_spec change:percepcja_prof change:percepcja_spec change:survival_prof change:survival_spec change:tresura_prof change:tresura_spec change:oszustwo_prof change:oszustwo_spec change:perswazja_prof change:perswazja_spec change:wystepy_prof change:wystepy_spec change:zastraszanie_prof change:zastraszanie_spec change:sila_ro_prof change:zrecznosc_ro_prof change:kondycja_ro_prof change:inteligencja_ro_prof change:madrosc_ro_prof change:charyzma_ro_prof change:inicjatywa_bonus', updateCore);
+on('sheet:opened change:pancerz_waga change:helm_waga change:inny_mod_waga', updateArmorWeightSum);
+on('sheet:opened change:sila change:pancerz_waga change:helm_waga change:inny_mod_waga change:melee1_waga change:melee2_waga change:melee3_waga change:ranged1_waga change:ranged2_waga change:ranged3_waga change:repeating_plecak:waga change:repeating_juki:waga remove:repeating_plecak remove:repeating_juki', updateEncumbrance);
+on('sheet:opened change:ammo1_current change:ammo1_capacity change:ammo1_reserve change:ammo2_current change:ammo2_capacity change:ammo2_reserve change:ammo3_current change:ammo3_capacity change:ammo3_reserve', () => { clampAmmo(1); clampAmmo(2); clampAmmo(3); });
+on('clicked:ranged1_attack', () => fireRanged(1));
+on('clicked:ranged2_attack', () => fireRanged(2));
+on('clicked:ranged3_attack', () => fireRanged(3));
+on('clicked:reload_ammo1', () => reloadAmmo(1));
+on('clicked:reload_ammo2', () => reloadAmmo(2));
+on('clicked:reload_ammo3', () => reloadAmmo(3));
+</script>
+
+<script>
+(() => {
+  // Browser test fallback: mirrors Roll20 worker behavior for ability mods and load.
+  const strengthInput = document.querySelector('input[name="attr_sila"]');
+  const armorSumInput = document.querySelector('input[name="attr_suma_waga_pancerza"]');
+  const weaponSumInput = document.querySelector('input[name="attr_suma_waga_broni"]');
+  const currentLoadInput = document.querySelector('input[name="attr_obciazenie_aktualne"]');
+  const usefulLoadInput = document.querySelector('input[name="attr_obciazenie_uzytkowe"]');
+  const maxLoadInput = document.querySelector('input[name="attr_obciazenie_maksymalne"]');
+  const passiveInput = document.querySelector('input[name="attr_pasywna_percepcja"]');
+  const armorTtInput = document.querySelector('input[name="attr_pancerz_mod_tt"]');
+  const otherTtInput = document.querySelector('input[name="attr_inny_mod_tt"]');
+  const abilityFields = [
+    { score: 'attr_sila', mod: 'attr_sila_mod' },
+    { score: 'attr_zrecznosc', mod: 'attr_zrecznosc_mod' },
+    { score: 'attr_kondycja', mod: 'attr_kondycja_mod' },
+    { score: 'attr_inteligencja', mod: 'attr_inteligencja_mod' },
+    { score: 'attr_madrosc', mod: 'attr_madrosc_mod' },
+    { score: 'attr_charyzma', mod: 'attr_charyzma_mod' }
+  ];
+  const skillDefs = [
+    { bonus: 'attr_atletyka_bonus', score: 'attr_sila', prof: 'attr_atletyka_prof', spec: 'attr_atletyka_spec' },
+    { bonus: 'attr_akrobatyka_bonus', score: 'attr_zrecznosc', prof: 'attr_akrobatyka_prof', spec: 'attr_akrobatyka_spec' },
+    { bonus: 'attr_skradanie_bonus', score: 'attr_zrecznosc', prof: 'attr_skradanie_prof', spec: 'attr_skradanie_spec' },
+    { bonus: 'attr_zwinne_dlonie_bonus', score: 'attr_zrecznosc', prof: 'attr_zwinne_dlonie_prof', spec: 'attr_zwinne_dlonie_spec' },
+    { bonus: 'attr_historia_bonus', score: 'attr_inteligencja', prof: 'attr_historia_prof', spec: 'attr_historia_spec' },
+    { bonus: 'attr_medycyna_bonus', score: 'attr_inteligencja', prof: 'attr_medycyna_prof', spec: 'attr_medycyna_spec' },
+    { bonus: 'attr_przyroda_bonus', score: 'attr_inteligencja', prof: 'attr_przyroda_prof', spec: 'attr_przyroda_spec' },
+    { bonus: 'attr_sledztwo_bonus', score: 'attr_inteligencja', prof: 'attr_sledztwo_prof', spec: 'attr_sledztwo_spec' },
+    { bonus: 'attr_technika_bonus', score: 'attr_inteligencja', prof: 'attr_technika_prof', spec: 'attr_technika_spec' },
+    { bonus: 'attr_intuicja_bonus', score: 'attr_madrosc', prof: 'attr_intuicja_prof', spec: 'attr_intuicja_spec' },
+    { bonus: 'attr_pojazdy_bonus', score: 'attr_madrosc', prof: 'attr_pojazdy_prof', spec: 'attr_pojazdy_spec' },
+    { bonus: 'attr_percepcja_bonus', score: 'attr_madrosc', prof: 'attr_percepcja_prof', spec: 'attr_percepcja_spec' },
+    { bonus: 'attr_survival_bonus', score: 'attr_madrosc', prof: 'attr_survival_prof', spec: 'attr_survival_spec' },
+    { bonus: 'attr_tresura_bonus', score: 'attr_madrosc', prof: 'attr_tresura_prof', spec: 'attr_tresura_spec' },
+    { bonus: 'attr_oszustwo_bonus', score: 'attr_charyzma', prof: 'attr_oszustwo_prof', spec: 'attr_oszustwo_spec' },
+    { bonus: 'attr_perswazja_bonus', score: 'attr_charyzma', prof: 'attr_perswazja_prof', spec: 'attr_perswazja_spec' },
+    { bonus: 'attr_wystepy_bonus', score: 'attr_charyzma', prof: 'attr_wystepy_prof', spec: 'attr_wystepy_spec' },
+    { bonus: 'attr_zastraszanie_bonus', score: 'attr_charyzma', prof: 'attr_zastraszanie_prof', spec: 'attr_zastraszanie_spec' }
+  ];
+
+  if (!strengthInput && !armorSumInput && !weaponSumInput && !currentLoadInput && !usefulLoadInput && !maxLoadInput) return;
+
+  const toFloatNum = (v) => {
+    const n = parseFloat(String(v || '').replace(',', '.'));
+    return Number.isNaN(n) ? 0 : n;
+  };
+
+  const toInt = (v) => {
+    const n = parseInt(v, 10);
+    return Number.isNaN(n) ? 0 : n;
+  };
+
+  const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+
+  const abilityMod = (score) => {
+    const s = clamp(toInt(score), 1, 30);
+    if (s === 1) return -5;
+    if (s <= 3) return -4;
+    if (s <= 5) return -3;
+    if (s <= 7) return -2;
+    if (s <= 9) return -1;
+    if (s <= 11) return 0;
+    if (s <= 13) return 1;
+    if (s <= 15) return 2;
+    if (s <= 17) return 3;
+    if (s <= 19) return 4;
+    if (s <= 21) return 5;
+    if (s <= 23) return 6;
+    if (s <= 25) return 7;
+    if (s <= 27) return 8;
+    if (s <= 29) return 9;
+    return 10;
+  };
+
+  const setInputValuesByName = (name, value) => {
+    document.querySelectorAll(`input[name="${name}"]`).forEach((input) => {
+      input.value = value;
+    });
+  };
+
+  const isCheckedByName = (name) => {
+    const input = document.querySelector(`input[name="${name}"]`);
+    return !!(input && 'checked' in input && input.checked);
+  };
+
+  const getProficiencyBonus = () => {
+    const pbInput = document.querySelector('input[name="attr_premia_bieglosci"]');
+    return toInt(pbInput ? pbInput.value : 0);
+  };
+
+  const syncAbilityMods = () => {
+    abilityFields.forEach(({ score, mod }) => {
+      const scoreInput = document.querySelector(`input[name="${score}"]`);
+      const modValue = abilityMod(scoreInput ? scoreInput.value : 0);
+      setInputValuesByName(mod, modValue);
+    });
+  };
+
+  const syncSkillBonuses = () => {
+    const pb = getProficiencyBonus();
+    skillDefs.forEach(({ bonus, score, prof, spec }) => {
+      const scoreInput = document.querySelector(`input[name="${score}"]`);
+      const mod = abilityMod(scoreInput ? scoreInput.value : 0);
+      const total = mod + (isCheckedByName(prof) ? pb : 0) + (isCheckedByName(spec) ? pb * 2 : 0);
+      setInputValuesByName(bonus, total);
+    });
+  };
+
+  const syncPassivePerception = () => {
+    if (!passiveInput) return;
+    const wis = toInt(document.querySelector('input[name="attr_madrosc"]')?.value || 0);
+    passiveInput.value = String(10 + abilityMod(wis));
+  };
+
+  const syncTtFields = () => {
+    const dex = toInt(document.querySelector('input[name="attr_zrecznosc"]')?.value || 0);
+    const tt = 10 + abilityMod(dex) + toInt(armorTtInput ? armorTtInput.value : 0) + toInt(otherTtInput ? otherTtInput.value : 0);
+    setInputValuesByName('attr_tt_ogolne', tt);
+    setInputValuesByName('attr_tt_ogolne_copy', tt);
+  };
+
+  const syncInicjatywa = () => {
+    const dex = toInt(document.querySelector('input[name="attr_zrecznosc"]')?.value || 0);
+    const bonus = toInt(document.querySelector('input[name="attr_inicjatywa_bonus"]')?.value || 0);
+    setInputValuesByName('attr_inicjatywa', abilityMod(dex) + bonus);
+  };
+
+  const getArmorWeightSum = () => {
+    const armorWeights = document.querySelectorAll('input[name="attr_pancerz_waga"], input[name="attr_helm_waga"], input[name="attr_inny_mod_waga"]');
+    let sum = 0;
+    armorWeights.forEach((el) => {
+      sum += toFloatNum(el.value);
+    });
+    return sum;
+  };
+
+  const getPlecakWeightSum = () => {
+    const plecakWeights = document.querySelectorAll('.repeating_plecak input[name="attr_waga"]');
+    let sum = 0;
+    plecakWeights.forEach((el) => {
+      sum += toFloatNum(el.value);
+    });
+    return sum;
+  };
+
+  const getJukiWeightSum = () => {
+    const jukiWeights = document.querySelectorAll('.repeating_juki input[name="attr_waga"]');
+    let sum = 0;
+    jukiWeights.forEach((el) => {
+      sum += toFloatNum(el.value);
+    });
+    return sum;
+  };
+
+  const getWeaponWeightSum = () => {
+    const weaponWeights = document.querySelectorAll('input[name="attr_melee1_waga"], input[name="attr_melee2_waga"], input[name="attr_melee3_waga"], input[name="attr_ranged1_waga"], input[name="attr_ranged2_waga"], input[name="attr_ranged3_waga"]');
+    let sum = 0;
+    weaponWeights.forEach((el) => {
+      sum += toFloatNum(el.value);
+    });
+    return sum;
+  };
+
+  const syncLoadFields = () => {
+    const strength = toInt(strengthInput ? strengthInput.value : 0);
+    const armor = getArmorWeightSum();
+    const weapons = getWeaponWeightSum();
+    const plecak = getPlecakWeightSum();
+    const juki = getJukiWeightSum();
+    const current = armor + weapons + plecak + juki;
+    const useful = strength * 5;
+    const max = strength * 10;
+
+    if (armorSumInput) {
+      armorSumInput.value = armor.toFixed(1);
+    }
+
+    if (weaponSumInput) {
+      weaponSumInput.value = weapons.toFixed(1);
+    }
+
+    if (currentLoadInput) {
+      currentLoadInput.value = current.toFixed(1);
+    }
+
+    if (usefulLoadInput) {
+      usefulLoadInput.value = useful.toFixed(1);
+    }
+
+    if (maxLoadInput) {
+      maxLoadInput.value = max.toFixed(1);
+    }
+
+    syncAbilityMods();
+    syncSkillBonuses();
+    syncPassivePerception();
+    syncTtFields();
+    syncInicjatywa();
+  };
+
+  document.addEventListener('input', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    if (target.matches('input[name="attr_sila"], input[name="attr_zrecznosc"], input[name="attr_kondycja"], input[name="attr_inteligencja"], input[name="attr_madrosc"], input[name="attr_charyzma"], input[name="attr_premia_bieglosci"], input[name$="_prof"], input[name$="_spec"], input[name="attr_pancerz_waga"], input[name="attr_helm_waga"], input[name="attr_inny_mod_waga"], input[name="attr_pancerz_mod_tt"], input[name="attr_inny_mod_tt"], input[name="attr_inicjatywa_bonus"], input[name="attr_melee1_waga"], input[name="attr_melee2_waga"], input[name="attr_melee3_waga"], input[name="attr_ranged1_waga"], input[name="attr_ranged2_waga"], input[name="attr_ranged3_waga"], .repeating_plecak input[name="attr_waga"], .repeating_juki input[name="attr_waga"]')) {
+      syncLoadFields();
+    }
+  });
+
+  document.addEventListener('change', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    if (target.matches('input[name="attr_sila"], input[name="attr_zrecznosc"], input[name="attr_kondycja"], input[name="attr_inteligencja"], input[name="attr_madrosc"], input[name="attr_charyzma"], input[name="attr_premia_bieglosci"], input[name$="_prof"], input[name$="_spec"], input[name="attr_pancerz_waga"], input[name="attr_helm_waga"], input[name="attr_inny_mod_waga"], input[name="attr_pancerz_mod_tt"], input[name="attr_inny_mod_tt"], input[name="attr_inicjatywa_bonus"], input[name="attr_melee1_waga"], input[name="attr_melee2_waga"], input[name="attr_melee3_waga"], input[name="attr_ranged1_waga"], input[name="attr_ranged2_waga"], input[name="attr_ranged3_waga"], .repeating_plecak input[name="attr_waga"], .repeating_juki input[name="attr_waga"]')) {
+      syncLoadFields();
+    }
+  });
+
+  const plecakContainer = document.querySelector('.repeating_plecak');
+  if (plecakContainer) {
+    const observer = new MutationObserver(() => syncLoadFields());
+    observer.observe(plecakContainer, { childList: true, subtree: true });
+  }
+
+  const jukiContainer = document.querySelector('.repeating_juki');
+  if (jukiContainer) {
+    const observer = new MutationObserver(() => syncLoadFields());
+    observer.observe(jukiContainer, { childList: true, subtree: true });
+  }
+
+  syncLoadFields();
+})();
+</script>

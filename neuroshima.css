@@ -1,598 +1,312 @@
-.charsheet {
-  --ns-paper: #ece9e2;
-  --ns-panel: #f6f4ef;
-  --ns-panel-2: #e6e1d8;
-  --ns-ink: #1f1f1f;
-  --ns-line: #57534e;
-  --ns-line-soft: #8e887f;
-  --ns-accent: #2f8f78;
-  --ns-rust: #8a6a32;
-  --ns-warning-1: #1a1a1a;
-  --ns-warning-2: #d6a11d;
-  --ns-shadow: rgba(0, 0, 0, 0.18);
-
-  box-sizing: border-box;
-  min-width: 860px;
-  background:
-    linear-gradient(180deg, rgba(255,255,255,.28), rgba(0,0,0,.03)),
-    radial-gradient(circle at top left, rgba(255,255,255,.4), transparent 30%),
-    var(--ns-paper);
-  color: var(--ns-ink);
-  font-family: Arial, Helvetica, sans-serif;
-  padding: 8px;
-}
-
-.charsheet *,
-.charsheet *::before,
-.charsheet *::after {
-  box-sizing: border-box;
-}
-
-/* ---- baza ---- */
-.charsheet .sheet-neuroshima-v3 {
-  position: relative;
-  border: 8px solid transparent;
-  border-image: repeating-linear-gradient(
-    -45deg,
-    var(--ns-warning-1) 0 9px,
-    var(--ns-warning-2) 9px 18px
-  ) 10;
-  background: linear-gradient(180deg, #f4f1eb 0%, #e8e3db 100%);
-  padding: 12px;
-  box-shadow: 0 8px 24px var(--ns-shadow);
-}
-
-.charsheet .sheet-page {
-  display: none;
-}
-
-.charsheet input.sheet-tab {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.charsheet .sheet-tab-label {
-  display: inline-block;
-  margin: 0 6px 10px 0;
-  padding: 7px 14px;
-  border: 2px solid var(--ns-line);
-  border-radius: 999px;
-  background: linear-gradient(180deg, #fbfaf7, #ddd7cd);
-  color: var(--ns-ink);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-  font-size: 11px;
-  box-shadow: 0 2px 0 rgba(0,0,0,.08);
-  cursor: pointer;
-}
-
-.charsheet input.sheet-tab:checked + .sheet-tab-label {
-  background: linear-gradient(180deg, var(--ns-accent), #236c5a);
-  color: #fff;
-  border-color: #17493d;
-}
-
-.charsheet #sheet-tab-glowna-v3:checked ~ .sheet-page-glowna,
-.charsheet #sheet-tab-ekwipunek-v3:checked ~ .sheet-page-ekwipunek,
-.charsheet #sheet-tab-fabula-v3:checked ~ .sheet-page-fabula {
-  display: block;
-}
-
-/* ---- typografia i elementy wspólne ---- */
-.charsheet .sheet-logo {
-  font-size: 42px;
-  line-height: .9;
-  font-weight: 900;
-  letter-spacing: .03em;
-  font-style: italic;
-}
-
-.charsheet .sheet-sublogo {
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: #333;
-}
-
-.charsheet .sheet-author {
-  text-align: center;
-  font-size: 10px;
-  color: #444;
-  margin-top: 4px;
-  letter-spacing: .08em;
-  font-style: italic;
-  opacity: 0.75;
-}
-
-.charsheet .sheet-panel-title,
-.charsheet .sheet-attr-head,
-.sheet-rolltemplate-neuro .sheet-rt-head {
-  position: relative;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-  font-weight: 900;
-}
-
-.charsheet .sheet-panel-title {
-  display: inline-block;
-  margin: -22px auto 10px;
-  padding: 4px 14px;
-  background: linear-gradient(180deg, #faf9f6, #dfd8ce);
-  border: 2px solid var(--ns-line);
-  border-radius: 999px;
-  font-size: 11px;
-  text-align: center;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.charsheet .sheet-panel-box,
-.charsheet .sheet-attribute-card,
-.charsheet .sheet-logo-box,
-.charsheet .sheet-ident-box,
-.charsheet .sheet-hand-items {
-  position: relative;
-  background: linear-gradient(180deg, var(--ns-panel) 0%, var(--ns-panel-2) 100%);
-  border: 2px solid var(--ns-line);
-  border-radius: 8px;
-  padding: 12px;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.45);
-}
-
-.charsheet .sheet-panel-box::before,
-.charsheet .sheet-attribute-card::before,
-.charsheet .sheet-logo-box::before,
-.charsheet .sheet-ident-box::before,
-.charsheet .sheet-hand-items::before,
-.sheet-rolltemplate-neuro .sheet-rt-box::before {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  border: 1px solid rgba(87,83,78,.35);
-  border-radius: 5px;
-  pointer-events: none;
-}
-
-.charsheet .sheet-span-2 {
-  grid-column: span 2;
-}
-
-/* ---- formularze ---- */
-.charsheet label {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .03em;
-  margin: 0;
-}
-
-.charsheet input[type="text"],
-.charsheet input[type="number"],
-.charsheet textarea,
-.charsheet select {
-  width: 100%;
-  min-height: 28px;
-  margin: 0;
-  border: 1px solid var(--ns-line-soft);
-  border-radius: 4px;
-  background: rgba(255,255,255,.72);
-  color: var(--ns-ink);
-  padding: 4px 7px;
-  font-size: 12px;
-  line-height: 1.25;
-  box-shadow: inset 0 1px 2px rgba(0,0,0,.06);
-}
-
-.charsheet input[readonly] {
-  background: rgba(60,60,60,.08);
-  font-weight: 700;
-}
-
-.charsheet textarea {
-  min-height: 84px;
-  resize: vertical;
-}
-
-.charsheet select {
-  padding-right: 22px;
-}
-
-.charsheet input[type="checkbox"] {
-  width: 14px;
-  height: 14px;
-  margin: 0;
-  accent-color: var(--ns-accent);
-}
-
-.charsheet .sheet-check-inline {
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 6px;
-  white-space: nowrap;
-}
-
-/* ---- przyciski ---- */
-.charsheet button[type="roll"],
-.charsheet button[type="action"] {
-  margin: 0;
-  min-width: 28px;
-  min-height: 28px;
-  border: 1px solid #3f3b37;
-  border-radius: 4px;
-  background: linear-gradient(180deg, #3c3c3c, #1f1f1f);
-  color: #fff;
-  font-weight: 800;
-  text-shadow: none;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
-}
-
-.charsheet button[type="roll"]:hover,
-.charsheet button[type="action"]:hover {
-  background: linear-gradient(180deg, #4b4b4b, #222);
-}
-
-.charsheet .sheet-mini-roll {
-  width: 30px;
-  font-size: 10px;
-  padding: 0;
-}
-
-.charsheet .sheet-attack-btn {
-  background: linear-gradient(180deg, #22594d, #153a31);
-}
-
-.charsheet .sheet-dmg-btn,
-.charsheet .sheet-fuks-button {
-  background: linear-gradient(180deg, #8a6a32, #62491f);
-}
-
-/* ---- header ---- */
-.charsheet .sheet-header-grid {
-  display: grid;
-  grid-template-columns: 1.2fr 2.1fr 1.45fr;
-  gap: 10px;
-  align-items: stretch;
-  margin-bottom: 10px;
-}
-
-.charsheet .sheet-logo-box {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  min-height: 112px;
-}
-
-.charsheet .sheet-ident-box {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.charsheet .sheet-ident-box label:first-child,
-.charsheet .sheet-ident-box label:nth-child(2),
-.charsheet .sheet-ident-box label:nth-child(3) {
-  grid-column: span 2;
-}
-
-.charsheet .sheet-hand-items {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.charsheet .sheet-hand-items .sheet-panel-title {
-  margin-bottom: 8px;
-}
-
-/* ---- główny layout ---- */
-.charsheet .sheet-main-grid {
-  display: grid;
-  grid-template-columns: 1.1fr .95fr 1.35fr;
-  gap: 10px;
-  align-items: start;
-}
-
-.charsheet .sheet-left-column,
-.charsheet .sheet-middle-column,
-.charsheet .sheet-right-column {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-/* ---- cechy ---- */
-.charsheet .sheet-attr-head {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  gap: 6px;
-  align-items: center;
-  margin-bottom: 8px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid rgba(87,83,78,.35);
-  font-size: 14px;
-}
-
-.charsheet .sheet-attr-core {
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
-  gap: 6px;
-  align-items: end;
-  margin-bottom: 7px;
-}
-
-.charsheet .sheet-skill-row {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) auto auto 52px 30px;
-  gap: 6px;
-  align-items: center;
-  padding: 4px 0;
-  border-top: 1px dotted rgba(87,83,78,.35);
-}
-
-.charsheet .sheet-skill-row span {
-  min-width: 0;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .03em;
-}
-
-.charsheet .sheet-skill-row input[type="number"] {
-  text-align: center;
-  padding-left: 4px;
-  padding-right: 4px;
-}
-
-/* ---- środek ---- */
-.charsheet .sheet-stats-ribbon {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0,1fr));
-  gap: 8px;
-  padding: 10px;
-  border: 2px solid var(--ns-line);
-  border-radius: 8px;
-  background: linear-gradient(180deg, #f7f5f0, #ddd8cf);
-}
-
-.charsheet .sheet-fuks-box {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 6px;
-  align-items: end;
-}
-
-.charsheet .sheet-vitals-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0,1fr));
-  gap: 10px;
-}
-
-.charsheet .sheet-row-2,
-.charsheet .sheet-row-3,
-.charsheet .sheet-death-box,
-.charsheet .sheet-weapon-prof-grid,
-.charsheet .sheet-load-grid,
-.charsheet .sheet-armor-grid,
-.charsheet .sheet-eq-grid,
-.charsheet .sheet-fab-grid {
-  display: grid;
-  gap: 8px;
-}
-
-.charsheet .sheet-row-2 {
-  grid-template-columns: repeat(2, minmax(0,1fr));
-}
-
-.charsheet .sheet-row-3 {
-  grid-template-columns: repeat(3, minmax(0,1fr));
-}
-
-.charsheet .sheet-death-box {
-  grid-template-columns: repeat(3, minmax(0,1fr));
-}
-
-.charsheet .sheet-injury-list {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.charsheet .sheet-injury-option {
-  display: grid;
-  grid-template-columns: 16px 12px minmax(64px,auto) 1fr;
-  gap: 6px;
-  align-items: center;
-  font-size: 10px;
-}
-
-.charsheet .sheet-injury-option input {
-  justify-self: center;
-}
-
-.charsheet .sheet-injury-mark {
-  width: 10px;
-  height: 10px;
-  border: 1px solid var(--ns-line);
-  transform: rotate(45deg);
-  background: #f8f7f3;
-}
-
-.charsheet .sheet-injury-name {
-  font-weight: 800;
-  text-transform: uppercase;
-}
-
-.charsheet .sheet-injury-desc {
-  color: #444;
-}
-
-.charsheet .sheet-armor-grid {
-  grid-template-columns: repeat(3, minmax(0,1fr));
-}
-
-.charsheet .sheet-armor-grid > span {
-  display: none;
-}
-
-.charsheet .sheet-weapon-prof-grid {
-  grid-template-columns: repeat(2, minmax(0,1fr));
-}
-
-.charsheet .sheet-talent-row {
-  display: grid;
-  grid-template-columns: 1.2fr 2fr 1fr;
-  gap: 8px;
-  align-items: stretch;
-}
-
-.charsheet .sheet-talent-row textarea {
-  min-height: 70px;
-}
-
-.charsheet .sheet-talent-side {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 8px;
-}
-
-/* ---- broń ---- */
-.charsheet .sheet-weapon-header,
-.charsheet .sheet-weapon-fixed-row,
-.charsheet .sheet-ammo-grid-header,
-.charsheet .sheet-ammo-grid-row,
-.charsheet .sheet-item-row {
-  width: 100%;
-}
-
-.charsheet .sheet-weapon-header,
-.charsheet .sheet-item-head,
-.charsheet .sheet-ammo-grid-header {
-  padding: 0 0 5px;
-  border-bottom: 2px solid rgba(87,83,78,.45);
-  font-size: 10px;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-}
-
-.charsheet .sheet-weapon-fixed-row,
-.charsheet .sheet-ammo-grid-row,
-.charsheet .sheet-item-row {
-  margin-top: 6px;
-}
-
-.charsheet .sheet-weapon-fixed-row input,
-.charsheet .sheet-ammo-grid-row input,
-.charsheet .sheet-item-row input {
-  min-width: 0;
-}
-
-/* ---- eq/fabuła ---- */
-.charsheet .sheet-eq-grid {
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: 10px;
-}
-
-.charsheet .sheet-load-grid {
-  grid-template-columns: repeat(2, minmax(0,1fr));
-  margin-top: 10px;
-}
-
-.charsheet .sheet-fab-grid {
-  grid-template-columns: 1fr 1fr 1.15fr;
-  align-items: start;
-}
-
-.charsheet .sheet-fab-grid textarea {
-  min-height: 140px;
-}
-
-.charsheet .sheet-page-fabula .sheet-panel-box:nth-child(1) textarea,
-.charsheet .sheet-page-fabula .sheet-panel-box:nth-child(2) textarea {
-  min-height: 72px;
-}
-
-/* ---- repeating fieldsets ---- */
-.charsheet fieldset {
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.charsheet .repcontrol,
-.charsheet .repcontainer .repitem + .repitem {
-  margin-top: 8px;
-}
-
-.charsheet .repcontrol_add,
-.charsheet .repcontrol_edit,
-.charsheet .repcontrol_del,
-.charsheet .repcontrol_move {
-  border: 1px solid var(--ns-line);
-  border-radius: 4px;
-  background: linear-gradient(180deg, #efebe3, #d5cec2);
-  color: var(--ns-ink);
-  font-size: 11px;
-  font-weight: 700;
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&display=swap");
+
+/* Neuroshima 5E · 6.0.0-beta.9 · wydanie podręcznikowe */
+.charsheet { min-width:0!important; padding:0!important; background:#e4e0d2; }
+.charsheet .sheet-neuro-v5 { width:100%; min-width:0; max-width:1590px; margin:auto; padding:10px; color:#222020; background:#f1ede1; font:15px/1.36 "Trebuchet MS",Arial,sans-serif; text-align:left; font-variant-numeric:tabular-nums; }
+.charsheet .sheet-neuro-v5 *, .charsheet .sheet-neuro-v5 *::before, .charsheet .sheet-neuro-v5 *::after {box-sizing:border-box;min-width:0}
+.charsheet .sheet-neuro-v5 label {display:block; width:auto; font:700 13px/1.35 Arial,sans-serif; color:#222020; margin:0;padding:0; white-space:normal;}
+.charsheet .sheet-neuro-v5 input[type=text],.charsheet .sheet-neuro-v5 input[type=number],.charsheet .sheet-neuro-v5 select,.charsheet .sheet-neuro-v5 textarea {box-sizing:border-box;display:block;width:100%!important;max-width:100%;margin:2px 0 0;padding:5px 7px;min-height:34px;height:34px;border:1px solid #a69a82;border-radius:1px;color:#222020!important;background:#fcfaf1!important;box-shadow:none;font:15px/1.25 Arial,sans-serif;text-transform:none;text-align:left;}
+.charsheet .sheet-neuro-v5 input[type=number] {text-align:center; font-weight:700; padding:3px;appearance:textfield;-moz-appearance:textfield}
+.charsheet input[type=number]::-webkit-inner-spin-button,.charsheet input[type=number]::-webkit-outer-spin-button {-webkit-appearance:none;margin:0;}
+.charsheet .sheet-neuro-v5 textarea {min-height:78px;height:96px;resize:vertical;white-space:pre-wrap;}
+.charsheet .sheet-neuro-v5 input[readonly] {background:#ede6d4!important;border-color:transparent;color:#134c42!important}
+.charsheet .sheet-neuro-v5 input[type=checkbox],.charsheet .sheet-neuro-v5 input[type=radio] {width:17px!important;height:17px;flex-shrink:0;accent-color:#1d685b;cursor:pointer;margin:0;vertical-align:middle}
+.charsheet .sheet-neuro-v5 input::placeholder,.charsheet .sheet-neuro-v5 textarea::placeholder {color:#585143!important;opacity:1}
+.charsheet .sheet-neuro-v5 button[type=roll],.charsheet .sheet-neuro-v5 button[type=action],.charsheet label.sheet-row-trigger,.charsheet .repcontrol .btn {display:inline-block;cursor:pointer;min-height:34px;height:auto;width:auto; margin:0;padding:6px 11px;color:#fcfaf1;background:#1d685b;border:1px solid transparent;box-shadow:none;text-shadow:none;border-radius:1px;font:700 14px/1.3 Arial,sans-serif;white-space:normal;text-align:center;letter-spacing:0;}
+.charsheet .sheet-neuro-v5 button[type=roll]::before,.charsheet .sheet-neuro-v5 button[type=action]::before {content:""; display:none}
+.charsheet .sheet-neuro-v5 button:hover,.charsheet label.sheet-row-trigger:hover,.charsheet .repcontrol .btn:hover {background:#282827!important;color:#fcfaf1!important;box-shadow:inset 0 -3px #e2bf82!important}
+.charsheet .sheet-neuro-v5 :focus-visible {outline:3px solid #985e17!important;outline-offset:1px}
+.charsheet .sheet-neuro-v5 p {font:15px/1.45 Arial,sans-serif;color:#222020;margin:4px 0 8px;overflow-wrap:anywhere}
+.charsheet .sheet-neuro-v5 h1 {margin:0;color:#1d685b;font:900 26px/1.15 "Barlow Condensed",Arial,sans-serif;overflow-wrap:anywhere}
+.charsheet .sheet-neuro-v5 small {font-size:13px;line-height:1.3;}
+.charsheet .sheet-neuro-v5 .sheet-hint,.charsheet .sheet-mod-help,.charsheet .sheet-death-status,.charsheet .sheet-pack-summary,.charsheet .sheet-npc-legendary-note,.charsheet .sheet-emptykit {font-size:14px;line-height:1.4;padding:8px 10px;background:#f1ede1;color:#222020;border-left:3px solid #1d685b}
+.charsheet .sheet-neuro-v5 .sheet-inline-check,.charsheet .sheet-neuro-v5 .sheet-armor-training label,.charsheet .sheet-neuro-v5 .sheet-weapon-prof-frame label {display:flex;align-items:center;gap:7px;cursor:pointer;min-height:31px;}
+.charsheet .repcontrol {padding-top:7px;min-height:38px}
+.charsheet .repcontrol .btn {font-size:13px;min-height:29px;padding:4px 9px;background:#f1ede1;color:#134c42;border-color:#a69a82}
+.charsheet .sheet-neuro-v5 label.sheet-row-trigger {display:flex;position:relative;align-items:center;justify-content:center;overflow:hidden;}
+.charsheet .sheet-neuro-v5 .sheet-row-trigger input[type=checkbox],.charsheet .sheet-neuro-v5 .sheet-exhaustion-track input[type=radio] {position:absolute;left:0;top:0;width:100%!important;height:100%;opacity:0;z-index:2;cursor:pointer}
+.charsheet .sheet-row-trigger:focus-within {outline:2px solid #985e17}
+.charsheet .sheet-row-trigger span {pointer-events:none;color:white}
+.charsheet .sheet-topbar,.charsheet .sheet-rollbar,.charsheet .sheet-tabs,.charsheet .sheet-npc-tabs,.charsheet .sheet-line,.charsheet .sheet-vitals,.charsheet .sheet-pwbuttons,.charsheet .sheet-statusbar,.charsheet .sheet-slot-values,.charsheet .sheet-slot-actions,.charsheet .sheet-npc-toolbar,.charsheet .sheet-refresh,.charsheet .sheet-armor-training,.charsheet .sheet-condition-summary {display:flex;flex-flow:row wrap;gap:8px;align-items:center;}
+.charsheet .sheet-topbar {padding:10px 14px;color:#fcfaf1;background:#282827;border-top:4px solid #e2bf82;border-radius:1px;gap:14px;}
+.charsheet .sheet-brand {padding:0 15px 0 0;border-right:1px solid #796e5b;}
+.charsheet .sheet-brand b {display:block;color:#e2bf82;letter-spacing:1px;font:900 23px/1.1 "Barlow Condensed",Arial,sans-serif}
+.charsheet .sheet-brand small {display:block;color:#f4f2e5;letter-spacing:2px;font:bold 11px/1.4 Arial,sans-serif}
+.charsheet .sheet-who {flex:1 1 124px;font-size:19px;font-weight:bold;overflow-wrap:anywhere;color:white;}
+.charsheet .sheet-rollbar {align-items:center;gap:6px}
+.charsheet .sheet-neuro-v5 .sheet-rollbar label {display:flex;align-items:center;gap:6px;color:#f4f2e5;}
+.charsheet .sheet-rollbar label:last-of-type {max-width:86px}
+.charsheet .sheet-rollbar select {max-width:124px}
+.charsheet .sheet-neuro-v5 .sheet-rollbar button {padding:6px 9px;border-color:#796e5b;background:#282827;}
+.charsheet .sheet-settings-panel,.charsheet .sheet-columns,.charsheet .sheet-abilities,.charsheet .sheet-slots,.charsheet .sheet-npc-columns,.charsheet .sheet-cheat-grid,.charsheet .sheet-cheat-bottom {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,405px),1fr));align-items:start;gap:12px}
+.charsheet .sheet-settings-panel {background:#ede6d4;padding:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:center}
+.charsheet .sheet-settings-panel .sheet-hint {grid-column:1/-1}
+.charsheet .sheet-nav {position:sticky;top:0;z-index:5;background:#282827;box-shadow:0 2px 4px #0000;}
+.charsheet .sheet-tabs,.charsheet .sheet-npc-tabs {gap:3px;padding:5px;}
+.charsheet .sheet-neuro-v5 .sheet-nav button {flex:1 0 92px;color:#f4f2e5;background:transparent;min-height:37px;font-size:15px;padding:6px 8px;}
+.charsheet .sheet-neuro-v5 .sheet-npc-tabs>div {color:#e2bf82;font-weight:bold;flex:auto;padding-left:9px;letter-spacing:1px}
+.charsheet .sheet-neuro-v5 .sheet-npc-tabs .sheet-switch {flex:0 1 132px;background:#1d685b;color:#fcfaf1;border-color:#796e5b;}
+.charsheet .sheet-tab-state[value=main] ~ .sheet-nav .sheet-tab-main,
+.charsheet .sheet-tab-state[value=battle] ~ .sheet-nav .sheet-tab-battle,
+.charsheet .sheet-tab-state[value=health] ~ .sheet-nav .sheet-tab-health,
+.charsheet .sheet-tab-state[value=equipment] ~ .sheet-nav .sheet-tab-equipment,
+.charsheet .sheet-tab-state[value=story] ~ .sheet-nav .sheet-tab-story,
+.charsheet .sheet-tab-state[value=combat] ~ .sheet-nav .sheet-tab-combat,
+.charsheet .sheet-npc-panel[value=profile] ~ .sheet-nav .sheet-pane-profile,
+.charsheet .sheet-npc-panel[value=actions] ~ .sheet-nav .sheet-pane-actions,
+.charsheet .sheet-npc-panel[value=import] ~ .sheet-nav .sheet-pane-import,
+.charsheet .sheet-settings-state[value="1"] ~ .sheet-topbar .sheet-prefs {background:#e2bf82;color:#222020;}
+.charsheet .sheet-vitals {background:#fcfaf1;border:1px solid #d2c7af;padding:9px 12px;gap:12px}
+.charsheet .sheet-hp,.charsheet .sheet-luck {display:flex;align-items:end;gap:5px}
+.charsheet .sheet-hp b {line-height:36px;color:#585143}
+.charsheet .sheet-neuro-v5 .sheet-hp label,.charsheet .sheet-pwbuttons label {width:56px;text-align:center}
+.charsheet .sheet-neuro-v5 .sheet-hp input[type=number] {font-size:20px; color:#1d685b!important;}
+.charsheet .sheet-pwbuttons {gap:5px;align-items:flex-end}
+.charsheet .sheet-neuro-v5 .sheet-pwbuttons button {padding:5px 9px}
+.charsheet .sheet-neuro-v5 .sheet-pwbuttons button.sheet-loss {background:#893d2d}
+.charsheet .sheet-neuro-v5 .sheet-pwbuttons button.sheet-back,.charsheet .sheet-neuro-v5 .sheet-luck button {background:#ede6d4;color:#134c42;border-color:#a69a82}
+.charsheet .sheet-stats {display:flex;flex-wrap:wrap;align-items:center;flex:1 1 450px;gap:8px;justify-content:space-between}
+.charsheet .sheet-metric {text-align:center;flex:1 0 53px;padding:1px 5px;border-left:1px solid #d2c7af;overflow-wrap:anywhere;}
+.charsheet .sheet-metric small {color:#585143;font-weight:bold;display:block}
+.charsheet .sheet-metric b {font-size:20px;color:#134c42}
+.charsheet .sheet-luck {width:99px;gap:3px}
+.charsheet .sheet-statusbar {gap:5px 15px;font-size:13px;color:#585143;background:#ede6d4;padding:6px 12px;border-bottom:1px solid #d2c7af}
+.charsheet .sheet-hpmsg {color:#134c42;font-size:14px;line-height:24px;text-align:center;font-weight:bold}
+.charsheet .sheet-hpzero {padding:6px 12px;text-align:center;font-weight:bold;background:#fae3db;color:#893d2d}
+.charsheet .sheet-neuro-v5 .sheet-hpzero button {margin-left:10px;background:#893d2d}
+.charsheet .sheet-pages {margin-top:12px}
+.charsheet .sheet-stack,.charsheet .sheet-paper-combat,.charsheet .sheet-npc-column {display:grid;gap:12px;grid-template-columns:minmax(0,1fr);align-content:start;}
+.charsheet .sheet-frame,.charsheet .sheet-ability-card,.charsheet .sheet-slot,.charsheet .sheet-npc-section,.charsheet .sheet-npc-vitals,.charsheet .sheet-cheat-header {padding:12px;background:#f7f4e9;border:1px solid #d2c7af;border-radius:1px;box-shadow:0 2px 2px #0000;overflow-wrap:anywhere;}
+.charsheet .sheet-frame-title,.charsheet .sheet-neuro-v5 h2,.charsheet .sheet-line>b {margin:0 0 9px;border:none;border-left:4px solid #e2bf82;padding:0 0 0 9px;color:#1d685b;font:800 19px/1.2 "Barlow Condensed",Arial,sans-serif;letter-spacing:.55px;text-transform:uppercase;grid-column:1/-1;}
+.charsheet .sheet-line {justify-content:space-between;gap:6px;margin:0 0 10px;font-size:14px;}
+.charsheet .sheet-line>b {margin:0;}
+.charsheet .sheet-abilities {grid-template-columns:repeat(auto-fit,minmax(min(100%,281px),1fr));margin-bottom:12px;align-items:stretch}
+.charsheet .sheet-ability-card {padding:0;position:relative;}
+.charsheet .sheet-ability-title,.charsheet .sheet-skill-row,.charsheet .sheet-save-row,.charsheet .sheet-tool-row {display:grid;grid-template-columns:minmax(0,1fr) 39px 39px;align-items:center;gap:5px;padding:0 8px;}
+.charsheet .sheet-ability-title {background:#282827;grid-template-columns:minmax(0,1fr) 54px 45px;padding:6px 8px;border-radius:1px}
+.charsheet .sheet-neuro-v5 .sheet-ability-title button {font:800 19px/1.2 "Barlow Condensed",Arial,sans-serif;letter-spacing:.7px;text-align:left;background:transparent;padding:3px 4px}
+.charsheet .sheet-neuro-v5 .sheet-ability-title input[type=number] {margin:0; font-size:17px;min-height:32px;height:32px}
+.charsheet .sheet-mod-wheel {position:absolute;top:4px;right:9px;width:42px;text-align:center;line-height:1;color:#e2bf82;font-weight:bold;font-size:21px;}
+.charsheet .sheet-mod-wheel small {display:block;letter-spacing:1px;font-size:11px;color:#f4f2e5}
+.charsheet .sheet-save-row {background:#ede6d4;border-bottom:1px solid #d2c7af}
+.charsheet .sheet-save-row label {grid-column:2;grid-row:1}
+.charsheet .sheet-save-row button {grid-column:1;grid-row:1}
+.charsheet .sheet-skill-row {border-bottom:1px solid #d2c7af;}
+.charsheet .sheet-skill-row:last-child {border-bottom:0}
+.charsheet .sheet-neuro-v5 .sheet-skill-row button,.charsheet .sheet-neuro-v5 .sheet-save-row button {background:transparent;color:#222020;font-size:15px;padding:5px 4px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:36px;}
+.charsheet .sheet-ability-body button span,.charsheet .sheet-tool-row>span {font-size:17px;font-weight:bold;}
+.charsheet .sheet-ability-body label,.charsheet .sheet-tool-row label {display:flex;align-items:center;justify-content:center;gap:4px;min-height:34px;cursor:pointer;}
+.charsheet .sheet-tool-row {grid-template-columns:minmax(65px,1fr) 80px 34px 34px 30px 55px;padding:4px 0}
+@media (min-width:920px) {
+  .charsheet .sheet-abilities {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.charsheet .sheet-slots {margin:10px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.charsheet .sheet-slot-title,.charsheet .sheet-item-head,.charsheet .sheet-item-row,.charsheet .sheet-ammo-head,.charsheet .sheet-ammo-row,.charsheet .sheet-hand-head,.charsheet .sheet-hand-item,.charsheet .sheet-armor-row,.charsheet .sheet-armor-extra,.charsheet .sheet-npc-header-editor,.charsheet .sheet-npc-bonus-row,.charsheet .sheet-npc-bonus-row>div.sheet-npc-edit-only,.charsheet .sheet-level-row,.charsheet .sheet-pack-ammo-frame label,.charsheet .sheet-rest-actions,.charsheet .sheet-death-track,.charsheet .sheet-exhaustion-track,.charsheet .sheet-injury-frame>label,.charsheet .sheet-description-meta,.charsheet .sheet-hitdice-frame,.charsheet .sheet-talent-row,.charsheet .sheet-npc-pw-editor {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:7px;margin:4px 0}
+.charsheet .sheet-slot-title {grid-template-columns:90px 1fr;color:#1d685b}
+.charsheet .sheet-slot-values {margin:7px 0;gap:6px 15px}
+.charsheet .sheet-slot-props {color:#585143;margin-bottom:8px;font-size:14px}
+.charsheet .sheet-slot-actions>span {display:flex;align-items:center;width:98px;font-weight:bold;gap:5px}
+.charsheet .sheet-neuro-v5 .sheet-slot-actions button {padding:6px 8px}
+.charsheet .sheet-slot-config,.charsheet .sheet-weapon-prof-frame,.charsheet .sheet-speed-stat,.charsheet .sheet-weaponmod-row,.charsheet .sheet-load-frame,.charsheet .sheet-npc-details-editor,.charsheet .sheet-npc-action-editor,.charsheet .sheet-npc-resource-editor,.charsheet .sheet-npc-wounds>div,.charsheet .sheet-npc-abilities {display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));align-items:end;gap:8px}
+.charsheet .sheet-slot-config,.charsheet .sheet-weaponmod-row,.charsheet .sheet-npc-action-editor,.charsheet .sheet-npc-resource-editor {margin-top:8px;background:#f1ede1;padding:10px;border-radius:1px;}
+.charsheet .sheet-weapon-prof-frame {grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}
+.charsheet .sheet-ammo-head,.charsheet .sheet-ammo-row {grid-template-columns:42px 1fr 86px;}
+.charsheet .sheet-item-head,.charsheet .sheet-item-row {grid-template-columns:1fr 78px 72px}
+.charsheet .sheet-hand-head,.charsheet .sheet-hand-item {grid-template-columns:1fr 1.4fr 52px 63px}
+.charsheet .sheet-hand-head,.charsheet .sheet-item-head,.charsheet .sheet-ammo-head {font-size:13px;font-weight:bold;color:#585143;}
+.charsheet .sheet-talent-head {display:none}
+.charsheet .sheet-talent-row {grid-template-columns:1fr 85px 1fr 68px;padding:8px 0;border-bottom:1px solid #d2c7af}
+.charsheet .sheet-talent-row>div:first-child {grid-column:1/-1}
+.charsheet .sheet-talent-row>div:nth-child(2) {grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.charsheet .sheet-talent-row textarea {min-height:44px;height:53px;}
+.charsheet .sheet-load-summary .sheet-long-stat {display:inline-block;font-size:13px;line-height:1.75;margin-right:8px}
+.charsheet .sheet-load-frame {grid-template-columns:repeat(4,1fr);align-items:start;margin-top:8px}
+.charsheet .sheet-load-frame small {font-weight:normal}
+.charsheet .sheet-armor-row {grid-template-columns:20px 1.4fr 62px 64px 1fr 58px;align-items:end}
+.charsheet .sheet-armor-extra {grid-template-columns:1.6fr 1fr 1fr;align-items:end}
+.charsheet .sheet-tt-shield {background:#ede6d4;padding:5px 8px;color:#134c42;font-weight:bold;}
+.charsheet .sheet-tt-shield span {font-size:21px;margin-right:9px}
+.charsheet .sheet-armor-training {font-size:13px;margin-top:12px}
+.charsheet .sheet-pack-ammo-frame label {grid-template-columns:1fr 80px}
+.charsheet .sheet-disease-frame label,.charsheet .sheet-page-story label,.charsheet .sheet-page-story textarea {margin-bottom:8px}
+.charsheet .sheet-disease-frame button {margin-right:12px!important;}
+.charsheet .sheet-injury-frame>label {grid-template-columns:24px 104px 1fr;padding:7px 3px;border-bottom:1px solid #d2c7af}
+.charsheet .sheet-condition-summary {margin-top:10px;font-size:14px;color:#1d685b}
+.charsheet .sheet-description-meta {grid-template-columns:repeat(3,1fr)}
+.charsheet .sheet-death-track {grid-template-columns:1fr repeat(3,19px) 57px repeat(3,19px) 1fr;gap:5px;text-align:center;font-size:13px;font-weight:bold;margin:8px 0;}
+.charsheet .sheet-hitdice-frame {grid-template-columns:repeat(4,1fr) 70px;align-items:end;margin:0;}
+.charsheet .sheet-exhaustion-track {grid-template-columns:repeat(7,1fr);margin:7px 0 11px;}
+.charsheet .sheet-exhaustion-track label {position:relative;}
+.charsheet .sheet-exhaustion-track span {display:block;text-align:center;border-radius:1px;background:#f1ede1;font-weight:bold;font-size:15px;line-height:36px}
+.charsheet .sheet-exhaustion-track input:checked+span {background:#893d2d;color:#fcfaf1}
+.charsheet .sheet-exhaustion-track input[value="0"]:checked+span {background:#1d685b;}
+.charsheet .sheet-cheat-grid,.charsheet .sheet-cheat-bottom {grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
+.charsheet .sheet-cheat-grid b,.charsheet .sheet-cheat-bottom b {color:#1d685b}
+.charsheet .sheet-cheat-grid>div {padding-right:7px;}
+.charsheet .sheet-cheat-reaction {grid-column:1/-1}
+/* NPC */
+.charsheet .sheet-npc-toolbar {justify-content:space-between;margin-bottom:10px}
+.charsheet .sheet-npc-legendary-pool {display:flex;gap:8px}
+.charsheet .sheet-npc-legendary-pool label {display:grid;grid-template-columns:auto 50px;align-items:center;gap:5px;}
+.charsheet .sheet-npc-header {display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.charsheet .sheet-npc-header-editor {flex:1}
+.charsheet .sheet-npc-hazard {font-size:36px;line-height:1.2;color:#985e17;padding:0 12px;}
+.charsheet .sheet-npc-vital {display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #d2c7af}
+.charsheet .sheet-npc-vital>b {font-size:14px;color:#1d685b;}
+.charsheet .sheet-npc-vital>div.sheet-npc-edit-only {display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:7px}
+.charsheet .sheet-npc-vital strong {font-size:19px;color:#1d685b}
+.charsheet .sheet-npc-vital small {display:inline-block;margin-left:8px;font-size:15px}
+.charsheet .sheet-npc-wounds>div {grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+.charsheet .sheet-npc-abilities {grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:6px;}
+.charsheet .sheet-npc-ability label {padding:6px 9px;background:#282827;color:white;border-radius:1px;text-align:center;}
+.charsheet .sheet-neuro-v5 .sheet-npc-ability button {width:100%;padding:5px 3px;background:#282827;font-size:15px}
+.charsheet .sheet-npc-ability button b {display:block;color:#e2bf82;font-size:14px}
+.charsheet .sheet-npc-bonus-row,.charsheet .sheet-npc-entry {display:grid;grid-template-columns:1fr 73px;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid #d2c7af}
+.charsheet .sheet-npc-bonus-row>div.sheet-npc-edit-only {grid-template-columns:1fr 78px}
+.charsheet .sheet-npc-details-editor,.charsheet .sheet-npc-action-editor {grid-template-columns:repeat(auto-fit,minmax(162px,1fr))}
+.charsheet .sheet-npc-entry-editor textarea {margin:6px 0;height:65px;min-height:55px}
+.charsheet .sheet-npc-entry-play {white-space:pre-line;font-size:15px;line-height:1.5}
+.charsheet .sheet-npc-entry-play strong {color:#1d685b;font-size:17px}
+.charsheet .sheet-npc-entry-play small {display:inline-block;background:#f1ede1;padding:3px 7px;font-size:14px;font-weight:bold;margin-top:5px}
+.charsheet .sheet-npc-details-play p {padding:6px 0;margin:0;border-bottom:1px solid #d2c7af}
+.charsheet .sheet-npc-details-play b {font-size:13px;color:#222020}
+.charsheet .sheet-npc-legendary-note {margin-bottom:8px}
+.charsheet .sheet-importer textarea {height:268px;font:14px/1.45 monospace;}
+.charsheet .sheet-example,.charsheet .sheet-review {white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.4 monospace;color:#134c42;background:#f1ede1;padding:10px;}
+.charsheet .sheet-importer .sheet-line {margin-top:8px;justify-content:start;}
+/* Roll20 states */
+.charsheet .sheet-hidden-actions,.charsheet .sheet-page,.charsheet .sheet-npc-only,.charsheet .sheet-npc-tabs,.charsheet .sheet-importer,.charsheet .sheet-hpzero {display:none;}
+.charsheet .sheet-tab-state[value=main] ~ .sheet-pages .sheet-page-main,
+.charsheet .sheet-tab-state[value=battle] ~ .sheet-pages .sheet-page-battle,
+.charsheet .sheet-tab-state[value=health] ~ .sheet-pages .sheet-page-health,
+.charsheet .sheet-tab-state[value=equipment] ~ .sheet-pages .sheet-page-equipment,
+.charsheet .sheet-tab-state[value=story] ~ .sheet-pages .sheet-page-story,
+.charsheet .sheet-tab-state[value=combat] ~ .sheet-pages .sheet-page-combat,
+.charsheet .sheet-mode-state[value=statblock] ~ .sheet-pages .sheet-page-statblock,
+.charsheet .sheet-hp-alert[value="1"] ~ .sheet-hpzero {display:block}
+.charsheet .sheet-mode-state[value=statblock] ~ .sheet-nav .sheet-npc-tabs,
+.charsheet .sheet-mode-state[value=statblock] ~ .sheet-vitals .sheet-npc-only {display:flex}
+.charsheet .sheet-mode-state[value=statblock] ~ .sheet-nav .sheet-tabs,
+.charsheet .sheet-mode-state[value=statblock] ~ .sheet-player-only,
+.charsheet .sheet-mode-state[value=statblock] ~ div .sheet-player-only,
+.charsheet .sheet-mode-state[value=statblock] ~ .sheet-pages .sheet-page:not(.sheet-page-statblock),
+.charsheet .sheet-settings-state[value="0"] ~ .sheet-settings-panel,
+.charsheet .sheet-kit-edit[value="0"] ~ .sheet-pages .sheet-slot-config,
+.charsheet .sheet-kit-edit[value="0"] ~ .sheet-pages .sheet-slot-name[value=""] + .sheet-slot,
+.charsheet .sheet-kit-edit[value="0"] ~ .sheet-pages .sheet-config,
+.charsheet .sheet-kit-edit[value="1"] ~ .sheet-pages .sheet-ready,
+.charsheet .sheet-kit-edit[value="1"] ~ .sheet-pages .sheet-emptykit,
+.charsheet .sheet-kit-count:not([value="0"]) ~ .sheet-pages .sheet-emptykit,
+.charsheet .sheet-npc-edit-state[value="1"] ~ div .sheet-npc-play-only,
+.charsheet .sheet-npc-edit-state[value="0"] ~ div .sheet-npc-edit-only,
+.charsheet .sheet-npc-edit-state[value="0"] ~ .sheet-pages .sheet-page-statblock .repcontrol,
+.charsheet .sheet-npc-entry-uses-state[value="0"] + small,
+.charsheet .sheet-npc-entry-mode[value=text] ~ .sheet-npc-entry-controls .sheet-npc-attack-trigger,
+.charsheet .sheet-npc-entry-mode[value=save] ~ .sheet-npc-entry-controls .sheet-npc-attack-trigger,
+.charsheet .sheet-npc-entry-mode[value=attack] ~ .sheet-npc-entry-controls .sheet-row-trigger:not(.sheet-npc-attack-trigger),
+.charsheet .sheet-npc-entry-mode:not([value=attack]) ~ .sheet-npc-entry-editor .sheet-hit-only,
+.charsheet .sheet-npc-import-ok[value="0"] ~ .sheet-pages .sheet-apply {display:none!important}
+.charsheet .sheet-npc-edit-state[value="1"] ~ .sheet-pages .sheet-npc-columns {display:block}
+.charsheet .sheet-npc-edit-state[value="1"] ~ .sheet-npc-panel[value=profile] ~ .sheet-pages .sheet-npc-actions-column,
+.charsheet .sheet-npc-edit-state[value="1"] ~ .sheet-npc-panel[value=actions] ~ .sheet-pages .sheet-npc-column:not(.sheet-npc-actions-column),
+.charsheet .sheet-npc-edit-state[value="1"] ~ .sheet-npc-panel[value=import] ~ .sheet-pages .sheet-npc-block,
+.charsheet .sheet-npc-edit-state[value="1"] ~ .sheet-npc-panel[value=import] ~ .sheet-pages .sheet-npc-toolbar {display:none!important}
+.charsheet .sheet-npc-edit-state[value="1"] ~ .sheet-npc-panel[value=import] ~ .sheet-pages .sheet-importer {display:block}
+.charsheet .sheet-npc-edit-state[value="0"] ~ .sheet-pages .sheet-npc-section:not(.sheet-npc-details-section):not(:has(.repitem)) {display:none}
+.charsheet .sheet-npc-edit-state[value="0"] ~ .sheet-pages .sheet-npc-columns:not(:has(.sheet-npc-actions-column .repitem)) {grid-template-columns:1fr}
+.charsheet .sheet-npc-edit-state[value="0"] ~ .sheet-pages .sheet-npc-actions-column:not(:has(.repitem)) {display:none}
+.charsheet .sheet-npc-edit-state[value="0"] ~ .sheet-pages .sheet-paper-statblock:not(:has(.sheet-npc-actions-column .sheet-npc-section:last-child .repitem)) .sheet-npc-legendary-pool {display:none}
+@media (max-width:900px) {
+  .charsheet .sheet-neuro-v5 {padding:6px;}
+  .charsheet .sheet-stats {flex-basis:100%}
+  .charsheet .sheet-topbar {gap:8px}
+  .charsheet .sheet-neuro-v5 .sheet-tabs button {flex-basis:80px;padding:5px;font-size:14px}
+}
+@media (max-width:540px) {
+  .charsheet .sheet-nav {position:static}
+  .charsheet .sheet-rollbar {flex:1 1 100%}
+  .charsheet .sheet-armor-row {grid-template-columns:18px 1fr 65px;align-items:end}
+  .charsheet .sheet-hitdice-frame,.charsheet .sheet-load-frame,.charsheet .sheet-hand-item {grid-template-columns:1fr 1fr}
+  .charsheet .sheet-hand-head {display:none}
+  .charsheet .sheet-death-track {grid-template-columns:repeat(3,1fr);text-align:center}
+  .charsheet .sheet-death-track span,.charsheet .sheet-death-track button {grid-column:1/-1}
 }
 
-/* ---- roll template ---- */
 .sheet-rolltemplate-neuro {
-  margin-left: -30px;
+  margin-left: -35px;
+  font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
 }
 
-.sheet-rolltemplate-neuro .sheet-rt-box {
-  position: relative;
-  border: 4px solid transparent;
-  border-image: repeating-linear-gradient(-45deg, #1a1a1a 0 7px, #d6a11d 7px 14px) 8;
-  background: linear-gradient(180deg, #f7f4ee, #e6e1d8);
-  color: #222;
-  box-shadow: 0 6px 18px rgba(0,0,0,.22);
+.sheet-rolltemplate-neuro .sheet-rt-card {
+  width: 285px;
+  border: 1px solid #8a7e65;
+  background:
+    linear-gradient(95deg,#ede6d4,#f7f4e9 74%,#f1ede1);
+  color: #222020;
+  box-shadow:none;
 }
 
-.sheet-rolltemplate-neuro .sheet-rt-head {
-  padding: 10px 12px 8px;
-  border-bottom: 2px solid rgba(87,83,78,.35);
+.sheet-rolltemplate-neuro .sheet-rt-header {
+  padding: 9px 11px 7px;
+  border-bottom: 5px solid #282827;
+  border-image: repeating-linear-gradient(135deg,#282827 0 8px,#e2bf82 8px 16px) 5;
+  background:#f1ede1;
+  color:#1d685b;
 }
 
 .sheet-rolltemplate-neuro .sheet-rt-title {
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 900;
+  line-height: 1;
   text-transform: uppercase;
 }
 
-.sheet-rolltemplate-neuro .sheet-rt-sub {
-  font-size: 11px;
-  color: #444;
-  letter-spacing: .04em;
+.sheet-rolltemplate-neuro .sheet-rt-subtitle {
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .sheet-rolltemplate-neuro .sheet-rt-body {
-  padding: 10px 12px 12px;
+  padding: 8px 10px 10px;
 }
 
-.sheet-rolltemplate-neuro .sheet-rt-row {
+.sheet-rolltemplate-neuro .sheet-rt-result,
+.sheet-rolltemplate-neuro .sheet-rt-line {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 8px;
   align-items: center;
   padding: 4px 0;
-  border-top: 1px dotted rgba(87,83,78,.35);
-  font-size: 12px;
+  border-bottom: 1px solid rgba(91,95,97,0.35);
 }
 
-.sheet-rolltemplate-neuro .sheet-rt-row:first-child {
-  border-top: 0;
+.sheet-rolltemplate-neuro .sheet-rt-result span,
+.sheet-rolltemplate-neuro .sheet-rt-line span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.sheet-rolltemplate-neuro .sheet-rt-result b {
+  font-size: 20px;
+}
+
+.sheet-rolltemplate-neuro .sheet-rt-line b {
+  max-width: 175px;
+  font-size: 11px;
+  text-align: right;
+}
+
+.sheet-rolltemplate-neuro .sheet-rt-details {
+  margin-top: 7px;
+  padding: 6px;
+  border-left: 4px solid #1d685b;
+  background: rgba(255,255,255,0.55);
+  font-size: 11px;
+  line-height: 1.2;
 }
 
 .sheet-rolltemplate-neuro .inlinerollresult,
@@ -600,45 +314,292 @@
 .sheet-rolltemplate-neuro .fullfail,
 .sheet-rolltemplate-neuro .importantroll {
   border: 0 !important;
-  background: rgba(255,255,255,.55) !important;
-  border-radius: 4px;
-  padding: 0 4px;
-  color: #111 !important;
+  background: transparent !important;
+  color: inherit !important;
+  font-weight: 900;
+}
+.sheet-rolltemplate-neuro .sheet-rt-card {
+  width: auto; max-width: 320px;
 }
 
-/* ---- responsywność pod Roll20 ---- */
-@media screen and (max-width: 1400px) {
-  .charsheet .sheet-main-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .charsheet .sheet-header-grid,
-  .charsheet .sheet-eq-grid,
-  .charsheet .sheet-fab-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .charsheet .sheet-span-2 {
-    grid-column: span 1;
-  }
+.sheet-rolltemplate-neuro .sheet-rt-title {
+  font-size: 22px;
 }
 
-/* ---- drobne poprawki pod czytelność ---- */
-.charsheet .sheet-page-glowna .sheet-panel-box,
-.charsheet .sheet-page-ekwipunek .sheet-panel-box,
-.charsheet .sheet-page-fabula .sheet-panel-box,
-.charsheet .sheet-attribute-card {
-  overflow: hidden;
+.sheet-rolltemplate-neuro .sheet-rt-subtitle,
+.sheet-rolltemplate-neuro .sheet-rt-result span,
+.sheet-rolltemplate-neuro .sheet-rt-line span {
+  font-size: 12px;
 }
 
-.charsheet .sheet-weapon-fixed-row input[type="text"],
-.charsheet .sheet-weapon-header span,
-.charsheet .sheet-ammo-grid-header span,
-.charsheet .sheet-item-head span {
-  min-width: 0;
+.sheet-rolltemplate-neuro .sheet-rt-result b {
+  font-size: 23px;
 }
 
-.charsheet ::placeholder {
-  color: #777;
-  opacity: .9;
+.sheet-rolltemplate-neuro .sheet-rt-line b,
+.sheet-rolltemplate-neuro .sheet-rt-details {
+  font-size: 13px;
 }
+
+.sheet-rolltemplate-neuro .sheet-rt-line b {
+  max-width: 205px;
+}
+
+.sheet-rolltemplate-neuro .sheet-rt-action {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.sheet-rolltemplate-neuro .sheet-rt-action a,
+.sheet-rolltemplate-neuro .sheet-rt-action .btn {
+  display: block;
+  padding: 8px 10px;
+  border: 1px solid #134c42;
+  border-radius:1px;
+  background:#282827;
+  color: #fcfaf1 !important;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-decoration: none;
+}
+
+.sheet-rolltemplate-neuro .sheet-rt-crit-action a,
+.sheet-rolltemplate-neuro .sheet-rt-crit-action .btn {
+  border-color: #6f1712;
+  background:#893d2d;
+}
+
+
+/* Barwy stron rozdziału Nowy Jork. */
+.charsheet .sheet-neuro-v5 {
+  background-color:#f1ede1;
+  background-image:
+    radial-gradient(ellipse at 42% 3%,rgba(255,255,247,.48),transparent 64%),
+    linear-gradient(93deg,rgba(147,114,65,.09),transparent 9%,transparent 89%,rgba(143,102,58,.08)),
+    repeating-linear-gradient(127deg,rgba(103,77,39,.019) 0 1px,transparent 1px 5px);
+  color:#222020;
+  padding:12px 16px 18px;
+}
+.charsheet .sheet-topbar {
+  background:transparent;
+  color:#222020;
+  border:none;
+  padding:2px 0 10px;
+  position:relative;
+  gap:15px;
+}
+.charsheet .sheet-topbar::after {
+  content:"";position:absolute;bottom:0;left:0;right:0;height:7px;
+  background:repeating-linear-gradient(132deg,#282827 0 13px,#e2bf82 13px 26px);
+}
+.charsheet .sheet-brand {padding:0 12px 0 0;border-right:1px solid #aa9b80;}
+.charsheet .sheet-brand b {color:#1d685b;letter-spacing:1.2px;font:900 32px/.98 "Barlow Condensed","Arial Narrow",Arial,sans-serif;}
+.charsheet .sheet-brand small {text-align:center;letter-spacing:2.8px;font-size:11px;color:#605442;line-height:1.55}
+.charsheet .sheet-who {color:#222020;font:800 24px/1.1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;letter-spacing:.5px}
+.charsheet .sheet-rollbar {align-self:center}
+.charsheet .sheet-neuro-v5 .sheet-rollbar label {color:#222020;}
+.charsheet .sheet-neuro-v5 .sheet-rollbar button,.charsheet .sheet-neuro-v5 .sheet-pwbuttons button.sheet-back,.charsheet .sheet-neuro-v5 .sheet-luck button,.charsheet .repcontrol .btn {background:#e8dfcb;color:#282827;border:1px solid #96876c;}
+.charsheet .sheet-neuro-v5 .sheet-rollbar button.sheet-prefs {background:#282827;color:#f7f4e9;border-color:#282827}
+.charsheet .sheet-settings-state[value="1"] ~ .sheet-topbar .sheet-rollbar button.sheet-prefs {background:#e2bf82;color:#222020}
+.charsheet .sheet-nav {background:#f1ede1;border-bottom:2px solid #282827;box-shadow:none}
+.charsheet .sheet-tabs,.charsheet .sheet-npc-tabs {padding:5px 0;gap:0}
+.charsheet .sheet-neuro-v5 .sheet-nav button {font:800 18px/1.12 "Barlow Condensed","Arial Narrow",Arial,sans-serif;color:#222020;background:transparent;letter-spacing:.7px;text-transform:uppercase;border-right:1px solid #b1a58d;}
+.charsheet .sheet-neuro-v5 .sheet-npc-tabs>div {color:#1d685b;font:900 21px/1.15 "Barlow Condensed",Arial,sans-serif;}
+.charsheet .sheet-neuro-v5 .sheet-npc-tabs .sheet-switch {background:#1d685b;border-color:#134c42;color:#fcfaf1}
+.charsheet .sheet-tab-state[value=main] ~ .sheet-nav .sheet-tabs .sheet-tab-main,
+.charsheet .sheet-tab-state[value=battle] ~ .sheet-nav .sheet-tabs .sheet-tab-battle,
+.charsheet .sheet-tab-state[value=health] ~ .sheet-nav .sheet-tabs .sheet-tab-health,
+.charsheet .sheet-tab-state[value=equipment] ~ .sheet-nav .sheet-tabs .sheet-tab-equipment,
+.charsheet .sheet-tab-state[value=story] ~ .sheet-nav .sheet-tabs .sheet-tab-story,
+.charsheet .sheet-tab-state[value=combat] ~ .sheet-nav .sheet-tabs .sheet-tab-combat,
+.charsheet .sheet-npc-panel[value=profile] ~ .sheet-nav .sheet-npc-tabs .sheet-pane-profile,
+.charsheet .sheet-npc-panel[value=actions] ~ .sheet-nav .sheet-npc-tabs .sheet-pane-actions,
+.charsheet .sheet-npc-panel[value=import] ~ .sheet-nav .sheet-npc-tabs .sheet-pane-import {color:#fcfaf1;background:#282827;border-color:#282827;box-shadow:inset 0 -3px #e2bf82}
+.charsheet .sheet-vitals {background:rgba(255,253,241,.42);border:none;border-bottom:1px solid #93846a;padding:8px 4px}
+.charsheet .sheet-metric b {font-weight:900;color:#222020}
+.charsheet .sheet-metric small {color:#504834}
+.charsheet .sheet-statusbar {padding:6px 5px;border-bottom:1px solid #b6a787;background:#e8dfcb;color:#352f25}
+.charsheet .sheet-neuro-v5 input[type=text],.charsheet .sheet-neuro-v5 input[type=number],.charsheet .sheet-neuro-v5 select,.charsheet .sheet-neuro-v5 textarea {background:#fffdf6!important;color:#222020!important;border:1px solid #c1b59c;border-bottom:1px solid #857457}
+.charsheet .sheet-neuro-v5 input[readonly] {background:#ede6d4!important;color:#134c42!important}
+.charsheet .sheet-neuro-v5 input:focus,.charsheet .sheet-neuro-v5 textarea:focus {background:#fff!important}
+.charsheet .sheet-frame,.charsheet .sheet-ability-card,.charsheet .sheet-slot,.charsheet .sheet-npc-section,.charsheet .sheet-npc-vitals,.charsheet .sheet-cheat-header {background:rgba(255,253,243,.46);border:1px solid #c9bda5;border-top:2px solid #393630;box-shadow:none}
+.charsheet .sheet-frame-title,.charsheet .sheet-neuro-v5 h2,.charsheet .sheet-line>b,.charsheet .sheet-neuro-v5 h1 {font-weight:900;font-size:21px;color:#1d685b;letter-spacing:.6px;border:none;padding-left:0;}
+.charsheet .sheet-frame-title,.charsheet .sheet-neuro-v5 h2,.charsheet .sheet-line>b {display:flex;align-items:center;gap:10px;}
+.charsheet .sheet-frame-title::after,.charsheet .sheet-neuro-v5 h2::after,.charsheet .sheet-line>b::after {content:"";flex:1 1 32px;min-width:30px;height:7px;background:repeating-linear-gradient(120deg,#c7b996 0 3px,transparent 3px 6px);opacity:.7}
+.charsheet .sheet-neuro-v5 .sheet-npc-header h1 {font-size:30px;line-height:1.12;text-transform:uppercase;}
+.charsheet .sheet-neuro-v5 .sheet-ability-title {background:transparent;border-bottom:1px solid #9c8b70;padding:5px 9px}
+.charsheet .sheet-neuro-v5 .sheet-ability-title button {color:#1d685b;font-size:21px;letter-spacing:.6px;font-weight:900;}
+.charsheet .sheet-mod-wheel {top:3px;color:#222020;}
+.charsheet .sheet-mod-wheel small {color:#625642}
+.charsheet .sheet-save-row {background:#e8dfcb;border-color:#b9ab8e;}
+.charsheet .sheet-ability-body button span,.charsheet .sheet-tool-row>span {color:#1d685b}
+.charsheet .sheet-neuro-v5 button:hover span {color:#fcfaf1!important}
+.charsheet .sheet-neuro-v5 .sheet-skill-row button,.charsheet .sheet-neuro-v5 .sheet-save-row button {color:#222020}
+.charsheet .sheet-neuro-v5 .sheet-npc-ability button,.charsheet .sheet-neuro-v5 .sheet-npc-ability label {background:#e8dfcb;border:1px solid #ac9d80;color:#222020;}
+.charsheet .sheet-neuro-v5 .sheet-npc-ability button b {color:#1d685b;font-size:17px;font-weight:900;}
+.charsheet .sheet-neuro-v5 .sheet-npc-ability button:hover b {color:#e2bf82}
+.charsheet .sheet-npc-hazard {color:#282827}
+.charsheet .sheet-npc-entry-play strong,.charsheet .sheet-npc-vital>b,.charsheet .sheet-cheat-grid b,.charsheet .sheet-cheat-bottom b {color:#1d685b;}
+.charsheet .sheet-example,.charsheet .sheet-review {color:#222020;background:#eae2cd;}
+.charsheet .sheet-ability-body label {color:#373229}
+.charsheet .sheet-neuro-v5 .sheet-pages button[type=action],.charsheet .sheet-neuro-v5 .sheet-row-trigger,.charsheet .sheet-neuro-v5 .sheet-slot-actions button[type=roll] {background:#282827;color:#f7f4e9}
+.charsheet .sheet-neuro-v5 .sheet-pages button.sheet-apply,.charsheet .sheet-neuro-v5 .sheet-pages .sheet-kitbtn {background:#1d685b}
+.charsheet .sheet-neuro-v5 button:hover,.charsheet .sheet-neuro-v5 label.sheet-row-trigger:hover,.charsheet .repcontrol .btn:hover {background:#134c42!important;color:#fffdf6!important;box-shadow:inset 0 -3px #e2bf82!important}
+@media (max-width:740px) {
+  .charsheet .sheet-neuro-v5 {padding:6px}
+  .charsheet .sheet-neuro-v5 .sheet-tabs button {font-size:16px;flex-basis:81px}
+}
+/* Wspólne dla kart graczy i statbloków w oknie Roll20. */
+.charsheet .sheet-neuro-v5 {box-sizing:border-box}
+.charsheet .sheet-stats .sheet-metric {flex-basis:76px;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.charsheet .sheet-stats .sheet-metric small,.charsheet .sheet-stats .sheet-metric b {float:none!important;text-align:center!important;display:block;width:100%;margin:0;padding:0;line-height:1.28}
+.charsheet .sheet-neuro-v5 .sheet-stats .sheet-luck {display:grid;grid-template-columns:42px minmax(60px,1fr);align-items:center;gap:4px;width:110px}
+.charsheet .sheet-neuro-v5 .sheet-stats .sheet-luck input {margin:0}
+.charsheet .sheet-neuro-v5 .sheet-stats .sheet-luck button {padding:5px 6px}
+.charsheet .sheet-neuro-v5 .sheet-npc-vital small,.charsheet .sheet-neuro-v5 .sheet-npc-entry-play small {float:none!important;text-align:left;color:#585143}
+
+/* Katalog i pancerze */
+.charsheet .sheet-pages .sheet-bazar {margin-bottom:14px;padding:10px 12px}
+.charsheet .sheet-shelf,.charsheet .sheet-quote,.charsheet .sheet-wear-head,.charsheet .sheet-wear-foot,.charsheet .sheet-drop,.charsheet .sheet-target,.charsheet .sheet-carousel {display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.charsheet .sheet-shelf {justify-content:space-between;margin-bottom:8px}
+.charsheet .sheet-shelf .sheet-frame-title {margin:0;flex:1 1 152px}
+.charsheet .sheet-shelf>span {font-size:14px;font-weight:bold;color:#585143}
+.charsheet .sheet-shelf button[type=action] {font-size:13px}
+.charsheet .sheet-catalog-grid {display:grid;grid-template-columns:1fr 1.5fr 58px auto;gap:9px;align-items:end}
+.charsheet .sheet-carousel {flex-wrap:nowrap;align-items:end;gap:3px}
+.charsheet .sheet-carousel label {flex:1 1 80px}
+.charsheet .sheet-neuro-v5 .sheet-pages .sheet-carousel button {font:700 22px/1 Arial;padding:3px 9px;background:#e8dfcb;color:#222020;border:1px solid #aa9b80}
+.charsheet .sheet-quote {background:#e8dfcb;justify-content:space-between;padding:7px 10px;border-left:4px solid #1d685b;margin-top:8px;font-size:14px}
+.charsheet .sheet-delivery {font-size:14px;color:#134c42;font-weight:bold}
+.charsheet .sheet-delivery span:not(:empty) {display:block;margin-top:6px}
+.charsheet .sheet-target button {flex:1 0 auto}
+.charsheet .sheet-pages .sheet-item-head,.charsheet .sheet-pages .sheet-item-row {grid-template-columns:minmax(0,1fr) 49px 65px 66px;gap:5px}
+.charsheet .sheet-drop {padding:2px 0 7px;margin-bottom:7px;border-bottom:1px solid #b9aa8b}
+.charsheet .sheet-drop>span {flex:1 1 auto;color:#1d685b;font-weight:bold;font-size:14px}
+.charsheet .sheet-neuro-v5 .sheet-drop label.sheet-row-trigger {padding:4px 8px;min-height:30px;font-size:13px}
+.charsheet .sheet-neuro-v5 .sheet-drop label.sheet-row-trigger:last-child {background:#1d685b}
+.charsheet .sheet-armor-training {margin:4px 0 10px;gap:11px}
+.charsheet .sheet-neuro-v5 .sheet-armor-training label,.charsheet .sheet-neuro-v5 .sheet-wear-head label,.charsheet .sheet-neuro-v5 .sheet-wear-foot label {display:flex;gap:5px;align-items:center;font-size:14px;cursor:pointer}
+.charsheet .sheet-armor-training>b {flex-basis:100%}
+.charsheet .sheet-print-note {font-size:14px;color:#222020;background:#e8dfcb;padding:7px 8px;border-left:4px solid #1d685b}
+.charsheet .sheet-print-note span {font-weight:bold}
+.charsheet .sheet-wear {margin:10px 0;padding-bottom:10px;border-bottom:1px solid #a69a82}
+.charsheet .sheet-wear-head {gap:10px;margin-bottom:6px}
+.charsheet .sheet-wear-head>b {background:#282827;color:#fffdf6;padding:3px 8px}
+.charsheet .sheet-wear-head strong {font-size:14px;color:#134c42;margin-left:auto}
+.charsheet .sheet-wear-pick,.charsheet .sheet-belt,.charsheet .sheet-belt-num {display:grid;gap:7px;align-items:end;margin:6px 0}
+.charsheet .sheet-wear-pick {grid-template-columns:1fr auto}
+.charsheet .sheet-belt {grid-template-columns:repeat(auto-fit,minmax(min(100%,122px),1fr))}
+.charsheet .sheet-belt-num {grid-template-columns:repeat(auto-fit,minmax(min(100%,75px),1fr))}
+.charsheet .sheet-wear-foot span,.charsheet .sheet-from-old,.charsheet .sheet-gear-alert {color:#853820;font-size:13px}
+.charsheet .sheet-gear-alert:not(:empty) {display:block;padding:2px 5px;background:#fff9ed;border-left:3px solid #893d2d}
+.charsheet .sheet-swim {grid-template-columns:1fr 85px}
+.charsheet .sheet-swim i {font-size:13px;font-weight:bold;color:#585143;text-align:center}
+.charsheet .sheet-forbidden {display:none;color:#893d2d;padding:5px 4px;font-size:14px}
+.charsheet .sheet-armor-stop[value="1"] ~ .sheet-pages .sheet-skill-row button.sheet-limited {display:none!important}
+.charsheet .sheet-armor-stop[value="1"] ~ .sheet-pages .sheet-skill-row .sheet-forbidden {display:block}
+@media (max-width:780px){
+.charsheet .sheet-catalog-grid {grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.charsheet .sheet-catalog-grid>label:nth-child(3){display:flex;gap:8px;align-items:center}
+.charsheet .sheet-catalog-grid>label:nth-child(3) input {max-width:80px}
+}
+@media (max-width:510px){
+.charsheet .sheet-catalog-grid {grid-template-columns:1fr}
+.charsheet .sheet-pages .sheet-item-head,.charsheet .sheet-pages .sheet-item-row {grid-template-columns:1fr 42px 57px 57px}
+.charsheet .sheet-belt>label:first-child {grid-column:1/-1}
+}
+.charsheet .sheet-neuro-v5 .sheet-pages button.sheet-bazar-add {background:#1d685b;color:#fffdf6}
+.charsheet .sheet-armor-notice[value="0"] ~ .sheet-statusbar .sheet-gear-alert {display:none!important}
+.charsheet .sheet-armor-notice[value="1"] ~ .sheet-statusbar .sheet-gear-alert {margin-right:12px}
+.charsheet .sheet-bazar .sheet-delivery span:not(:empty) {margin-top:0;}
+.charsheet .sheet-pages .sheet-belt {grid-template-columns: minmax(0,1fr) minmax(0,1.3fr)}
+.charsheet .sheet-pages .sheet-belt>label:first-child {grid-column:1/-1}
+.charsheet .sheet-neuro-v5 .sheet-pages .sheet-belt>label:first-child input {font-weight:bold;font-size:15px}
+.charsheet .sheet-neuro-v5 .sheet-load-frame small {color:#585143;float:none;text-align:left}
+
+/* Rozwój i współpraca — 6.0.0-beta.9 */
+.charsheet .sheet-pages .sheet-guide,.charsheet .sheet-npc-condition,.charsheet .sheet-states-visible[value="0"] ~ .sheet-statepanel,.charsheet .sheet-kind:not([value=skill]) ~ .sheet-take-skill,.charsheet .sheet-kind:not([value=feat]) ~ .sheet-take-feat,.charsheet .sheet-fx-id[value=""] ~ .sheet-use-auto {display:none!important}
+.charsheet .sheet-mode-state[value=player] ~ .sheet-pages .sheet-npc-condition {display:none}
+.charsheet .sheet-mode-state[value=statblock] ~ .sheet-statepanel .sheet-npc-condition {display:flex!important}
+.charsheet .sheet-tab-state[value=learn] ~ .sheet-mode-state[value=player] ~ .sheet-pages .sheet-frame.sheet-guide,
+.charsheet .sheet-mode-state[value=statblock] ~ .sheet-npc-edit-state[value="1"] ~ .sheet-npc-panel[value=learn] ~ .sheet-pages .sheet-guide,
+.charsheet .sheet-mode-state[value=statblock] ~ .sheet-npc-edit-state[value="1"] ~ .sheet-npc-panel[value=gear] ~ .sheet-pages .sheet-page.sheet-page-equipment {display:block!important}
+.charsheet .sheet-mode-state[value=statblock] ~ .sheet-npc-edit-state[value="1"] ~ .sheet-npc-panel[value=gear] ~ .sheet-pages .sheet-page-statblock,
+.charsheet .sheet-mode-state[value=statblock] ~ .sheet-npc-edit-state[value="1"] ~ .sheet-npc-panel[value=learn] ~ .sheet-pages .sheet-page-statblock {display:none!important}
+.charsheet .sheet-tab-state[value=learn] ~ .sheet-nav .sheet-tabs .sheet-tab-learn,
+.charsheet .sheet-npc-panel[value=learn] ~ .sheet-nav .sheet-npc-tabs .sheet-pane-learn,
+.charsheet .sheet-npc-panel[value=gear] ~ .sheet-nav .sheet-npc-tabs .sheet-pane-gear {background:#282827;color:#fffbed;border-color:#282827;box-shadow:inset 0 -4px #e2bf82}
+.charsheet .sheet-neuro-v5 .sheet-nav .sheet-tabs button {flex:1 1 74px;padding:6px 5px}
+.charsheet .sheet-guide {padding:14px}
+.charsheet .sheet-lookup {display:grid;align-items:end;gap:8px;grid-template-columns:1fr 72px auto}
+.charsheet .sheet-lookup {grid-template-columns:1fr 1.15fr 1.85fr}
+.charsheet .sheet-lookup>* {min-width:0}
+.charsheet .sheet-neuro-v5 .sheet-lookup select {width:100%;text-overflow:ellipsis}
+.charsheet .sheet-entry {margin:14px 0 8px;padding:12px 16px;background:#f8f6ec;border:1px solid #ab9a7c;border-left:5px solid #1d685b;font:15px/1.45 "Trebuchet MS",Arial,sans-serif}
+.charsheet .sheet-entry strong {font:800 24px/1.3 "Barlow Condensed","Arial Narrow",Arial,sans-serif;color:#1d685b}
+.charsheet .sheet-neuro-v5 .sheet-entry p {margin:10px 0 14px;font-size:17px;line-height:1.38;color:#222020}
+.charsheet .sheet-take-skill,.charsheet .sheet-conditionbar,.charsheet .sheet-service {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.charsheet .sheet-service {border-top:1px solid #a4916d;padding-top:8px;margin-top:8px}
+.charsheet .sheet-neuro-v5 .sheet-service button[type=roll].sheet-modcmd {margin:0;padding:5px 10px;background:#282827;color:#faf7e9;font-weight:bold;text-shadow:none}
+.charsheet .sheet-neuro-v5 .sheet-service button[type=roll].sheet-modcmd:before {content:none}
+.charsheet .sheet-conditionbar {margin:4px 0}
+.charsheet .sheet-service>span,.charsheet .sheet-conditionbar>span,.charsheet .sheet-neuro-v5 .sheet-footnote {flex:1 1 165px;font:13px/1.35 "Trebuchet MS",Arial,sans-serif;color:#514838}
+.charsheet .sheet-neuro-v5 .sheet-conditionbar button[type=action] {font-size:13px;min-height:26px;padding:3px 9px}
+.charsheet .sheet-statepanel {display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;margin:6px 0;padding:8px;background:#e8dfcb}
+.charsheet .sheet-neuro-v5 .sheet-statepanel label,.charsheet .sheet-neuro-v5 .sheet-talent-row .sheet-use-auto {display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;margin:0;padding:3px}
+.charsheet .sheet-statepanel label:hover {background:#faf7e9}
+.charsheet .sheet-statepanel input[type=checkbox],.charsheet .sheet-use-auto input[type=checkbox] {width:17px;height:17px;accent-color:#1d685b}
+.charsheet .sheet-service label,.charsheet .sheet-neuro-v5 .sheet-npc-condition input[type=number] {max-width:60px}
+@media (max-width:840px) {
+ .charsheet .sheet-lookup {grid-template-columns:1fr 1fr}
+ .charsheet .sheet-lookup>.sheet-carousel {grid-column:1/-1}
+}
+
+
+/* Ekwipunek gracza · 6.0.0-beta.9 */
+.charsheet .sheet-item-kind:not([value=melee]) ~ .sheet-gear-melee,
+.charsheet .sheet-item-kind:not([value=ranged]) ~ .sheet-gear-ranged,
+.charsheet .sheet-gear-origin[value=""] + .sheet-gear-back,
+.charsheet .sheet-recent-slot[value=""] + .sheet-show-slot {display:none!important}
+.charsheet .sheet-gear-bar {display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#ebe4d3;border-left:4px solid #1d685b;color:#292723;padding:6px 9px;margin:2px 0 7px;font:700 14px/1.3 "Trebuchet MS",Arial,sans-serif}
+.charsheet .sheet-drop + .sheet-item-kind ~ .sheet-gear-bar {margin-top:-6px;padding:4px 6px;gap:4px}
+.charsheet .sheet-gear-bar>span {margin-right:3px}
+.charsheet .sheet-neuro-v5 .sheet-pages .sheet-gear-bar .sheet-gear-key {margin:0;padding:4px;box-sizing:border-box;min-height:31px;min-width:33px;width:33px;font:bold 15px/1.2 "Trebuchet MS",Arial,sans-serif;text-align:center;border:1px solid #155549;color:#fffdf6;background:#1d685b}
+.charsheet .sheet-gear-bar small {color:#514838;font:13px/1.3 "Trebuchet MS",Arial,sans-serif;margin:0 0 0 auto;float:none}
+.charsheet .sheet-gear-note {color:#134c42;font:bold 13px/1.3 "Trebuchet MS",Arial,sans-serif;overflow-wrap:anywhere}
+.charsheet .sheet-neuro-v5 .sheet-slot-title {grid-template-columns:78px minmax(0,1fr) auto;gap:6px;align-items:center}
+.charsheet .sheet-delivery {display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.charsheet .sheet-neuro-v5 .sheet-pages button.sheet-gear-back,.charsheet .sheet-neuro-v5 .sheet-pages button.sheet-show-slot {min-height:30px;font-size:13px;padding:4px 8px;white-space:nowrap;color:#222020;background:#e8dfcb;border:1px solid #b2a183}
+.charsheet .sheet-neuro-v5 .sheet-gear-note span:empty {display:none}
+
+.charsheet .sheet-lock-melee1[value="1"] ~ .sheet-pages .sheet-gear-bar .sheet-gear-key.sheet-to-melee1 {background:#d7cebb!important;color:#595248!important;border-color:#aea38c!important;text-decoration:line-through;cursor:not-allowed;box-shadow:none!important}
+.charsheet .sheet-lock-melee1[value="1"] ~ .sheet-pages .sheet-gear-bar .sheet-gear-key.sheet-to-melee1 span {color:#595248!important;text-decoration:line-through}
+.charsheet .sheet-lock-melee1[value="1"] ~ .sheet-pages .sheet-gear-bar .sheet-gear-key.sheet-to-melee1 input {cursor:not-allowed!important}
+.charsheet .sheet-lock-melee2[value="1"] ~ .sheet-pages .sheet-gear-bar .sheet-gear-key.sheet-to-melee2 {background:#d7cebb!important;color:#595248!important;border-color:#aea38c!important;text-decoration:line-through;cursor:not-allowed;box-shadow:none!important}
+.charsheet .sheet-lock-melee2[value="1"] ~ .sheet-pages .sheet-gear-bar .sheet-gear-key.sheet-to-melee2 span {color:#595248!important;text-decoration:line-through}
+.charsheet .sheet-lock-melee2[value="1"] ~ .sheet-pages .sheet-gear-bar .sheet-gear-key.sheet-to-melee2 input {cursor:not-allowed!important}
+.charsheet .sheet-lock-melee3[value="1"] ~ .sheet-pages .sheet-gear-bar .sheet-gear-key.sheet-to-melee3 {background:#d7cebb!important;color:#595248!important;border-color:#aea38c!important;text-decoration:line-through;cursor:not-allowed;box-shadow:none!important}
+.charsheet .sheet-lock-melee3[value="1"] ~ .sheet-pages .sheet-gear-bar .sheet-gear-key.sheet-to-melee3 span {color:#595248!important;text-decoration:line-through}
+.charsheet .sheet-lock-melee3[value="1"] ~ .sheet-pages .sheet-gear-bar .sheet-gear-key.sheet-to-melee3 input {cursor:not-allowed!important}
+.charsheet .sheet-lock-melee4[value="1"] ~ .sheet-pages .sheet-gear-bar .sheet-gear-key.sheet-to-melee4 {background:#d7cebb!important;color:#595248!important;border-color:#aea38c!important;text-decoration:line-through;cursor:not-allowed;box-shadow:none!important}
+.charsheet .sheet-lock-melee4[value="1"] ~ .sheet-pages .sheet-gear-bar .sheet-gear-key.sheet-to-melee4 span {color:#595248!important;text-decoration:line-through}
+.charsheet .sheet-lock-melee4[value="1"] ~ .sheet-pages .sheet-gear-bar .sheet-gear-key.sheet-to-melee4 input {cursor:not-allowed!important}
+.charsheet .sheet-lock-ranged1[value="1"] ~ .sheet-pages .sheet-gear-bar .sheet-gear-key.sheet-to-ranged1 {background:#d7cebb!important;color:#595248!important;border-color:#aea38c!important;text-decoration:line-through;cursor:not-allowed;box-shadow:none!important}
+.charsheet .sheet-lock-ranged1[value="1"] ~ .sheet-pages .sheet-gear-bar .sheet-gear-key.sheet-to-ranged1 span {color:#595248!important;text-decoration:line-through}
+.charsheet .sheet-lock-ranged1[value="1"] ~ .sheet-pages .sheet-gear-bar .sheet-gear-key.sheet-to-ranged1 input {cursor:not-allowed!important}
+.charsheet .sheet-lock-ranged2[value="1"] ~ .sheet-pages .sheet-gear-bar .sheet-gear-key.sheet-to-ranged2 {background:#d7cebb!important;color:#595248!important;border-color:#aea38c!important;text-decoration:line-through;cursor:not-allowed;box-shadow:none!important}
+.charsheet .sheet-lock-ranged2[value="1"] ~ .sheet-pages .sheet-gear-bar .sheet-gear-key.sheet-to-ranged2 span {color:#595248!important;text-decoration:line-through}
+.charsheet .sheet-lock-ranged2[value="1"] ~ .sheet-pages .sheet-gear-bar .sheet-gear-key.sheet-to-ranged2 input {cursor:not-allowed!important}
+.charsheet .sheet-lock-ranged3[value="1"] ~ .sheet-pages .sheet-gear-bar .sheet-gear-key.sheet-to-ranged3 {background:#d7cebb!important;color:#595248!important;border-color:#aea38c!important;text-decoration:line-through;cursor:not-allowed;box-shadow:none!important}
+.charsheet .sheet-lock-ranged3[value="1"] ~ .sheet-pages .sheet-gear-bar .sheet-gear-key.sheet-to-ranged3 span {color:#595248!important;text-decoration:line-through}
+.charsheet .sheet-lock-ranged3[value="1"] ~ .sheet-pages .sheet-gear-bar .sheet-gear-key.sheet-to-ranged3 input {cursor:not-allowed!important}
+
+/* Wspólny zapas w plecaku */
+.charsheet .sheet-neuro-v5 .sheet-pool {display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin:5px 0 9px;padding:7px 9px;background:#e6e9dc;border-left:3px solid #255448}
+.charsheet .sheet-neuro-v5 .sheet-pool label {display:flex;gap:8px;align-items:center;flex:1 1 232px}
+.charsheet .sheet-neuro-v5 .sheet-pool select {flex:1 1 145px;margin:0;font:14px/1.3 Arial,sans-serif}
+.charsheet .sheet-neuro-v5 .sheet-pool>span,.charsheet .sheet-neuro-v5 .sheet-pool-total {flex:1 1 155px;color:#114238;font-weight:700;font-size:14px;overflow-wrap:anywhere}
+.charsheet .sheet-neuro-v5 .sheet-pool-tip {font-size:13px;color:#514837;line-height:1.35;margin:5px 0 8px}
+.charsheet .sheet-neuro-v5 .sheet-pool-legacy {font-weight:700;padding-top:8px;border-top:1px solid #b2a791}

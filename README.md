@@ -1,6 +1,6 @@
 # Neuroshima 5e — karta postaci do Roll20
 
-Fanowska karta do gry **Neuroshima 5e. Ostatnia Era** autorstwa Polakko. Wersja **6.0.0-beta.9** łączy kartę gracza i statblok NPC. Obejmuje testy, walkę, zdrowie, ekwipunek, rozwój i notatki fabularne.
+Fanowska karta do gry **Neuroshima 5e. Ostatnia Era** autorstwa Polakko. Wersja **6.0.0-beta.10** łączy kartę gracza i statblok NPC. Obejmuje testy, walkę, zdrowie, ekwipunek, rozwój i notatki fabularne.
 
 ## Instalacja w Roll20
 
@@ -20,6 +20,8 @@ Do samej karty wystarczą dwa pierwsze pliki. Trzeci dodaje funkcje wspólne dla
 
 > Przy aktualizacji z wcześniejszych wydań sprawdź wyszkolenie i typ pancerza, stare wpisy ręczne oraz przypisania zapasów. Przejście bezpośrednio z 4.7 wymaga sprawdzenia na danych konkretnej kampanii. Aktualizacja repozytorium nie podmienia szablonu w istniejących grach.
 
+**Aktualizacja z beta.9** wymaga tylko podmiany pliku HTML i odświeżenia gry. CSS oraz opcjonalny moduł pozostają bez zmian.
+
 ## Pierwsza sesja
 
 W **Ustawieniach** wybierz tryb **Gracz** albo **NPC / przeciwnik**. Oba tryby korzystają z tej samej nazwy i tych samych PW. Osobną postać utwórz jako nowy wpis w dzienniku.
@@ -38,11 +40,40 @@ Na górnej belce ustaw tryb rzutu i modyfikator sytuacyjny. **Reset** przywraca 
 
 ### Rozwój i zdolności
 
-Wybierz grupę, wpisz fragment nazwy lub profesji i naciśnij **Tab**. Możesz pominąć polskie znaki. Strzałkami przechodzisz między wynikami. Wybranie pozycji z pełnej listy czyści poprzedni filtr.
+Wybierz grupę, wpisz fragment nazwy, profesji lub regionu i naciśnij **Tab**. Możesz pominąć polskie znaki. Strzałkami przechodzisz między wynikami. Wybranie pozycji z pełnej listy czyści poprzedni filtr.
 
-- Katalog obejmuje 18 umiejętności, 53 Sztuczki, 63 zdolności klasowe i 60 wpisów z 18 profesji.
+- Katalog obejmuje 18 umiejętności, 53 Sztuczki, 63 zdolności klasowe, 60 wpisów z 18 profesji i 36 zdolności z 12 pochodzeń. Łącznie 230 wpisów.
 - **Dodaj zdolność** zapisuje wpis w **Walka → Zdolności i Sztuczki**. Pole **Premia lub limit z katalogu** steruje powiązanymi efektami i limitami użyć. Własne wpisy pozostają ręczne.
 - Wymagania, wybory cech, wyjątki i efekty sytuacyjne rozstrzygajcie z MG. Samo dodanie Sztuczki z wyborem cechy nie przydziela punktów za gracza.
+
+### Zdolności z pochodzenia
+
+1. W **Postać → Pochodzenie** wpisz region, np. Nowy Jork. W **Rozwoju** kliknij **Moje pochodzenie**. Strzałkami przejrzysz trzy zdolności regionu. Możesz też wybrać grupę **Pochodzenie** i wyszukać region lub nazwę. Działają m.in. obie pisownie Missisipi i Mississippi.
+2. Wybierz zdolność zgodnie z zasadami postaci i kliknij **+ Dodaj zdolność**. Trafi do **Walka → Zdolności i Sztuczki** wraz z numerem strony. Ponowne dodanie zachowuje dotychczasowy opis i pozostałe użycia. Zmiana regionu na karcie nie usuwa wpisów.
+3. **Premia lub limit z katalogu** steruje stałymi efektami i licznikami gracza. Karta uwzględnia ustalone biegłości w umiejętnościach i RO na KON bez zmiany ręcznych zaznaczeń B i S. W **Testach** sprawdzisz premie. Specjalizacja ma pierwszeństwo. Górnik podwaja udźwig, a przyznane na stałe Ułatwienia uwzględniają Utrudnienia. Szybkość pływania Człowieka-aligatora zobaczysz w pasku ruchu.
+4. Wybory biegłości, narzędzia, wzrost cech, sytuacyjne premie i skutki fabularne uzupełnia gracz z MG. Sam wybór pochodzenia wyłącznie filtruje listę. Przykładowo **Edukacja** pozwala wybrać dwie biegłości. Jeżeli są już na karcie, zachowaj swoje zaznaczenia.
+
+| Zdolność | Pula | Odnowienie |
+| --- | --- | --- |
+| Czas patriotów, Zawzięty sukinkot, Wierzę | 1 na każdą | Długi odpoczynek |
+| Fart | 1 | Krótki lub długi odpoczynek |
+
+Przycisk **Użyj** rozlicza licznik. Decyzję o przerzucie, modyfikatorze, zmianie PW lub znalezionym przedmiocie podejmujecie przy stole. W trybie NPC karta dodaje opis, a pule ustala MG.
+
+| Pochodzenie | Zdolności | Strona |
+| --- | --- | ---: |
+| Asgard | Nówka sztuka · Przedwojenna edukacja · Nano-Tech | 60 |
+| Człowiek pustyni | Dieta cud · Duch pustyni · Polegam tylko na sobie | 60 |
+| Detroit | Siódme poty · Jeśli ma silnik, to ruszy · Ale jazda! | 61 |
+| Federacja Appalachów | Górnik z dziada pradziada · Wychuchana spluwa · Szlachetne urodzenie | 61 |
+| Miami | Człowiek-aligator · Ja już swoje odchorowałem · Włóczykij | 62 |
+| Missisipi | Coś mi tu śmierdzi · Kwas w żyłach · Chodźmy, na pewno już utonął | 62 |
+| Nowy Jork | Edukacja · Gambling we krwi · Czas patriotów | 63 |
+| Południowa Hegemonia | Urodzony morderca · Wiesz, zjadłem własnego psa · Zawzięty sukinkot | 63 |
+| Posterunek | Na symulatorach to działało · Hi-Tech · Moloch? Coś słyszałem | 64 |
+| Salt Lake City | Cholerny kaznodzieja · Przed wojną wszystko było lepsze · Wierzę | 64 |
+| Teksas | Człowiek zwany koniem · Doktor Quinn · Zdrowa okolica | 65 |
+| Vegas | Hazardzista · Telepata · Fart | 65 |
 
 ### Ekwipunek i sloty
 
@@ -57,7 +88,7 @@ Waga i wartość w wierszu dotyczą jednej sztuki. Waga plecaka klasowego uwzgl�
 
 W sekcji **Pancerz** zaznacz wyszkolenie. **Wstaw wzór** zastępuje dane wybranego miejsca i zaznacza **Założony**. Przy zapasowym pancerzu wyłącz tę opcję. Karta nadal uwzględni jego wagę.
 
-### Liczniki amunicji w beta.9
+### Liczniki amunicji
 
 W **Ustawieniach** zaznacz **Zużywaj amunicję przy ataku**. W zakładce **Walka** przy każdym slocie widać źródło zapasu.
 
@@ -80,7 +111,7 @@ Wybierz **Edytuj NPC**, aby przejść do profilu, akcji, importu, rozwoju i sprz
 Karta, rzuty, katalogi, przenoszenie do slotów i liczniki działają samodzielnie. Moduł dodaje wspólny magazyn, przekazywanie rzeczy między postaciami, znaczniki stanów i obsługę rund z kolejki inicjatywy.
 
 1. Jeśli gra ma dostęp do **Mod Scripts**, utwórz tam jeden skrypt, wklej pełną zawartość [NS5-Druzyna.js](NS5-Druzyna.js) i zapisz. Jeśli działa już moduł 6.0.0-beta.6, pozostaw go bez zmian.
-2. Jako MG wpisz na czacie `!ns5 status`. Prawidłowa para wersji to **karta beta.9** i **moduł beta.6**.
+2. Jako MG wpisz na czacie `!ns5 status`. Prawidłowa para wersji to **karta beta.10** i **moduł beta.6**.
 3. W ustawieniach tokenu wybierz kartę w **Represents Character**. Sama zgodność nazw nie tworzy powiązania. Kilka tokenów tej samej karty dzieli jej stany i pule.
 4. Gracz, który chce otrzymywać przedmioty, wybiera **Ekwipunek → Przekaż / odłóż → Pokaż drużynie jako odbiorcę**. Nadawca wskazuje przedmiot, odbiorcę i ilość w prywatnym menu czatu. Po zmianie zapasu lub po 10 minutach otwórz menu ponownie.
 

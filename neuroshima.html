@@ -5,6 +5,11 @@
   <input type="hidden" class="sheet-npc-edit-state" name="attr_npc_edit_state" value="1">
   <input type="hidden" name="attr_roll_dice" value="1d20">
 <input type="hidden" name="attr_initiative_dice" value="1d20"><input type="hidden" name="attr_sneak_dice" value="1d20"><input type="hidden" name="attr_sense_dice" value="1d20"><input type="hidden" name="attr_book_effects" value=""><input type="hidden" name="attr_body_dice" value="1d20">
+<input type="hidden" name="attr_atletyka_dice" value="1d20">
+<input type="hidden" name="attr_kondycja_ro_dice" value="1d20">
+<input type="hidden" name="attr_intuicja_dice" value="1d20">
+<input type="hidden" name="attr_zastraszanie_dice" value="1d20">
+<input type="hidden" name="attr_medycyna_dice" value="1d20">
 <input type="hidden" name="attr_swim_dice" value="1d20">
 <input type="hidden" name="attr_armor_stop" value="0" class="sheet-armor-stop">
 <input type="hidden" name="attr_armor_v5" value="0"><input type="hidden" class="sheet-armor-notice" name="attr_armor_notice" value="0">
@@ -12,7 +17,7 @@
   <input type="hidden" name="attr_kara_wyczerpania" value="0">
   <input type="hidden" name="attr_kara_zranienia" value="0">
   <input type="hidden" name="attr_kara_obciazenia" value="0">
-  <input type="hidden" name="attr_sheet_version" value="6.0.0-beta.9">
+  <input type="hidden" name="attr_sheet_version" value="6.0.0-beta.10">
   <input type="hidden" name="attr_imie" value="">
   <input type="hidden" name="attr_smierc_stabilny" value="0">
   <input type="hidden" name="attr_smierc_martwy" value="0">
@@ -102,7 +107,7 @@
       <input type="checkbox" name="attr_auto_ammo" value="1" checked="checked">
       Zużywaj amunicję przy ataku
     </label>
-<div class="sheet-hint">Zmiana trybu zachowuje dane. Gracz i NPC korzystają z tej samej nazwy oraz PW. Wersja 6.0.0-beta.9.</div>
+<div class="sheet-hint">Zmiana trybu zachowuje dane. Gracz i NPC korzystają z tej samej nazwy oraz PW. Wersja 6.0.0-beta.10.</div>
 </div>
 <div class="sheet-nav"><div class="sheet-tabs"><button type="action" name="act_tab_main" class="sheet-tab-main" title="Testy">Testy</button><button type="action" name="act_tab_battle" class="sheet-tab-battle" title="Walka">Walka</button><button type="action" name="act_tab_health" class="sheet-tab-health" title="Zdrowie">Zdrowie</button><button type="action" name="act_tab_equipment" class="sheet-tab-equipment" title="Ekwipunek">Ekwipunek</button><button type="action" name="act_tab_learn" class="sheet-tab-learn">Rozwój</button><button type="action" name="act_tab_story" class="sheet-tab-story" title="Postać">Postać</button><button type="action" name="act_tab_combat" class="sheet-tab-combat" title="Ściąga">Ściąga</button></div>
 <div class="sheet-npc-tabs"><button type="action" name="act_npc_profile" class="sheet-npc-edit-only sheet-pane-profile" title="Profil">Profil</button><button type="action" name="act_npc_actions" class="sheet-npc-edit-only sheet-pane-actions" title="Akcje">Akcje</button><button type="action" name="act_npc_import" class="sheet-npc-edit-only sheet-pane-import" title="Import">Import</button><button type="action" name="act_npc_learn" class="sheet-npc-edit-only sheet-pane-learn">Rozwój</button><button type="action" name="act_npc_gear" class="sheet-npc-edit-only sheet-pane-gear">Sprzęt</button><div class="sheet-npc-play-only">STATBLOK &nbsp; / &nbsp; NPC</div>
@@ -135,12 +140,13 @@
 <div class="sheet-conditionbar"><button type="action" name="act_states_toggle" class="">Stany na tokenie</button><span name="attr_ns_status_info">Połącz token z kartą. Rany i wyczerpanie wynikają ze Zdrowia.</span></div>
 <input type="hidden" class="sheet-states-visible" name="attr_states_open" value="0"><div class="sheet-statepanel"><label><input type="checkbox" name="attr_ns_cond_0" value="1">Nieprzytomność</label><label><input type="checkbox" name="attr_ns_cond_1" value="1">Niewidoczność</label><label><input type="checkbox" name="attr_ns_cond_2" value="1">Obezwładnienie</label><label><input type="checkbox" name="attr_ns_cond_3" value="1">Ogłuchnięcie</label><label><input type="checkbox" name="attr_ns_cond_4" value="1">Ogłuszenie</label><label><input type="checkbox" name="attr_ns_cond_5" value="1">Oślepienie</label><label><input type="checkbox" name="attr_ns_cond_6" value="1">Pochwycenie</label><label><input type="checkbox" name="attr_ns_cond_7" value="1">Powalenie</label><label><input type="checkbox" name="attr_ns_cond_8" value="1">Przerażenie</label><label><input type="checkbox" name="attr_ns_cond_9" value="1">Sparaliżowanie</label><label><input type="checkbox" name="attr_ns_cond_10" value="1">Unieruchomienie</label><label><input type="checkbox" name="attr_ns_cond_11" value="1">Zatrucie</label><label><input type="checkbox" name="attr_ns_cond_12" value="1">Zauroczenie</label><label class="sheet-npc-condition">Wyczerpanie<input type="number" name="attr_npc_fatigue" value="0" min="0" max="6"></label></div><input type="hidden" name="attr_gear_lock_melee1" class="sheet-lock-melee1" value="0"><input type="hidden" name="attr_gear_lock_melee2" class="sheet-lock-melee2" value="0"><input type="hidden" name="attr_gear_lock_melee3" class="sheet-lock-melee3" value="0"><input type="hidden" name="attr_gear_lock_melee4" class="sheet-lock-melee4" value="0"><input type="hidden" name="attr_gear_lock_ranged1" class="sheet-lock-ranged1" value="0"><input type="hidden" name="attr_gear_lock_ranged2" class="sheet-lock-ranged2" value="0"><input type="hidden" name="attr_gear_lock_ranged3" class="sheet-lock-ranged3" value="0">
 <div class="sheet-pages"><div class="sheet-guide sheet-frame">
-<div class="sheet-shelf"><div class="sheet-frame-title">Rozwój postaci</div><span>18 umiejętności · 53 Sztuczki · 63 klasowe · 60 z profesji</span></div>
+<div class="sheet-shelf"><div class="sheet-frame-title">Rozwój postaci</div><span>230 wpisów · 36 zdolności z 12 pochodzeń</span><button type="action" name="act_book_origin" class="sheet-player-only" title="Pokaż trzy zdolności dla pochodzenia z zakładki Postać">Moje pochodzenie</button></div>
 <div class="sheet-lookup"><label>Grupa<select name="attr_book_group"><option value="all" selected="selected">Wszystkie</option>
 <option value="Umiejętności">Umiejętności</option>
 <option value="Sztuczki">Sztuczki</option>
 <option value="core">Zdolności klasowe</option>
 <option value="jobs">Zdolności profesji</option>
+<option value="Pochodzenie">Pochodzenie</option>
 <option value="Brutal">Brutal</option>
 <option value="Cwaniak">Cwaniak</option>
 <option value="Spec">Spec</option>
@@ -148,10 +154,11 @@
 <option value="Złodziej">Złodziej</option>
 <option value="Zwiadowca">Zwiadowca</option>
 </select></label>
-<label>Szukaj<input type="text" name="attr_book_find" placeholder="Nazwa, klasa, profesja"></label>
+<label>Szukaj<input type="text" name="attr_book_find" placeholder="Nazwa, klasa, profesja, region"></label>
 <div class="sheet-carousel"><button type="action" name="act_book_prev" class="">‹</button><label>Pełna lista<select name="attr_book_id"><option value="empty">Wybierz…</option>
 <option value="p44">A co mi tam! · Szczur</option>
 <option value="s1">Akrobatyka</option>
+<option value="ode3">Ale jazda! · Detroit</option>
 <option value="p15">Amen · Kaznodzieja Nowej Ery</option>
 <option value="t81">Aramis</option>
 <option value="t82">Aspiryna i miętusy</option>
@@ -165,20 +172,30 @@
 <option value="k61">Bolesny atak · Złodziej</option>
 <option value="k22">Brutalny cios · Brutal</option>
 <option value="k49">Bystrzacha · Spec</option>
+<option value="oms3">Chodźmy, na pewno już utonął · Missisipi</option>
+<option value="osl1">Cholerny kaznodzieja · Salt Lake City</option>
 <option value="k76">Cichy krok · Zwiadowca</option>
 <option value="t86">Ciszej niż cień</option>
 <option value="p32">Clint · Kowboj</option>
+<option value="o62">Coś mi tu śmierdzi · Missisipi</option>
 <option value="k35">Cwaniacki zwód · Cwaniak</option>
 <option value="t88">Ćwiczenie czyni mistrza</option>
+<option value="ony3">Czas patriotów · Nowy Jork</option>
+<option value="otx1">Człowiek zwany koniem · Teksas</option>
+<option value="omi1">Człowiek-aligator · Miami</option>
 <option value="t87">Człowiek-pająk</option>
+<option value="ocp1">Dieta cud · Człowiek pustyni</option>
 <option value="k40">Dobra rada · Spec</option>
 <option value="p25">Doktor Brain · Medyk</option>
+<option value="otx2">Doktor Quinn · Teksas</option>
 <option value="k24">Drugi atak · Brutal</option>
 <option value="k57">Drugi atak · Twardziel</option>
 <option value="k77">Drugi atak · Zwiadowca</option>
 <option value="p35">Drzwi w drzwi · Wojownik autostrady</option>
+<option value="ocp2">Duch pustyni · Człowiek pustyni</option>
 <option value="p0">Dwóch na jednego · Ganger</option>
 <option value="k69">Dziewięć żyć · Złodziej</option>
+<option value="ony1">Edukacja · Nowy Jork</option>
 <option value="k34">Ekspert · Cwaniak</option>
 <option value="k66">Elektronik · Złodziej</option>
 <option value="p57">Emiter EMP · Zabójca maszyn</option>
@@ -186,21 +203,28 @@
 <option value="t89">Fabrykator</option>
 <option value="t90">Fachowiec</option>
 <option value="p28">Farmacja · Medyk</option>
+<option value="ove3">Fart · Vegas</option>
+<option value="ony2">Gambling we krwi · Nowy Jork</option>
 <option value="k37">Głowa do góry! · Cwaniak</option>
 <option value="k19">Goła klata · Brutal</option>
+<option value="ofa1">Górnik z dziada pradziada · Federacja Appalachów</option>
 <option value="t91">Grad ołowiu</option>
 <option value="t92">Grenadier</option>
 <option value="t93">Gunfight</option>
 <option value="p30">Hakerstwo · Monter</option>
+<option value="ove1">Hazardzista · Vegas</option>
+<option value="opo2">Hi-Tech · Posterunek</option>
 <option value="s4">Historia</option>
 <option value="t94">Immunitet</option>
 <option value="k41">Inteligentna obrona · Spec</option>
 <option value="s9">Intuicja</option>
 <option value="p1">Ja i mój gang! · Ganger</option>
+<option value="omi2">Ja już swoje odchorowałem · Miami</option>
 <option value="p38">Jak dbasz, tak masz · Żołnierz</option>
 <option value="p48">Jeden strzał · Zabójca</option>
 <option value="p54">Jeden z nas · Sędzia</option>
 <option value="p2">Jeden z nich · Ganger</option>
+<option value="ode2">Jeśli ma silnik, to ruszy · Detroit</option>
 <option value="t95">Jest zajebiście</option>
 <option value="p11">Kakofonia · Gwiazda</option>
 <option value="p49">Kamuflaż · Zabójca</option>
@@ -212,6 +236,7 @@
 <option value="k52">Kondycha · Twardziel</option>
 <option value="p26">Krwawy anioł · Medyk</option>
 <option value="t97">Kuloodporność</option>
+<option value="oms2">Kwas w żyłach · Missisipi</option>
 <option value="p27">Łapiduch · Medyk</option>
 <option value="p16">Łaska Boża · Kaznodzieja Nowej Ery</option>
 <option value="t98">Ławnik</option>
@@ -229,12 +254,16 @@
 <option value="p17">Mój Bóg kule nosi · Kaznodzieja Nowej Ery</option>
 <option value="k71">Mój wróg · Zwiadowca</option>
 <option value="p21">Moja prawa ręka · Mafiozo</option>
+<option value="opo3">Moloch? Coś słyszałem · Posterunek</option>
 <option value="k29">Motywacja · Cwaniak</option>
 <option value="p52">Mutant na śniadanie · Łowca mutantów</option>
 <option value="t102">Muzyk</option>
+<option value="opo1">Na symulatorach to działało · Posterunek</option>
+<option value="oas3">Nano-Tech · Asgard</option>
 <option value="t103">Neo</option>
 <option value="p4">Nie do zdarcia · Gladiator</option>
 <option value="k58">Nie klękam · Twardziel</option>
+<option value="oas1">Nówka sztuka · Asgard</option>
 <option value="t104">Nożownik</option>
 <option value="k36">Obelga · Cwaniak</option>
 <option value="p3">Odważny czy głupi · Ganger</option>
@@ -257,6 +286,9 @@
 <option value="k80">Pogoń · Zwiadowca</option>
 <option value="p53">Pogromca · Łowca mutantów</option>
 <option value="s10">Pojazdy</option>
+<option value="ocp3">Polegam tylko na sobie · Człowiek pustyni</option>
+<option value="osl2">Przed wojną wszystko było lepsze · Salt Lake City</option>
+<option value="oas2">Przedwojenna edukacja · Asgard</option>
 <option value="t113">Przycelowanie</option>
 <option value="k55">Przycelowanie · Twardziel</option>
 <option value="t116">Przydasie</option>
@@ -277,6 +309,7 @@
 <option value="k70">Saper · Złodziej</option>
 <option value="p31">Serwisowanie · Monter</option>
 <option value="t121">Siekierezada</option>
+<option value="ode1">Siódme poty · Detroit</option>
 <option value="s2">Skradanie się</option>
 <option value="p41">Skrytka · Kurier</option>
 <option value="p10">Skuteczny cios · Najemnik</option>
@@ -301,6 +334,7 @@
 <option value="t127">Szkolenie w broni</option>
 <option value="t128">Szkolenie w ciężkim pancerzu</option>
 <option value="t129">Szkolenie w średnim pancerzu</option>
+<option value="ofa3">Szlachetne urodzenie · Federacja Appalachów</option>
 <option value="k23">Szósty zmysł · Brutal</option>
 <option value="t125">Szturmowiec</option>
 <option value="k33">Szybka gadka · Cwaniak</option>
@@ -313,6 +347,7 @@
 <option value="k67">Szybkość kota · Złodziej</option>
 <option value="p18">Tarcza wiary · Kaznodzieja Nowej Ery</option>
 <option value="s8">Technika</option>
+<option value="ove2">Telepata · Vegas</option>
 <option value="k47">Trajektoria · Spec</option>
 <option value="p40">Trening w zbroi · Żołnierz</option>
 <option value="s13">Tresura</option>
@@ -324,9 +359,14 @@
 <option value="k53">Ulubiona broń · Twardziel</option>
 <option value="k63">Ulubiona broń · Złodziej</option>
 <option value="k73">Ulubiona broń · Zwiadowca</option>
+<option value="ohg1">Urodzony morderca · Południowa Hegemonia</option>
 <option value="k50">W czuły punkt · Spec</option>
+<option value="osl3">Wierzę · Salt Lake City</option>
+<option value="ohg2">Wiesz, zjadłem własnego psa · Południowa Hegemonia</option>
+<option value="omi3">Włóczykij · Miami</option>
 <option value="t132">Wrestler</option>
 <option value="k21">Wściekły cios · Brutal</option>
+<option value="ofa2">Wychuchana spluwa · Federacja Appalachów</option>
 <option value="k79">Wyczulone zmysły · Zwiadowca</option>
 <option value="k51">Wyjadacz · Twardziel</option>
 <option value="k75">Wyjadacz · Zwiadowca</option>
@@ -338,6 +378,8 @@
 <option value="s17">Zastraszanie</option>
 <option value="p7">Zawołajcie kolegów · Gladiator</option>
 <option value="p34">Zawsze w siodle · Kowboj</option>
+<option value="ohg3">Zawzięty sukinkot · Południowa Hegemonia</option>
+<option value="otx3">Zdrowa okolica · Teksas</option>
 <option value="p6">Zew areny · Gladiator</option>
 <option value="t133">Złomiarz</option>
 <option value="p43">Znajomości · Kurier</option>
@@ -351,6 +393,7 @@
 <div class="sheet-take-feat"><button type="action" name="act_book_add" class="sheet-bazar-add">+ Dodaj zdolność</button></div></div>
 <div class="sheet-delivery"><span name="attr_book_msg"></span></div>
 <p class="sheet-footnote">Filtr zawęża wyniki pod strzałkami. Wybór z pełnej listy czyści filtr. Wymagania i wybory rozstrzyga gracz z MG. Opisy to skróty z odsyłaczami do podręcznika.</p></div><div class="sheet-page sheet-page-main"><div class="sheet-line"><b>Cechy i umiejętności</b><span>Kliknij nazwę, aby rzucić k20. &nbsp; <b>B</b> – biegłość &nbsp; <b>S</b> – specjalizacja</span></div>
+<div class="sheet-hint"><span name="attr_origin_effects"></span></div>
 <div class="sheet-abilities">            <div class="sheet-ability-card">
               <div class="sheet-ability-title">
                 <button type="roll" name="roll_sila" value="&{template:neuro} {{title=SIŁA}} {{subtitle=Test cechy}} {{roll=[[@{body_dice}+@{sila_mod}+@{kara_globalna}+@{mod_sytuacyjny}]]}} {{base=@{sila_mod}}} {{penalty=@{kara_globalna}}} {{situation=@{mod_sytuacyjny}}} {{totalmod=[[@{sila_mod}+@{kara_globalna}+@{mod_sytuacyjny}]]}}">SIŁA</button>
@@ -364,7 +407,7 @@
                     <button type="roll" name="roll_sila_ro" value="&{template:neuro} {{title=SIŁA}} {{subtitle=Rzut obronny}} {{roll=[[@{body_dice}+@{sila_ro_bonus}+@{kara_globalna}+@{mod_sytuacyjny}]]}} {{base=@{sila_ro_bonus}}} {{penalty=@{kara_globalna}}} {{situation=@{mod_sytuacyjny}}} {{totalmod=[[@{sila_ro_bonus}+@{kara_globalna}+@{mod_sytuacyjny}]]}}">Rzut obronny <span name="attr_sila_ro_bonus">0</span></button>
                   </div>
                   <div class="sheet-skill-row">
-                    <button type="roll" name="roll_atletyka" value="&{template:neuro} {{title=ATLETYKA}} {{subtitle=Test umiejętności}} {{roll=[[@{body_dice}+@{atletyka_bonus}+@{kara_globalna}+@{mod_sytuacyjny}]]}} {{base=@{atletyka_bonus}}} {{penalty=@{kara_globalna}}} {{situation=@{mod_sytuacyjny}}} {{totalmod=[[@{atletyka_bonus}+@{kara_globalna}+@{mod_sytuacyjny}]]}}">Atletyka <span name="attr_atletyka_bonus">0</span></button>
+                    <button type="roll" name="roll_atletyka" value="&{template:neuro} {{title=ATLETYKA}} {{subtitle=Test umiejętności}} {{roll=[[@{atletyka_dice}+@{atletyka_bonus}+@{kara_globalna}+@{mod_sytuacyjny}]]}} {{base=@{atletyka_bonus}}} {{penalty=@{kara_globalna}}} {{situation=@{mod_sytuacyjny}}} {{totalmod=[[@{atletyka_bonus}+@{kara_globalna}+@{mod_sytuacyjny}]]}}">Atletyka <span name="attr_atletyka_bonus">0</span></button>
                     <label title="Biegłość">B<input class="sheet-hex" type="checkbox" name="attr_atletyka_prof" value="1"></label>
                     <label title="Specjalizacja">S<input class="sheet-hex" type="checkbox" name="attr_atletyka_spec" value="1"></label>
                   </div><div class="sheet-skill-row sheet-swim"><button type="roll" class="sheet-limited" name="roll_plywanie" value="&{template:neuro} {{title=PŁYWANIE}} {{subtitle=Siła (Atletyka)}} {{roll=[[@{swim_dice}+@{atletyka_bonus}+@{kara_globalna}+@{mod_sytuacyjny}]]}} {{base=@{atletyka_bonus}}} {{penalty=@{kara_globalna}}} {{situation=@{mod_sytuacyjny}}} {{totalmod=[[@{atletyka_bonus}+@{kara_globalna}+@{mod_sytuacyjny}]]}}">Pływanie <span name="attr_atletyka_bonus">0</span></button><b class="sheet-forbidden">Pływanie niemożliwe</b><i>Atletyka</i></div>
@@ -413,7 +456,7 @@
                 <div class="sheet-ability-list">
                   <div class="sheet-save-row">
                     <label><input class="sheet-hex" type="checkbox" name="attr_kondycja_ro_prof" value="1">B</label>
-                    <button type="roll" name="roll_kondycja_ro" value="&{template:neuro} {{title=KONDYCJA}} {{subtitle=Rzut obronny}} {{roll=[[@{roll_dice}+@{kondycja_ro_bonus}+@{kara_globalna}+@{mod_sytuacyjny}]]}} {{base=@{kondycja_ro_bonus}}} {{penalty=@{kara_globalna}}} {{situation=@{mod_sytuacyjny}}} {{totalmod=[[@{kondycja_ro_bonus}+@{kara_globalna}+@{mod_sytuacyjny}]]}}">Rzut obronny <span name="attr_kondycja_ro_bonus">0</span></button>
+                    <button type="roll" name="roll_kondycja_ro" value="&{template:neuro} {{title=KONDYCJA}} {{subtitle=Rzut obronny}} {{roll=[[@{kondycja_ro_dice}+@{kondycja_ro_bonus}+@{kara_globalna}+@{mod_sytuacyjny}]]}} {{base=@{kondycja_ro_bonus}}} {{penalty=@{kara_globalna}}} {{situation=@{mod_sytuacyjny}}} {{totalmod=[[@{kondycja_ro_bonus}+@{kara_globalna}+@{mod_sytuacyjny}]]}}">Rzut obronny <span name="attr_kondycja_ro_bonus">0</span></button>
                   </div>
                 </div>
               </div>
@@ -437,7 +480,7 @@
                     <label title="Specjalizacja">S<input class="sheet-hex" type="checkbox" name="attr_historia_spec" value="1"></label>
                   </div>
                   <div class="sheet-skill-row">
-                    <button type="roll" name="roll_medycyna" value="&{template:neuro} {{title=MEDYCYNA}} {{subtitle=Test umiejętności}} {{roll=[[@{roll_dice}+@{medycyna_bonus}+@{kara_globalna}+@{mod_sytuacyjny}]]}} {{base=@{medycyna_bonus}}} {{penalty=@{kara_globalna}}} {{situation=@{mod_sytuacyjny}}} {{totalmod=[[@{medycyna_bonus}+@{kara_globalna}+@{mod_sytuacyjny}]]}}">Medycyna <span name="attr_medycyna_bonus">0</span></button>
+                    <button type="roll" name="roll_medycyna" value="&{template:neuro} {{title=MEDYCYNA}} {{subtitle=Test umiejętności}} {{roll=[[@{medycyna_dice}+@{medycyna_bonus}+@{kara_globalna}+@{mod_sytuacyjny}]]}} {{base=@{medycyna_bonus}}} {{penalty=@{kara_globalna}}} {{situation=@{mod_sytuacyjny}}} {{totalmod=[[@{medycyna_bonus}+@{kara_globalna}+@{mod_sytuacyjny}]]}}">Medycyna <span name="attr_medycyna_bonus">0</span></button>
                     <label title="Biegłość">B<input class="sheet-hex" type="checkbox" name="attr_medycyna_prof" value="1"></label>
                     <label title="Specjalizacja">S<input class="sheet-hex" type="checkbox" name="attr_medycyna_spec" value="1"></label>
                   </div>
@@ -473,7 +516,7 @@
                     <button type="roll" name="roll_madrosc_ro" value="&{template:neuro} {{title=MĄDROŚĆ}} {{subtitle=Rzut obronny}} {{roll=[[@{roll_dice}+@{madrosc_ro_bonus}+@{kara_globalna}+@{mod_sytuacyjny}]]}} {{base=@{madrosc_ro_bonus}}} {{penalty=@{kara_globalna}}} {{situation=@{mod_sytuacyjny}}} {{totalmod=[[@{madrosc_ro_bonus}+@{kara_globalna}+@{mod_sytuacyjny}]]}}">Rzut obronny <span name="attr_madrosc_ro_bonus">0</span></button>
                   </div>
                   <div class="sheet-skill-row">
-                    <button type="roll" name="roll_intuicja" value="&{template:neuro} {{title=INTUICJA}} {{subtitle=Test umiejętności}} {{roll=[[@{roll_dice}+@{intuicja_bonus}+@{kara_globalna}+@{mod_sytuacyjny}]]}} {{base=@{intuicja_bonus}}} {{penalty=@{kara_globalna}}} {{situation=@{mod_sytuacyjny}}} {{totalmod=[[@{intuicja_bonus}+@{kara_globalna}+@{mod_sytuacyjny}]]}}">Intuicja <span name="attr_intuicja_bonus">0</span></button>
+                    <button type="roll" name="roll_intuicja" value="&{template:neuro} {{title=INTUICJA}} {{subtitle=Test umiejętności}} {{roll=[[@{intuicja_dice}+@{intuicja_bonus}+@{kara_globalna}+@{mod_sytuacyjny}]]}} {{base=@{intuicja_bonus}}} {{penalty=@{kara_globalna}}} {{situation=@{mod_sytuacyjny}}} {{totalmod=[[@{intuicja_bonus}+@{kara_globalna}+@{mod_sytuacyjny}]]}}">Intuicja <span name="attr_intuicja_bonus">0</span></button>
                     <label title="Biegłość">B<input class="sheet-hex" type="checkbox" name="attr_intuicja_prof" value="1"></label>
                     <label title="Specjalizacja">S<input class="sheet-hex" type="checkbox" name="attr_intuicja_spec" value="1"></label>
                   </div>
@@ -529,7 +572,7 @@
                     <label title="Specjalizacja">S<input class="sheet-hex" type="checkbox" name="attr_wystepy_spec" value="1"></label>
                   </div>
                   <div class="sheet-skill-row">
-                    <button type="roll" name="roll_zastraszanie" value="&{template:neuro} {{title=ZASTRASZANIE}} {{subtitle=Test umiejętności}} {{roll=[[@{roll_dice}+@{zastraszanie_bonus}+@{kara_globalna}+@{mod_sytuacyjny}]]}} {{base=@{zastraszanie_bonus}}} {{penalty=@{kara_globalna}}} {{situation=@{mod_sytuacyjny}}} {{totalmod=[[@{zastraszanie_bonus}+@{kara_globalna}+@{mod_sytuacyjny}]]}}">Zastraszanie <span name="attr_zastraszanie_bonus">0</span></button>
+                    <button type="roll" name="roll_zastraszanie" value="&{template:neuro} {{title=ZASTRASZANIE}} {{subtitle=Test umiejętności}} {{roll=[[@{zastraszanie_dice}+@{zastraszanie_bonus}+@{kara_globalna}+@{mod_sytuacyjny}]]}} {{base=@{zastraszanie_bonus}}} {{penalty=@{kara_globalna}}} {{situation=@{mod_sytuacyjny}}} {{totalmod=[[@{zastraszanie_bonus}+@{kara_globalna}+@{mod_sytuacyjny}]]}}">Zastraszanie <span name="attr_zastraszanie_bonus">0</span></button>
                     <label title="Biegłość">B<input class="sheet-hex" type="checkbox" name="attr_zastraszanie_prof" value="1"></label>
                     <label title="Specjalizacja">S<input class="sheet-hex" type="checkbox" name="attr_zastraszanie_spec" value="1"></label>
                   </div>
@@ -1442,8 +1485,8 @@
               <div class="sheet-frame sheet-load-frame">
                 <div class="sheet-frame-title">OBCIĄŻENIE</div>
                 <label>Aktualne<input type="number" step="0.1" name="attr_obciazenie_aktualne" value="0" readonly="readonly"></label>
-                <label>Użytkowe<input type="number" step="0.1" name="attr_obciazenie_uzytkowe" value="0" readonly="readonly"><small>Siła × 5 kg</small></label>
-                <label>Maksymalne<input type="number" step="0.1" name="attr_obciazenie_maksymalne" value="0" readonly="readonly"><small>Siła × 10 kg</small></label>
+                <label>Użytkowe<input type="number" step="0.1" name="attr_obciazenie_uzytkowe" value="0" readonly="readonly"><small><span name="attr_load_formula">Siła × 5 kg</span></small></label>
+                <label>Maksymalne<input type="number" step="0.1" name="attr_obciazenie_maksymalne" value="0" readonly="readonly"><small><span name="attr_max_formula">Siła × 10 kg</span></small></label>
                 <label>Kara do k20<input type="number" name="attr_kara_obciazenia_display" value="0" readonly="readonly"></label>
               </div>
             </div>
@@ -2321,9 +2364,14 @@ function nsArmorRules(v,u){
  if(special===2)warnings.push("Skradanie i pływanie niemożliwe");
  else if(special===1&&!trainedPenalty)warnings.push("Utrudnienie · skradanie i pływanie");
  u.armor_v5="1";
+ u.atletyka_dice=nsAdv(v.roll_mode,nsFx(v,"miner"),trainedPenalty);
+ u.kondycja_ro_dice=nsAdv(v.roll_mode,nsFx(v,"con_adv"),false);
+ u.intuicja_dice=nsAdv(v.roll_mode,nsFx(v,"intuition_adv"),false);
+ u.zastraszanie_dice=nsAdv(v.roll_mode,nsFx(v,"fear_adv"),false);
+ u.medycyna_dice=nsAdv(v.roll_mode,nsFx(v,"med_adv"),false);
  u.body_dice=nsArmorDie(v.roll_mode,trainedPenalty);
  var free=nsFx(v,"armor")||nsFx(v,"step");
- u.swim_dice=nsAdv(v.roll_mode,nsFx(v,"sport"),trainedPenalty||special>0);
+ u.swim_dice=nsAdv(v.roll_mode,nsFx(v,"sport")||nsFx(v,"swimmer")||nsFx(v,"miner"),trainedPenalty||special>0);
  u.sneak_dice=nsArmorDie(v.roll_mode,trainedPenalty||(!free&&special>0));
  u.initiative_dice=nsAdv(v.roll_mode,nsFx(v,"paranoia"),trainedPenalty);
  u.sense_dice=nsAdv(v.roll_mode,nsFx(v,"senses"),false);
@@ -2384,7 +2432,7 @@ function nsUpdateCore() {
     NS_ABILITIES.forEach(function (ability) {
       mods[ability] = nsAbilityMod(values[ability]);
       updates[ability + "_mod"] = mods[ability];
-      updates[ability + "_ro_bonus"] = mods[ability] + (nsChecked(values[ability + "_ro_prof"]) || nsFx(values,"saves") ? proficiency : 0);
+      updates[ability + "_ro_bonus"] = mods[ability] + (nsChecked(values[ability + "_ro_prof"]) || nsFx(values,"saves") || ability==="kondycja"&&nsFx(values,"con_prof") ? proficiency : 0);
     });
 
     NS_SKILLS.forEach(function (skill) {
@@ -2394,6 +2442,7 @@ function nsUpdateCore() {
         updates[skill.name + "_prof"] = "0";
         proficient = false;
       }
+      if(!specialized&&nsFx(values,"prof_"+skill.name))proficient=true;
       updates[skill.name + "_bonus"] = nsSkillBonus(mods[skill.ability], proficiency, proficient, specialized)+(!proficient&&!specialized&&nsFx(values,"half")?Math.floor(proficiency/2):0)+(skill.name==="percepcja"&&nsFx(values,"instinct")?5:0);
     });
 
@@ -2434,10 +2483,21 @@ function nsUpdateCore() {
     updates.pasywna_percepcja = passive;
     updates.szybkosc_metry = nsRound(currentSpeed);
     updates.szybkosc_kwadraty = nsRound(currentSpeed / 1.5);
+    var originHints=[];
+    NS_SKILLS.forEach(function(s,i){if(nsFx(values,"prof_"+s.name))originHints.push(nsLibrary["s"+i][0]);});
+    if(nsFx(values,"con_prof"))originHints.push("RO na KON");
+    var extra=[];
+    if(originHints.length)extra.push("Biegłość z pochodzenia · "+originHints.join(", "));
+    var adv=[];
+    [["miner","Atletyka"],["con_adv","RO na KON"],["med_adv","Medycyna"],["fear_adv","Zastraszanie"],["intuition_adv","Intuicja"]].forEach(function(a){if(nsFx(values,a[0]))adv.push(a[1]);});
+    if(nsFx(values,"swimmer")&&!nsFx(values,"miner"))adv.push("Pływanie");
+    if(adv.length)extra.push("Ułatwienie · "+adv.join(", "));
+    updates.origin_effects=extra.join("   /   ")||"\u200b";
     var speedEffects = [];
     if (armor.slow) speedEffects.push("pancerz −4,5 m");
     if (light) speedEffects.push("zranienie -4,5 m");
     if (exhaustion) speedEffects.push("wyczerpanie -" + nsRound(exhaustionSpeedPenalty) + " m");
+    if(nsFx(values,"alligator")) speedEffects.push("pływanie "+nsRound(baseSpeed)+" m");
     updates.status_ruch = speedEffects.length ? "Szybkość: " + speedEffects.join(" · ") : "Ruch bez kary";
     updates.status_reakcja = significant ? "Brak Reakcji" : "Reakcja dostępna";
     updates.status_bonusowa = serious ? "Brak Akcji Bonusowej" : "Akcja bonusowa dostępna";
@@ -2686,7 +2746,7 @@ function nsRefreshTalentSection(section, fieldPrefix, restType, callback) {
     var names = [];
     ids.forEach(function (id) {
       var prefix = section + "_" + id + "_" + fieldPrefix + "_";
-      names.push(prefix + "odnowienie", prefix + "max", prefix + "akt");
+      names.push(prefix + "odnowienie", prefix + "max", prefix + "akt", prefix + "link");
     });
     getAttrs(names, function (values) {
       var updates = {};
@@ -2697,7 +2757,7 @@ function nsRefreshTalentSection(section, fieldPrefix, restType, callback) {
         var maximum = Math.max(0, nsInt(values[prefix + "max"]));
         var current = Math.max(0, nsInt(values[prefix + "akt"]));
         if (values[prefix + "odnowienie"] !== recovery) updates[prefix + "odnowienie"] = recovery;
-        if ((recovery === restType || (recovery==="either"&&(restType==="short"||restType==="long"))) && maximum > 0 && current < maximum) {
+        if ((recovery === restType || (values[prefix+"link"]==="ove3"&&recovery==="short"&&restType==="long") || (recovery==="either"&&(restType==="short"||restType==="long"))) && maximum > 0 && current < maximum) {
           updates[prefix + "akt"] = maximum;
           refreshed += 1;
         }
@@ -3275,15 +3335,15 @@ function nsUpdateJukiWeight() {
 
 function nsUpdateEncumbrance() {
   nsSumRepeating("repeating_plecak", "plecak_waga", function (backpackWeight) {
-    var names = ["sila", "pancerz_waga", "pancerz2_waga", "helm_waga", "inny_mod_waga"];
+    var names = ["sila", "book_effects", "pancerz_waga", "pancerz2_waga", "helm_waga", "inny_mod_waga"];
     NS_WEAPONS.forEach(function (weapon) { names.push(weapon + "_waga_final"); });
     getAttrs(names, function (values) {
       var armorWeight = nsFloat(values.pancerz_waga) + nsFloat(values.pancerz2_waga) + nsFloat(values.helm_waga) + nsFloat(values.inny_mod_waga);
       var weaponWeight = NS_WEAPONS.reduce(function (sum, weapon) {
         return sum + nsFloat(values[weapon + "_waga_final"]);
       }, 0);
-      var useful = Math.max(0, nsInt(values.sila) * 5);
-      var maximum = Math.max(0, nsInt(values.sila) * 10);
+      var useful = Math.max(0, nsInt(values.sila) * (nsFx(values,"miner")?10:5));
+      var maximum = useful * 2;
       var current = armorWeight + weaponWeight + backpackWeight;
       setAttrs({
         suma_waga_broni: nsRound(weaponWeight),
@@ -3291,6 +3351,8 @@ function nsUpdateEncumbrance() {
         suma_waga_plecaka: nsRound(backpackWeight),
         obciazenie_aktualne: nsRound(current),
         obciazenie_uzytkowe: useful,
+        load_formula: nsFx(values,"miner")?"Siła × 10 kg":"Siła × 5 kg",
+        max_formula: nsFx(values,"miner")?"Siła × 20 kg":"Siła × 10 kg",
         obciazenie_maksymalne: maximum
       }, { silent: true }, nsUpdateCore);
     });
@@ -4121,8 +4183,9 @@ function nsUpdateNpcEverything() {
   nsUpdateAllNpcEntries();
 }
 
-var nsLibrary={"s0":["Atletyka","Umiejętności",18,"SIŁ · Wspinaczka, skoki, pływanie i siłowanie się.","",0,"","",""],"s1":["Akrobatyka","Umiejętności",18,"ZRC · Utrzymanie równowagi i akrobacje.","",0,"","",""],"s2":["Skradanie się","Umiejętności",18,"ZRC · Ukrycie się i poruszanie po cichu.","",0,"","",""],"s3":["Zwinne dłonie","Umiejętności",18,"ZRC · Kieszonkostwo i precyzyjne manipulacje.","",0,"","",""],"s4":["Historia","Umiejętności",18,"INT · Przeszłość ludzi, kultur i miejsc.","",0,"","",""],"s5":["Medycyna","Umiejętności",18,"INT · Rozpoznanie choroby i ocena ran.","",0,"","",""],"s6":["Przyroda","Umiejętności",18,"INT · Rozpoznawanie zwierząt, roślin i zjawisk.","",0,"","",""],"s7":["Śledztwo","Umiejętności",18,"INT · Szukanie poszlak i wyciąganie wniosków.","",0,"","",""],"s8":["Technika","Umiejętności",18,"INT · Wiedza o technologii i pracy urządzeń.","",0,"","",""],"s9":["Intuicja","Umiejętności",18,"MDR · Rozpoznawanie intencji i kłamstwa.","",0,"","",""],"s10":["Pojazdy","Umiejętności",18,"MDR · Prowadzenie w trudnych warunkach.","",0,"","",""],"s11":["Percepcja","Umiejętności",18,"MDR · Wypatrywanie ruchu i nasłuchiwanie.","",0,"","",""],"s12":["Survival","Umiejętności",18,"MDR · Tropienie, orientacja i zdobywanie pożywienia.","",0,"","",""],"s13":["Tresura","Umiejętności",18,"MDR · Uspokojenie lub oswojenie zwierzęcia.","",0,"","",""],"s14":["Oszustwo","Umiejętności",18,"CHA · Blef i podszywanie się pod inną osobę.","",0,"","",""],"s15":["Perswazja","Umiejętności",18,"CHA · Negocjacje i przekonywanie rozmówcy.","",0,"","",""],"s16":["Występy","Umiejętności",18,"CHA · Gra, śpiew, taniec i przemowy.","",0,"","",""],"s17":["Zastraszanie","Umiejętności",18,"CHA · Wywieranie presji i wymuszanie ustępstw.","",0,"","",""],"k18":["Berserk","Brutal",67,"Ułatwienie w testach i RO na SIŁ. Sprawdź dodatkowe obrażenia i czas szału.","",1,"","long:berserk","[B]"],"k19":["Goła klata","Brutal",67,"Bez hełmu, pancerza ani tarczy TT wynosi 10 + mod. ZRC + mod. KON.","",1,"","",""],"k20":["Z bara!","Brutal",67,"W Berserku odepchnij o 1,5 m lub powal. RO SIŁ albo ZRC, ST 8 + PB + mod. SIŁ.","",2,"","","[B]"],"k21":["Wściekły cios","Brutal",67,"Raz na rundę przy trafieniu opartym na SIŁ. Licznik mierzy kości k6, maks. 3 na atak.","",2,"","long:lv",""],"k22":["Brutalny cios","Brutal",68,"Wydając kości Wściekłego ciosu w zwarciu, wybierz efekt z tabeli. Takie same efekty nie sumują się.","",5,"","",""],"k23":["Szósty zmysł","Brutal",68,"Ułatwienie w RO ZRC na dostrzegalne zagrożenia.","",3,"","",""],"k24":["Drugi atak","Brutal",68,"W swojej turze wykonaj dwa ataki w ramach akcji Atakowanie.","",5,"","",""],"k25":["Szaleńcza szarża","Brutal",68,"Szybkość +3 m. Przyspieszenie utrudnia przeciwnikom ataki dystansowe.","",7,"","",""],"k26":["Solówa","Brutal",68,"Wybierz widoczny cel do 18 m. RO INT przeciw ST 8 + PB + mod. SIŁ, inaczej prowokacja.","",7,"","","[B]"],"k27":["Paranoja","Brutal",68,"Nie można cię zaskoczyć. Ułatwienie w testach Inicjatywy.","",9,"","",""],"k28":["Zabójczy cios","Brutal",69,"Przy krytyku w zwarciu potrójna liczba kości obrażeń.","",11,"","",""],"k29":["Motywacja","Cwaniak",72,"Wsparcie sojusznika do 18 m. Dodaj kość Motywacji z tabeli na s. 73.","",1,"","short:cha","[R]"],"k30":["Szczęście","Cwaniak",72,"Raz na rundę powtórz test z pierwotnym trybem i przyjmij nowy wynik.","",1,"","long:luck",""],"k31":["Kolejka","Cwaniak",72,"Przy krótkim odpoczynku dodaj kość z tabeli do odzyskiwanych PW za każdą wydaną KW.","",2,"","",""],"k32":["Spieprzysz to!","Cwaniak",72,"Widoczny cel do 18 m powtarza udany atak lub RO i wybiera gorszy wynik.","",2,"","short:cha","[R]"],"k33":["Szybka gadka","Cwaniak",73,"Wpływanie podczas walki kosztuje akcję bonusową.","",3,"","","[B]"],"k34":["Ekspert","Cwaniak",73,"Specjalizacja w dwóch znanych umiejętnościach lub w umiejętności i narzędziu.","",4,"","",""],"k35":["Cwaniacki zwód","Cwaniak",73,"Bez ciężkiego pancerza wykonaj Odstąpienie i przejdź przez zajęte pole.","",5,"","","[B]"],"k36":["Obelga","Cwaniak",73,"Do końca twojej następnej tury cel ma utrudnienie przy atakowaniu innych.","",5,"","short:pb","[A]"],"k37":["Głowa do góry!","Cwaniak",73,"Występ pomaga drużynie poradzić sobie z Przerażeniem.","",7,"","","[A]"],"k38":["Samouk","Cwaniak",73,"Dodaj biegłość w dwóch umiejętnościach. Tabela podaje poz. 9, opis poz. 7.","",9,"","",""],"k39":["Śmiertelna obelga","Cwaniak",73,"Obelga zadaje dodatkowo 1k6 × mod. CHA obrażeń psychicznych.","",11,"","",""],"k40":["Dobra rada","Spec",78,"Słyszący cię sojusznik dodaje twój mod. INT do testu, ataku lub RO do początku twojej następnej tury.","",1,"","short:pb","[B]"],"k41":["Inteligentna obrona","Spec",78,"Po trafieniu, przed obrażeniami, dodaj mod. INT do TT do początku następnej tury.","",1,"","short:int","[R]"],"k42":["Łeb jak sklep","Spec",78,"Dodaj kość do testu INT lub narzędzi. Wielkość kości zależy od poziomu.","",2,"","long:pb",""],"k43":["Szybkie badanie","Spec",78,"Badanie w walce kosztuje akcję bonusową.","",2,"","","[B]"],"k44":["Szybka produkcja","Spec",79,"Dodatkowa produkcja do 25 G, od poziomu 11 do 50 G. Potrzebujesz odpowiednich zasobów.","",3,"","either:1",""],"k45":["Szybkie ręce","Spec",79,"Zyskaj dodatkową akcję wyłącznie na Używanie.","",4,"","short:dex",""],"k46":["Wykształciuch","Spec",79,"Wybierz dwie umiejętności lub dwie biegłości w narzędziach.","",5,"","",""],"k47":["Trajektoria","Spec",79,"Do testu ataku dystansowego dodaj mod. INT.","",7,"","long:pb",""],"k48":["Specjalizacja","Spec",79,"Wybierz dwie znane umiejętności lub narzędzia, także po jednym z obu rodzajów. PB liczy się podwójnie.","",7,"","",""],"k49":["Bystrzacha","Spec",79,"Umiejętności bez biegłości otrzymują połowę PB zaokrągloną w dół.","",9,"","",""],"k50":["W czuły punkt","Spec",79,"Możesz powiększyć zadawane obrażenia o mod. INT.","",11,"","",""],"k51":["Wyjadacz","Twardziel",86,"Wybierz jedną opcję z listy Twardziela. Następna na poz. 7.","",1,"","",""],"k52":["Kondycha","Twardziel",86,"Odzyskaj 1k8 + poziom Twardziela PW.","",1,"","long:con","[B]"],"k53":["Ulubiona broń","Twardziel",86,"Wpisz wybrany model. Możliwy dodatkowy atak w ramach akcji bonusowej, zgodnie z warunkami klasy.","",1,"","","[B]"],"k54":["Zryw","Twardziel",87,"W swojej turze dodaj jedną akcję zwykłą lub bonusową.","",2,"","either:1",""],"k55":["Przycelowanie","Twardziel",87,"Ustal efekt oraz zmianę TT według tabeli Twardziela.","",2,"","","[B]"],"k56":["Twardość","Twardziel",87,"Po nieudanym RO lub rzucie przeciw śmierci dodaj kość Twardości.","",3,"","long:con",""],"k57":["Drugi atak","Twardziel",87,"W swojej turze wykonaj dwa ataki w ramach akcji Atakowanie.","",5,"","",""],"k58":["Nie klękam","Twardziel",87,"Biegłość we wszystkich sześciu rzutach obronnych.","",9,"","",""],"k59":["Trzeci atak","Twardziel",87,"W swojej turze wykonaj trzy ataki w ramach akcji Atakowanie.","",10,"","",""],"k60":["Specjalizacja","Złodziej",91,"Specjalizacja w jednej znanej umiejętności i jednym narzędziu. Kolejny wybór na poz. 5.","",1,"","",""],"k61":["Bolesny atak","Złodziej",91,"Raz na turę dodaj obrażenia po spełnieniu warunków ataku opartego na ZRC. Kości na s. 92.","",1,"","",""],"k62":["Szybkie nogi","Złodziej",91,"Wybierz Odstąpienie, Przyspieszenie lub Ukrywanie się.","",1,"","","[B]"],"k63":["Ulubiona broń","Złodziej",91,"Wpisz wybrany model. Możliwy dodatkowy atak w ramach akcji bonusowej, zgodnie z warunkami klasy.","",2,"","","[B]"],"k64":["Kocie kości","Złodziej",91,"Wydawaj kości na reakcje Złodzieja, m.in. skradanie i upadek. Wielkość kości na s. 92.","",2,"","long:dex",""],"k65":["Podstępny atak","Złodziej",92,"Zamień część obrażeń Bolesnego ataku na dodatkowy efekt z listy.","",3,"","",""],"k66":["Elektronik","Złodziej",92,"Premia Złodzieja w testach dotyczących elektroniki.","",4,"","",""],"k67":["Szybkość kota","Złodziej",92,"[R] Odskok zmniejsza o połowę obrażenia z bezpośredniego ataku.","",5,"","",""],"k68":["Matrix","Złodziej",92,"W objętych zdolnością RO sukces usuwa obrażenia, a porażka zmniejsza je o połowę.","",7,"","long:pb",""],"k69":["Dziewięć żyć","Złodziej",92,"Dodatkowe zastosowania puli Kocich kości.","",9,"","",""],"k70":["Saper","Złodziej",93,"Przy specjalizacji można podnieść wynik 1–9 na k20 do 10.","",11,"","either:1",""],"k71":["Mój wróg","Zwiadowca",96,"Wpisz wybraną grupę wrogów. Dalsze wybory według tabeli na s. 97.","",1,"","",""],"k72":["Mój biom","Zwiadowca",96,"Wpisz poznane biomy. Limit według poziomu na s. 97.","",1,"","",""],"k73":["Ulubiona broń","Zwiadowca",97,"Wpisz wybrany model. Możliwy dodatkowy atak w ramach akcji bonusowej, zgodnie z warunkami klasy.","",1,"","","[B]"],"k74":["Kłusownik","Zwiadowca",97,"Zastosuj zasady pułapek i przykłady z tabeli na s. 97.","",2,"","",""],"k75":["Wyjadacz","Zwiadowca",97,"Wybierz opcję z listy Zwiadowcy. Kolejna na poz. 11.","",2,"","",""],"k76":["Cichy krok","Zwiadowca",98,"Pancerz nie utrudnia skradania. Bez ciężkiego pancerza masz ułatwienie w Ukrywaniu. Trudny teren nie spowalnia.","",3,"","",""],"k77":["Drugi atak","Zwiadowca",98,"W swojej turze wykonaj dwa ataki w ramach akcji Atakowanie.","",5,"","",""],"k78":["Sportowiec","Zwiadowca",98,"Szybkość +3 m. Ułatwienie w Atletyce przy wspinaniu, pływaniu i skakaniu.","",7,"","",""],"k79":["Wyczulone zmysły","Zwiadowca",98,"Ułatwienie w Percepcji i +5 do Pasywnej Percepcji.","",7,"","",""],"k80":["Pogoń","Zwiadowca",98,"Ułatwienie w RO chroniących przed Wyczerpaniem.","",11,"","",""],"t81":["Aramis","Sztuczki",102,"[B] Wytrącenie. Przeciwnik ma utrudnienie w obronie przed rozbrojeniem. +1 SIŁ lub ZRC.","Zręczność 15+ lub Siła 15+",0,"","",""],"t82":["Aspiryna i miętusy","Sztuczki",102,"Leczenie z pustą torbą małego medyka wymaga testu z utrudnieniem. +1 INT lub CHA.","Biegłość w umiejętności Medycyna i Oszustwo",0,"","",""],"t83":["Barbarka","Sztuczki",102,"[B] Atak głową za 1k4. Sprawdź dodatkowy efekt trafienia.","Siła 15+",0,"","",""],"t84":["Bez trzymanki","Sztuczki",102,"Możesz prowadzić jednoślad bez rąk z utrudnieniem do Pojazdów. +1 ZRC lub MDR.","Zręczność 15+, biegłość w umiejętności Pojazdy",0,"","",""],"t85":["Benzyna zamiast krwi","Sztuczki",102,"Dodaj mod. MDR do TT prowadzonego pojazdu. Sprawdź też reakcję i slalom.","Mądrość 13+, biegłość w umiejętności Pojazdy",0,"","",""],"t86":["Ciszej niż cień","Sztuczki",102,"Próby wykrycia cię Percepcją mają utrudnienie. +1 ZRC.","Zręczność 15+, biegłość w umiejętności Skradanie się",0,"","",""],"t87":["Człowiek-pająk","Sztuczki",102,"Wspinaczka w tempie marszu przy obu wolnych rękach. +1 SIŁ lub ZRC.","biegłość w umiejętności Atletyka",0,"","",""],"t88":["Ćwiczenie czyni mistrza","Sztuczki",103,"+2 do jednej cechy lub +1 do dwóch, maks. 20. Można wybrać wielokrotnie.","",0,"","",""],"t89":["Fabrykator","Sztuczki",103,"Produkcja przedmiotów jest o 50% szybsza. +1 ZRC lub INT.","Inteligencja 18+, biegłość w trzech rodzajach narzędzi",0,"","",""],"t90":["Fachowiec","Sztuczki",103,"Wybierz dwa zestawy narzędzi i dopisz biegłość. +1 do wybranej cechy.","Inteligencja 11+",0,"","",""],"t91":["Grad ołowiu","Sztuczki",103,"W grze KS wchodzi w skład akcji Atakowanie.","Zręczność 15+, Siła 15+",0,"","",""],"t92":["Grenadier","Sztuczki",103,"[R] Specjalna reakcja i zasady testu rzutu z s. 103. +1 SIŁ.","",0,"","",""],"t93":["Gunfight","Sztuczki",103,"Pomiń utrudnienie za bezpośrednią bliskość przeciwnika w opisanym teście. +1 ZRC.","Zręczność 17+",0,"","",""],"t94":["Immunitet","Sztuczki",103,"Odporność na nowe choroby i dodatkowe ułatwienie w obronie. +1 KON.","Kondycja 13+, biegłość w umiejętności Medycyna",0,"","",""],"t95":["Jest zajebiście","Sztuczki",103,"[A] Oszustwo przeciw Intuicji drużyny. Porażka słuchacza daje mu ułatwienie w kolejnym teście.","Charyzma 15+, biegłość w umiejętności Oszustwo",0,"","",""],"t96":["Karateka","Sztuczki",104,"Cios bez broni za 1k6 z SIŁ lub ZRC. Dostępny szybki cios [B].","",0,"","",""],"t97":["Kuloodporność","Sztuczki",104,"Bez pancerza, hełmu i tarczy dodaj PB do TT.","Zręczność 15+, Charyzma, Mądrość lub Inteligencja 15+, brak pancerza, hełmu i tarczy",0,"","",""],"t98":["Ławnik","Sztuczki",104,"Biegłość w improwizacji. Przedmiot od 10 kg zadaje 3k4 obuchowych.","Siła 17+",0,"","",""],"t99":["Miotacz","Sztuczki",104,"Podwójny zasięg i +2 w testach właściwych dla tej Sztuczki.","Siła 15+, biegłość w broni miotanej",0,"","",""],"t100":["Mistrz broni białej","Sztuczki",104,"Wybierz jeden rodzaj do premii Fechmistrza. Zmiana po długim odpoczynku. +1 ZRC lub INT.","Inteligencja 13+, Zręczność 15+",0,"","",""],"t101":["Mistrz walki wręcz","Sztuczki",104,"[B] Odepchnięcie, Odstąpienie lub Wytrącenie. [R] Parowanie.","",0,"","",""],"t102":["Muzyk","Sztuczki",105,"Dwa instrumenty z biegłością. Licznik dotyczy Pieśni otuchy. +1 CHA.","Charyzma 13+",0,"","long:1",""],"t103":["Neo","Sztuczki",105,"[R] Po trafieniu, przed obrażeniami, zwiększ TT o 5 wobec tego ataku.","Inteligencja 15+, Zręczność 15+",0,"","",""],"t104":["Nożownik","Sztuczki",105,"[B] Po trafieniu w swojej turze możesz ponowić atak na ten sam cel.","Zręczność 17+",0,"","",""],"t105":["Padnij/powstań","Sztuczki",105,"Wstawanie bez kosztu ruchu. Szybkość +3 m. Sprawdź też Odskok.","Zręczność 15+, Kondycja 13+",0,"","",""],"t106":["Pakowanie","Sztuczki",105,"[I] Szybki dostęp do rzeczy. Podwójny udźwig wskazany w opisie. +1 INT lub MDR.","Inteligencja lub Mądrość 13+",0,"","",""],"t107":["Pancerny","Sztuczki",105,"Ciężki pancerz daje próg obrażeń 10 przeciw wybranym typom obrażeń.","Siła 13+, wyszkolenie w ciężkich pancerzach",0,"","",""],"t108":["Pan plaster","Sztuczki",105,"Dodatkowa kość przy środkach leczniczych. Sprawdź też zużycie. +1 INT lub MDR.","Biegłość w umiejętności Medycyna",0,"","",""],"t109":["Patriota","Sztuczki",105,"Wybierz kolejną zdolność wynikającą z pochodzenia. +1 do wybranej cechy.","",0,"","",""],"t110":["Pewna ręka","Sztuczki",105,"[B] Premia przed ruchem. Niestabilne podłoże nie przeszkadza w teście. +1 ZRC.","Zręczność 17+",0,"","",""],"t111":["Pierwotny instynkt","Sztuczki",105,"+5 do Inicjatywy i Percepcji.","Zręczność 15+, Mądrość 15+, biegłość w umiejętności Percepcja",0,"","",""],"t112":["Plug & Play","Sztuczki",105,"Ułatwienie w fabularnym teście przejmowania kontroli nad urządzeniem.","Biegłość w umiejętności Technika i narzędziach małego hakera",0,"","",""],"t113":["Przycelowanie","Sztuczki",106,"[B] Wybierz efekt i modyfikator TT według tabeli na s. 106. +1 ZRC.","Zręczność 15+",0,"","",""],"t114":["Robin Hood","Sztuczki",106,"[I] Stalowe palce. [B] Celowanie, zgodnie z ograniczeniami na s. 106.","Zręczność 15+, biegłość w broni miotanej",0,"","",""],"t115":["Rodeo","Sztuczki",106,"Ujeżdżanie zwierząt i korzyści w walce z siodła. +1 MDR.","Mądrość 13+, biegłość w umiejętności Tresura",0,"","",""],"t116":["Przydasie","Sztuczki",106,"Wydaj połowę surowców przy niezmienionym czasie produkcji. +1 INT lub MDR.","Mądrość 13+, biegłość w umiejętności Percepcja",0,"","",""],"t117":["Pulp fiction","Sztuczki",106,"BPK otrzymuje właściwość lekka. Sprawdź też Jednorękiego. +1 ZRC.","Zręczność 15+",0,"","",""],"t118":["Rozróba","Sztuczki",107,"[B] Dodatkowy atak wręcz, gdy w promieniu 1,5 m jest przynajmniej trzech przeciwników. +1 SIŁ lub KON.","Siła 17+",0,"","",""],"t119":["Ruchome gniazdo CKM","Sztuczki",107,"Chmura ołowiu zmienia rozliczenie DS w grze.","Siła 15+, Kondycja 15+, biegłość w broni palnej pośredniej lub ciężkiej",0,"","",""],"t120":["Samuraj","Sztuczki",107,"Osełka, Dobycie i Zasłona. Uwzględnij wybrany rodzaj wyposażenia. +1 SIŁ lub ZRC.","Zręczność 13+",0,"","",""],"t121":["Siekierezada","Sztuczki",107,"[I] Podwójne dobycie i dodatkowe efekty przy walce dwoma przedmiotami. +1 SIŁ lub ZRC.","Siła 13+",0,"","",""],"t122":["Snajper","Sztuczki",107,"Stabilna trajektoria znosi wskazane utrudnienie. +1 ZRC lub MDR.","Zręczność 17+, Mądrość 15+",0,"","",""],"t123":["Szybkie palce","Sztuczki",107,"[B] Szybka wymiana zamiast zwykłego kosztu akcji. +1 ZRC.","Zręczność 15+",0,"","",""],"t124":["Szachista","Sztuczki",107,"Podczas Unikania zyskujesz +3 TT i nie prowokujesz ataków okazyjnych.","Inteligencja 15+",0,"","",""],"t125":["Szturmowiec","Sztuczki",107,"Szturm znosi wskazane utrudnienie przy KS w normalnym zasięgu.","Zręczność 15+, Siła 15+",0,"","",""],"t126":["Szybki Bill","Sztuczki",107,"Dodaj PB do Inicjatywy. [B] Bieganie. +1 ZRC lub KON.","Zręczność 15+, Kondycja 17+",0,"","",""],"t127":["Szkolenie w broni","Sztuczki",107,"Zaznacz biegłość w wybranej kategorii w zakładce Walka. +1 SIŁ lub ZRC.","",0,"","",""],"t128":["Szkolenie w ciężkim pancerzu","Sztuczki",107,"Wyszkolenie w ciężkim pancerzu. +1 SIŁ lub KON.","Siła 13+, wyszkolenie w średnim pancerzu",0,"","",""],"t129":["Szkolenie w średnim pancerzu","Sztuczki",108,"Wyszkolenie w średnim pancerzu. +1 SIŁ lub KON.","Siła 10+, wyszkolenie w lekkim pancerzu",0,"","",""],"t130":["Ucz się, ucz","Sztuczki",108,"Wybierz dwie umiejętności i zaznacz ich biegłość. +1 do wybranej cechy.","Inteligencja 10+",0,"","",""],"t131":["Ukryty cel","Sztuczki",108,"Pomiń osłonę ½ i ¾. Sprawdź też wyjątek od utrudnienia.","Mądrość 15+, biegłość w umiejętności Percepcja",0,"","",""],"t132":["Wrestler","Sztuczki",108,"Ułatwienie przeciw trzymanemu celowi. Dostępne Duszenie i Rzut na matę. +1 SIŁ.","Siła 15+",0,"","",""],"t133":["Złomiarz","Sztuczki",108,"Łatwiejsza wycena i szabrowanie z użyciem INT lub MDR. +1 INT lub MDR.","Inteligencja 13+, biegłość w umiejętności Śledztwo",0,"","",""],"p0":["Dwóch na jednego","Brutal",69,"+2 w zwarciu przeciw osobie zaatakowanej wręcz przez sojusznika, do końca tury.","",0,"Ganger","",""],"p1":["Ja i mój gang!","Brutal",69,"W Berserku wspierasz ataki sojuszników do 3 m przeciw wrogom, których widzisz.","",0,"Ganger","",""],"p2":["Jeden z nich","Brutal",69,"Zastraszanie z biegłością. Sprawdź zmianę, jeśli już ją masz.","",0,"Ganger","",""],"p3":["Odważny czy głupi","Brutal",69,"Niewrażliwość na Przerażenie i wsparcie sojuszników w promieniu 9 m.","",0,"Ganger","",""],"p4":["Nie do zdarcia","Brutal",69,"Krytyczne trafienie w ciebie staje się zwykłym.","",0,"Gladiator","",""],"p5":["Łyżeczka","Brutal",69,"Improwizowane przedmioty rozlicz według ich wagi z tabeli na s. 70.","",0,"Gladiator","",""],"p6":["Zew areny","Brutal",70,"Berserk chroni przed Przerażeniem i zapewnia doping.","",0,"Gladiator","",""],"p7":["Zawołajcie kolegów","Brutal",70,"Ułatwienie w zwarciu przy przynajmniej dwóch wrogach w promieniu 1,5 m.","",0,"Gladiator","",""],"p8":["Maszyna do zabijania","Brutal",70,"Dodatkowe możliwości w Berserku, w tym Promocja [B].","",0,"Najemnik","",""],"p9":["Reputacja","Brutal",70,"Ułatwienie we Wpływaniu przy negocjowaniu zapłaty.","",0,"Najemnik","",""],"p10":["Skuteczny cios","Brutal",70,"Wydaj kostkę Wściekłego ciosu na wybraną przewagę.","",0,"Najemnik","",""],"p11":["Kakofonia","Cwaniak",74,"Dezorientacja słyszących przeciwników.","",0,"Gwiazda","","[A]"],"p12":["Let’s rock!","Cwaniak",74,"Występ wspiera sojuszników. Premia zależy od wyniku z tabeli koncertu.","",0,"Gwiazda","","[A]"],"p13":["Stylówa","Cwaniak",74,"Korzyści społeczne z drogiego stroju i dodatków.","",0,"Gwiazda","",""],"p14":["Za garść gambli","Cwaniak",74,"Zarobek z koncertu według miejsca i wyniku występu.","",0,"Gwiazda","",""],"p15":["Amen","Cwaniak",75,"Po porażce dodaj 1k6 do testu cechy, ataku lub RO. Zachowaj nowy wynik.","",0,"Kaznodzieja Nowej Ery","long:cha",""],"p16":["Łaska Boża","Cwaniak",75,"Do 18 m, maks. tylu słuchaczy, ile poziomów Cwaniaka. +1k4 do ataków i RO do początku następnej tury.","",0,"Kaznodzieja Nowej Ery","","[B]"],"p17":["Mój Bóg kule nosi","Cwaniak",75,"Raz na turę dodaj obrażenia po spełnieniu warunku trafienia.","",0,"Kaznodzieja Nowej Ery","",""],"p18":["Tarcza wiary","Cwaniak",75,"Bez pancerza dodaj modyfikator CHA do TT.","",0,"Kaznodzieja Nowej Ery","",""],"p19":["Bezlitosny przywódca","Cwaniak",75,"Premie dla członków rodziny oznaczonych wspólnym symbolem.","",0,"Mafiozo","",""],"p20":["Renoma","Cwaniak",75,"Każde noszone 50 G w luksusach daje +1 do Wpływania.","",0,"Mafiozo","",""],"p21":["Moja prawa ręka","Cwaniak",75,"Zwerbuj pomocnika. Zasady jego tworzenia są na s. 76.","",0,"Mafiozo","",""],"p22":["Smakuje jak arszenik","Spec",80,"Odporność na obrażenia od kwasu i trucizny.","",0,"Chemik","",""],"p23":["Pirotechnika","Spec",80,"Dostęp do schematów Chemika, tabela na s. 80.","",0,"Chemik","",""],"p24":["Rusznikarstwo","Spec",81,"Dostęp do schematów Chemika, tabela na s. 81.","",0,"Chemik","",""],"p25":["Doktor Brain","Spec",81,"Efekt fabularny zwiększa INT o 4, maks. do 20.","",0,"Medyk","",""],"p26":["Krwawy anioł","Spec",81,"Mały medyk przywraca więcej PW.","",0,"Medyk","",""],"p27":["Łapiduch","Spec",81,"Próba reanimacji. Sprawdź limit czasu i ST z opisu.","",0,"Medyk","",""],"p28":["Farmacja","Spec",82,"Dostęp do schematów aptecznych z s. 82.","",0,"Medyk","",""],"p29":["Mechanika","Spec",82,"Dostęp do mechanicznych schematów z s. 82.","",0,"Monter","",""],"p30":["Hakerstwo","Spec",83,"Dostęp do schematów komputerowych i dronów z s. 83–84.","",0,"Monter","",""],"p31":["Serwisowanie","Spec",84,"Biegłość małego elektronika i schematy z s. 84.","",0,"Monter","",""],"p32":["Clint","Twardziel",88,"Raz na walkę ponów uprawniony test ataku. Sprawdź pozostałe premie.","",0,"Kowboj","fight:1",""],"p33":["Rewolwerowiec","Twardziel",88,"Zmienia koszt dobycia i zasady niezawodności w grze.","",0,"Kowboj","",""],"p34":["Zawsze w siodle","Twardziel",88,"Wierzchowiec i premie jeździeckie Kowboja.","",0,"Kowboj","",""],"p35":["Drzwi w drzwi","Twardziel",88,"Pojazd jako źródło dodatkowych akcji w starciu.","",0,"Wojownik autostrady","",""],"p36":["Kaskader","Twardziel",88,"Niestandardowe manewry kierowcy.","",0,"Wojownik autostrady","",""],"p37":["Pancerna fura","Twardziel",89,"Premia do TT powiązana z MDR kierowcy.","",0,"Wojownik autostrady","",""],"p38":["Jak dbasz, tak masz","Twardziel",89,"Zasady działania Żołnierza opisane na s. 89.","",0,"Żołnierz","","[B]"],"p39":["Rutyna","Twardziel",89,"Ułatwienie w walce w RO na ZRC i MDR.","",0,"Żołnierz","",""],"p40":["Trening w zbroi","Twardziel",89,"Pomiń utrudnienie od pancerza w Skradaniu i podnieś limit ZRC do TT o 1.","",0,"Żołnierz","",""],"p41":["Skrytka","Złodziej",93,"Ukrywanie przewożonego ładunku.","",0,"Kurier","",""],"p42":["Slang","Złodziej",93,"Łatwiejsze porozumienie z ludźmi miejscowego półświatka.","",0,"Kurier","",""],"p43":["Znajomości","Złodziej",93,"Sprawdź znajomość na podstawie testu CHA z tabeli na s. 93.","",0,"Kurier","",""],"p44":["A co mi tam!","Złodziej",93,"Ułatwienie w obronie m.in. przed chorobami i trucizną.","",0,"Szczur","",""],"p45":["Szary","Złodziej",94,"Wtopienie się w tłum i unikanie uwagi.","",0,"Szczur","",""],"p46":["Truciciel","Złodziej",94,"Dodatkowe możliwości małego chemika podczas odpoczynku.","",0,"Szczur","","[B]"],"p47":["Zwinność szczura","Złodziej",94,"Sprawniejsza wspinaczka i ruch.","",0,"Szczur","",""],"p48":["Jeden strzał","Złodziej",94,"Dodatkowe opcje Bolesnego ataku po spełnieniu wymagań.","",0,"Zabójca","",""],"p49":["Kamuflaż","Złodziej",94,"Maskowanie w wybranym otoczeniu.","",0,"Zabójca","",""],"p50":["Strzelec","Złodziej",94,"Sytuacyjne premie do testów dystansowych.","",0,"Zabójca","",""],"p51":["Bez tajemnic","Zwiadowca",98,"Rozpoznanie napotkanego mutanta lub potwora.","",0,"Łowca mutantów","","[A]"],"p52":["Mutant na śniadanie","Zwiadowca",98,"Przeciw mutantom i potworom dodaj PB do Inicjatywy.","",0,"Łowca mutantów","",""],"p53":["Pogromca","Zwiadowca",99,"Pozyskaj zmutowanego towarzysza. Statystyki na s. 99–100.","",0,"Łowca mutantów","",""],"p54":["Jeden z nas","Zwiadowca",100,"Rozpoznanie przez lokalnych stróżów prawa.","",0,"Sędzia","",""],"p55":["Rzuć broń i gleba!","Zwiadowca",100,"Próba wymuszenia posłuszeństwa głosem.","",0,"Sędzia","","[B]"],"p56":["Partner","Zwiadowca",100,"Wybierz zwierzę lub ucznia. Statystyki na s. 100–101.","",0,"Sędzia","",""],"p57":["Emiter EMP","Zwiadowca",101,"Specjalny zasób Zwiadowcy przeciw maszynom.","",0,"Zabójca maszyn","",""],"p58":["Empiryk","Zwiadowca",101,"Po trafieniu przez maszynę dodaj PB do TT przeciw temu atakowi.","",0,"Zabójca maszyn","","[R]"],"p59":["Słaby punkt","Zwiadowca",101,"Rozpoznaj słabość przeciwnika mechanicznego.","",0,"Zabójca maszyn","","[A]"]},nsFxMap={"k25":"charge","k27":"paranoia","k49":"half","k58":"saves","k76":"step","k78":"sport","k79":"senses","t105":"stand","t111":"instinct","t126":"bill","t128":"ciezki","t129":"sredni","p40":"armor"};
-var nsBookFields=["sheet_mode","book_id","book_group","book_find","poziom","premia_bieglosci","npc_pb","klasa_profesja"].concat(NS_ABILITIES);
+var nsLibrary={"s0":["Atletyka","Umiejętności",18,"SIŁ · Wspinaczka, skoki, pływanie i siłowanie się.","",0,"","",""],"s1":["Akrobatyka","Umiejętności",18,"ZRC · Utrzymanie równowagi i akrobacje.","",0,"","",""],"s2":["Skradanie się","Umiejętności",18,"ZRC · Ukrycie się i poruszanie po cichu.","",0,"","",""],"s3":["Zwinne dłonie","Umiejętności",18,"ZRC · Kieszonkostwo i precyzyjne manipulacje.","",0,"","",""],"s4":["Historia","Umiejętności",18,"INT · Przeszłość ludzi, kultur i miejsc.","",0,"","",""],"s5":["Medycyna","Umiejętności",18,"INT · Rozpoznanie choroby i ocena ran.","",0,"","",""],"s6":["Przyroda","Umiejętności",18,"INT · Rozpoznawanie zwierząt, roślin i zjawisk.","",0,"","",""],"s7":["Śledztwo","Umiejętności",18,"INT · Szukanie poszlak i wyciąganie wniosków.","",0,"","",""],"s8":["Technika","Umiejętności",18,"INT · Wiedza o technologii i pracy urządzeń.","",0,"","",""],"s9":["Intuicja","Umiejętności",18,"MDR · Rozpoznawanie intencji i kłamstwa.","",0,"","",""],"s10":["Pojazdy","Umiejętności",18,"MDR · Prowadzenie w trudnych warunkach.","",0,"","",""],"s11":["Percepcja","Umiejętności",18,"MDR · Wypatrywanie ruchu i nasłuchiwanie.","",0,"","",""],"s12":["Survival","Umiejętności",18,"MDR · Tropienie, orientacja i zdobywanie pożywienia.","",0,"","",""],"s13":["Tresura","Umiejętności",18,"MDR · Uspokojenie lub oswojenie zwierzęcia.","",0,"","",""],"s14":["Oszustwo","Umiejętności",18,"CHA · Blef i podszywanie się pod inną osobę.","",0,"","",""],"s15":["Perswazja","Umiejętności",18,"CHA · Negocjacje i przekonywanie rozmówcy.","",0,"","",""],"s16":["Występy","Umiejętności",18,"CHA · Gra, śpiew, taniec i przemowy.","",0,"","",""],"s17":["Zastraszanie","Umiejętności",18,"CHA · Wywieranie presji i wymuszanie ustępstw.","",0,"","",""],"k18":["Berserk","Brutal",67,"Ułatwienie w testach i RO na SIŁ. Sprawdź dodatkowe obrażenia i czas szału.","",1,"","long:berserk","[B]"],"k19":["Goła klata","Brutal",67,"Bez hełmu, pancerza ani tarczy TT wynosi 10 + mod. ZRC + mod. KON.","",1,"","",""],"k20":["Z bara!","Brutal",67,"W Berserku odepchnij o 1,5 m lub powal. RO SIŁ albo ZRC, ST 8 + PB + mod. SIŁ.","",2,"","","[B]"],"k21":["Wściekły cios","Brutal",67,"Raz na rundę przy trafieniu opartym na SIŁ. Licznik mierzy kości k6, maks. 3 na atak.","",2,"","long:lv",""],"k22":["Brutalny cios","Brutal",68,"Wydając kości Wściekłego ciosu w zwarciu, wybierz efekt z tabeli. Takie same efekty nie sumują się.","",5,"","",""],"k23":["Szósty zmysł","Brutal",68,"Ułatwienie w RO ZRC na dostrzegalne zagrożenia.","",3,"","",""],"k24":["Drugi atak","Brutal",68,"W swojej turze wykonaj dwa ataki w ramach akcji Atakowanie.","",5,"","",""],"k25":["Szaleńcza szarża","Brutal",68,"Szybkość +3 m. Przyspieszenie utrudnia przeciwnikom ataki dystansowe.","",7,"","",""],"k26":["Solówa","Brutal",68,"Wybierz widoczny cel do 18 m. RO INT przeciw ST 8 + PB + mod. SIŁ, inaczej prowokacja.","",7,"","","[B]"],"k27":["Paranoja","Brutal",68,"Nie można cię zaskoczyć. Ułatwienie w testach Inicjatywy.","",9,"","",""],"k28":["Zabójczy cios","Brutal",69,"Przy krytyku w zwarciu potrójna liczba kości obrażeń.","",11,"","",""],"k29":["Motywacja","Cwaniak",72,"Wsparcie sojusznika do 18 m. Dodaj kość Motywacji z tabeli na s. 73.","",1,"","short:cha","[R]"],"k30":["Szczęście","Cwaniak",72,"Raz na rundę powtórz test z pierwotnym trybem i przyjmij nowy wynik.","",1,"","long:luck",""],"k31":["Kolejka","Cwaniak",72,"Przy krótkim odpoczynku dodaj kość z tabeli do odzyskiwanych PW za każdą wydaną KW.","",2,"","",""],"k32":["Spieprzysz to!","Cwaniak",72,"Widoczny cel do 18 m powtarza udany atak lub RO i wybiera gorszy wynik.","",2,"","short:cha","[R]"],"k33":["Szybka gadka","Cwaniak",73,"Wpływanie podczas walki kosztuje akcję bonusową.","",3,"","","[B]"],"k34":["Ekspert","Cwaniak",73,"Specjalizacja w dwóch znanych umiejętnościach lub w umiejętności i narzędziu.","",4,"","",""],"k35":["Cwaniacki zwód","Cwaniak",73,"Bez ciężkiego pancerza wykonaj Odstąpienie i przejdź przez zajęte pole.","",5,"","","[B]"],"k36":["Obelga","Cwaniak",73,"Do końca twojej następnej tury cel ma utrudnienie przy atakowaniu innych.","",5,"","short:pb","[A]"],"k37":["Głowa do góry!","Cwaniak",73,"Występ pomaga drużynie poradzić sobie z Przerażeniem.","",7,"","","[A]"],"k38":["Samouk","Cwaniak",73,"Dodaj biegłość w dwóch umiejętnościach. Tabela podaje poz. 9, opis poz. 7.","",9,"","",""],"k39":["Śmiertelna obelga","Cwaniak",73,"Obelga zadaje dodatkowo 1k6 × mod. CHA obrażeń psychicznych.","",11,"","",""],"k40":["Dobra rada","Spec",78,"Słyszący cię sojusznik dodaje twój mod. INT do testu, ataku lub RO do początku twojej następnej tury.","",1,"","short:pb","[B]"],"k41":["Inteligentna obrona","Spec",78,"Po trafieniu, przed obrażeniami, dodaj mod. INT do TT do początku następnej tury.","",1,"","short:int","[R]"],"k42":["Łeb jak sklep","Spec",78,"Dodaj kość do testu INT lub narzędzi. Wielkość kości zależy od poziomu.","",2,"","long:pb",""],"k43":["Szybkie badanie","Spec",78,"Badanie w walce kosztuje akcję bonusową.","",2,"","","[B]"],"k44":["Szybka produkcja","Spec",79,"Dodatkowa produkcja do 25 G, od poziomu 11 do 50 G. Potrzebujesz odpowiednich zasobów.","",3,"","either:1",""],"k45":["Szybkie ręce","Spec",79,"Zyskaj dodatkową akcję wyłącznie na Używanie.","",4,"","short:dex",""],"k46":["Wykształciuch","Spec",79,"Wybierz dwie umiejętności lub dwie biegłości w narzędziach.","",5,"","",""],"k47":["Trajektoria","Spec",79,"Do testu ataku dystansowego dodaj mod. INT.","",7,"","long:pb",""],"k48":["Specjalizacja","Spec",79,"Wybierz dwie znane umiejętności lub narzędzia, także po jednym z obu rodzajów. PB liczy się podwójnie.","",7,"","",""],"k49":["Bystrzacha","Spec",79,"Umiejętności bez biegłości otrzymują połowę PB zaokrągloną w dół.","",9,"","",""],"k50":["W czuły punkt","Spec",79,"Możesz powiększyć zadawane obrażenia o mod. INT.","",11,"","",""],"k51":["Wyjadacz","Twardziel",86,"Wybierz jedną opcję z listy Twardziela. Następna na poz. 7.","",1,"","",""],"k52":["Kondycha","Twardziel",86,"Odzyskaj 1k8 + poziom Twardziela PW.","",1,"","long:con","[B]"],"k53":["Ulubiona broń","Twardziel",86,"Wpisz wybrany model. Możliwy dodatkowy atak w ramach akcji bonusowej, zgodnie z warunkami klasy.","",1,"","","[B]"],"k54":["Zryw","Twardziel",87,"W swojej turze dodaj jedną akcję zwykłą lub bonusową.","",2,"","either:1",""],"k55":["Przycelowanie","Twardziel",87,"Ustal efekt oraz zmianę TT według tabeli Twardziela.","",2,"","","[B]"],"k56":["Twardość","Twardziel",87,"Po nieudanym RO lub rzucie przeciw śmierci dodaj kość Twardości.","",3,"","long:con",""],"k57":["Drugi atak","Twardziel",87,"W swojej turze wykonaj dwa ataki w ramach akcji Atakowanie.","",5,"","",""],"k58":["Nie klękam","Twardziel",87,"Biegłość we wszystkich sześciu rzutach obronnych.","",9,"","",""],"k59":["Trzeci atak","Twardziel",87,"W swojej turze wykonaj trzy ataki w ramach akcji Atakowanie.","",10,"","",""],"k60":["Specjalizacja","Złodziej",91,"Specjalizacja w jednej znanej umiejętności i jednym narzędziu. Kolejny wybór na poz. 5.","",1,"","",""],"k61":["Bolesny atak","Złodziej",91,"Raz na turę dodaj obrażenia po spełnieniu warunków ataku opartego na ZRC. Kości na s. 92.","",1,"","",""],"k62":["Szybkie nogi","Złodziej",91,"Wybierz Odstąpienie, Przyspieszenie lub Ukrywanie się.","",1,"","","[B]"],"k63":["Ulubiona broń","Złodziej",91,"Wpisz wybrany model. Możliwy dodatkowy atak w ramach akcji bonusowej, zgodnie z warunkami klasy.","",2,"","","[B]"],"k64":["Kocie kości","Złodziej",91,"Wydawaj kości na reakcje Złodzieja, m.in. skradanie i upadek. Wielkość kości na s. 92.","",2,"","long:dex",""],"k65":["Podstępny atak","Złodziej",92,"Zamień część obrażeń Bolesnego ataku na dodatkowy efekt z listy.","",3,"","",""],"k66":["Elektronik","Złodziej",92,"Premia Złodzieja w testach dotyczących elektroniki.","",4,"","",""],"k67":["Szybkość kota","Złodziej",92,"[R] Odskok zmniejsza o połowę obrażenia z bezpośredniego ataku.","",5,"","",""],"k68":["Matrix","Złodziej",92,"W objętych zdolnością RO sukces usuwa obrażenia, a porażka zmniejsza je o połowę.","",7,"","long:pb",""],"k69":["Dziewięć żyć","Złodziej",92,"Dodatkowe zastosowania puli Kocich kości.","",9,"","",""],"k70":["Saper","Złodziej",93,"Przy specjalizacji można podnieść wynik 1–9 na k20 do 10.","",11,"","either:1",""],"k71":["Mój wróg","Zwiadowca",96,"Wpisz wybraną grupę wrogów. Dalsze wybory według tabeli na s. 97.","",1,"","",""],"k72":["Mój biom","Zwiadowca",96,"Wpisz poznane biomy. Limit według poziomu na s. 97.","",1,"","",""],"k73":["Ulubiona broń","Zwiadowca",97,"Wpisz wybrany model. Możliwy dodatkowy atak w ramach akcji bonusowej, zgodnie z warunkami klasy.","",1,"","","[B]"],"k74":["Kłusownik","Zwiadowca",97,"Zastosuj zasady pułapek i przykłady z tabeli na s. 97.","",2,"","",""],"k75":["Wyjadacz","Zwiadowca",97,"Wybierz opcję z listy Zwiadowcy. Kolejna na poz. 11.","",2,"","",""],"k76":["Cichy krok","Zwiadowca",98,"Pancerz nie utrudnia skradania. Bez ciężkiego pancerza masz ułatwienie w Ukrywaniu. Trudny teren nie spowalnia.","",3,"","",""],"k77":["Drugi atak","Zwiadowca",98,"W swojej turze wykonaj dwa ataki w ramach akcji Atakowanie.","",5,"","",""],"k78":["Sportowiec","Zwiadowca",98,"Szybkość +3 m. Ułatwienie w Atletyce przy wspinaniu, pływaniu i skakaniu.","",7,"","",""],"k79":["Wyczulone zmysły","Zwiadowca",98,"Ułatwienie w Percepcji i +5 do Pasywnej Percepcji.","",7,"","",""],"k80":["Pogoń","Zwiadowca",98,"Ułatwienie w RO chroniących przed Wyczerpaniem.","",11,"","",""],"t81":["Aramis","Sztuczki",102,"[B] Wytrącenie. Przeciwnik ma utrudnienie w obronie przed rozbrojeniem. +1 SIŁ lub ZRC.","Zręczność 15+ lub Siła 15+",0,"","",""],"t82":["Aspiryna i miętusy","Sztuczki",102,"Leczenie z pustą torbą małego medyka wymaga testu z utrudnieniem. +1 INT lub CHA.","Biegłość w umiejętności Medycyna i Oszustwo",0,"","",""],"t83":["Barbarka","Sztuczki",102,"[B] Atak głową za 1k4. Sprawdź dodatkowy efekt trafienia.","Siła 15+",0,"","",""],"t84":["Bez trzymanki","Sztuczki",102,"Możesz prowadzić jednoślad bez rąk z utrudnieniem do Pojazdów. +1 ZRC lub MDR.","Zręczność 15+, biegłość w umiejętności Pojazdy",0,"","",""],"t85":["Benzyna zamiast krwi","Sztuczki",102,"Dodaj mod. MDR do TT prowadzonego pojazdu. Sprawdź też reakcję i slalom.","Mądrość 13+, biegłość w umiejętności Pojazdy",0,"","",""],"t86":["Ciszej niż cień","Sztuczki",102,"Próby wykrycia cię Percepcją mają utrudnienie. +1 ZRC.","Zręczność 15+, biegłość w umiejętności Skradanie się",0,"","",""],"t87":["Człowiek-pająk","Sztuczki",102,"Wspinaczka w tempie marszu przy obu wolnych rękach. +1 SIŁ lub ZRC.","biegłość w umiejętności Atletyka",0,"","",""],"t88":["Ćwiczenie czyni mistrza","Sztuczki",103,"+2 do jednej cechy lub +1 do dwóch, maks. 20. Można wybrać wielokrotnie.","",0,"","",""],"t89":["Fabrykator","Sztuczki",103,"Produkcja przedmiotów jest o 50% szybsza. +1 ZRC lub INT.","Inteligencja 18+, biegłość w trzech rodzajach narzędzi",0,"","",""],"t90":["Fachowiec","Sztuczki",103,"Wybierz dwa zestawy narzędzi i dopisz biegłość. +1 do wybranej cechy.","Inteligencja 11+",0,"","",""],"t91":["Grad ołowiu","Sztuczki",103,"W grze KS wchodzi w skład akcji Atakowanie.","Zręczność 15+, Siła 15+",0,"","",""],"t92":["Grenadier","Sztuczki",103,"[R] Specjalna reakcja i zasady testu rzutu z s. 103. +1 SIŁ.","",0,"","",""],"t93":["Gunfight","Sztuczki",103,"Pomiń utrudnienie za bezpośrednią bliskość przeciwnika w opisanym teście. +1 ZRC.","Zręczność 17+",0,"","",""],"t94":["Immunitet","Sztuczki",103,"Odporność na nowe choroby i dodatkowe ułatwienie w obronie. +1 KON.","Kondycja 13+, biegłość w umiejętności Medycyna",0,"","",""],"t95":["Jest zajebiście","Sztuczki",103,"[A] Oszustwo przeciw Intuicji drużyny. Porażka słuchacza daje mu ułatwienie w kolejnym teście.","Charyzma 15+, biegłość w umiejętności Oszustwo",0,"","",""],"t96":["Karateka","Sztuczki",104,"Cios bez broni za 1k6 z SIŁ lub ZRC. Dostępny szybki cios [B].","",0,"","",""],"t97":["Kuloodporność","Sztuczki",104,"Bez pancerza, hełmu i tarczy dodaj PB do TT.","Zręczność 15+, Charyzma, Mądrość lub Inteligencja 15+, brak pancerza, hełmu i tarczy",0,"","",""],"t98":["Ławnik","Sztuczki",104,"Biegłość w improwizacji. Przedmiot od 10 kg zadaje 3k4 obuchowych.","Siła 17+",0,"","",""],"t99":["Miotacz","Sztuczki",104,"Podwójny zasięg i +2 w testach właściwych dla tej Sztuczki.","Siła 15+, biegłość w broni miotanej",0,"","",""],"t100":["Mistrz broni białej","Sztuczki",104,"Wybierz jeden rodzaj do premii Fechmistrza. Zmiana po długim odpoczynku. +1 ZRC lub INT.","Inteligencja 13+, Zręczność 15+",0,"","",""],"t101":["Mistrz walki wręcz","Sztuczki",104,"[B] Odepchnięcie, Odstąpienie lub Wytrącenie. [R] Parowanie.","",0,"","",""],"t102":["Muzyk","Sztuczki",105,"Dwa instrumenty z biegłością. Licznik dotyczy Pieśni otuchy. +1 CHA.","Charyzma 13+",0,"","long:1",""],"t103":["Neo","Sztuczki",105,"[R] Po trafieniu, przed obrażeniami, zwiększ TT o 5 wobec tego ataku.","Inteligencja 15+, Zręczność 15+",0,"","",""],"t104":["Nożownik","Sztuczki",105,"[B] Po trafieniu w swojej turze możesz ponowić atak na ten sam cel.","Zręczność 17+",0,"","",""],"t105":["Padnij/powstań","Sztuczki",105,"Wstawanie bez kosztu ruchu. Szybkość +3 m. Sprawdź też Odskok.","Zręczność 15+, Kondycja 13+",0,"","",""],"t106":["Pakowanie","Sztuczki",105,"[I] Szybki dostęp do rzeczy. Podwójny udźwig wskazany w opisie. +1 INT lub MDR.","Inteligencja lub Mądrość 13+",0,"","",""],"t107":["Pancerny","Sztuczki",105,"Ciężki pancerz daje próg obrażeń 10 przeciw wybranym typom obrażeń.","Siła 13+, wyszkolenie w ciężkich pancerzach",0,"","",""],"t108":["Pan plaster","Sztuczki",105,"Dodatkowa kość przy środkach leczniczych. Sprawdź też zużycie. +1 INT lub MDR.","Biegłość w umiejętności Medycyna",0,"","",""],"t109":["Patriota","Sztuczki",105,"Wybierz kolejną zdolność wynikającą z pochodzenia. +1 do wybranej cechy.","",0,"","",""],"t110":["Pewna ręka","Sztuczki",105,"[B] Premia przed ruchem. Niestabilne podłoże nie przeszkadza w teście. +1 ZRC.","Zręczność 17+",0,"","",""],"t111":["Pierwotny instynkt","Sztuczki",105,"+5 do Inicjatywy i Percepcji.","Zręczność 15+, Mądrość 15+, biegłość w umiejętności Percepcja",0,"","",""],"t112":["Plug & Play","Sztuczki",105,"Ułatwienie w fabularnym teście przejmowania kontroli nad urządzeniem.","Biegłość w umiejętności Technika i narzędziach małego hakera",0,"","",""],"t113":["Przycelowanie","Sztuczki",106,"[B] Wybierz efekt i modyfikator TT według tabeli na s. 106. +1 ZRC.","Zręczność 15+",0,"","",""],"t114":["Robin Hood","Sztuczki",106,"[I] Stalowe palce. [B] Celowanie, zgodnie z ograniczeniami na s. 106.","Zręczność 15+, biegłość w broni miotanej",0,"","",""],"t115":["Rodeo","Sztuczki",106,"Ujeżdżanie zwierząt i korzyści w walce z siodła. +1 MDR.","Mądrość 13+, biegłość w umiejętności Tresura",0,"","",""],"t116":["Przydasie","Sztuczki",106,"Wydaj połowę surowców przy niezmienionym czasie produkcji. +1 INT lub MDR.","Mądrość 13+, biegłość w umiejętności Percepcja",0,"","",""],"t117":["Pulp fiction","Sztuczki",106,"BPK otrzymuje właściwość lekka. Sprawdź też Jednorękiego. +1 ZRC.","Zręczność 15+",0,"","",""],"t118":["Rozróba","Sztuczki",107,"[B] Dodatkowy atak wręcz, gdy w promieniu 1,5 m jest przynajmniej trzech przeciwników. +1 SIŁ lub KON.","Siła 17+",0,"","",""],"t119":["Ruchome gniazdo CKM","Sztuczki",107,"Chmura ołowiu zmienia rozliczenie DS w grze.","Siła 15+, Kondycja 15+, biegłość w broni palnej pośredniej lub ciężkiej",0,"","",""],"t120":["Samuraj","Sztuczki",107,"Osełka, Dobycie i Zasłona. Uwzględnij wybrany rodzaj wyposażenia. +1 SIŁ lub ZRC.","Zręczność 13+",0,"","",""],"t121":["Siekierezada","Sztuczki",107,"[I] Podwójne dobycie i dodatkowe efekty przy walce dwoma przedmiotami. +1 SIŁ lub ZRC.","Siła 13+",0,"","",""],"t122":["Snajper","Sztuczki",107,"Stabilna trajektoria znosi wskazane utrudnienie. +1 ZRC lub MDR.","Zręczność 17+, Mądrość 15+",0,"","",""],"t123":["Szybkie palce","Sztuczki",107,"[B] Szybka wymiana zamiast zwykłego kosztu akcji. +1 ZRC.","Zręczność 15+",0,"","",""],"t124":["Szachista","Sztuczki",107,"Podczas Unikania zyskujesz +3 TT i nie prowokujesz ataków okazyjnych.","Inteligencja 15+",0,"","",""],"t125":["Szturmowiec","Sztuczki",107,"Szturm znosi wskazane utrudnienie przy KS w normalnym zasięgu.","Zręczność 15+, Siła 15+",0,"","",""],"t126":["Szybki Bill","Sztuczki",107,"Dodaj PB do Inicjatywy. [B] Bieganie. +1 ZRC lub KON.","Zręczność 15+, Kondycja 17+",0,"","",""],"t127":["Szkolenie w broni","Sztuczki",107,"Zaznacz biegłość w wybranej kategorii w zakładce Walka. +1 SIŁ lub ZRC.","",0,"","",""],"t128":["Szkolenie w ciężkim pancerzu","Sztuczki",107,"Wyszkolenie w ciężkim pancerzu. +1 SIŁ lub KON.","Siła 13+, wyszkolenie w średnim pancerzu",0,"","",""],"t129":["Szkolenie w średnim pancerzu","Sztuczki",108,"Wyszkolenie w średnim pancerzu. +1 SIŁ lub KON.","Siła 10+, wyszkolenie w lekkim pancerzu",0,"","",""],"t130":["Ucz się, ucz","Sztuczki",108,"Wybierz dwie umiejętności i zaznacz ich biegłość. +1 do wybranej cechy.","Inteligencja 10+",0,"","",""],"t131":["Ukryty cel","Sztuczki",108,"Pomiń osłonę ½ i ¾. Sprawdź też wyjątek od utrudnienia.","Mądrość 15+, biegłość w umiejętności Percepcja",0,"","",""],"t132":["Wrestler","Sztuczki",108,"Ułatwienie przeciw trzymanemu celowi. Dostępne Duszenie i Rzut na matę. +1 SIŁ.","Siła 15+",0,"","",""],"t133":["Złomiarz","Sztuczki",108,"Łatwiejsza wycena i szabrowanie z użyciem INT lub MDR. +1 INT lub MDR.","Inteligencja 13+, biegłość w umiejętności Śledztwo",0,"","",""],"p0":["Dwóch na jednego","Brutal",69,"+2 w zwarciu przeciw osobie zaatakowanej wręcz przez sojusznika, do końca tury.","",0,"Ganger","",""],"p1":["Ja i mój gang!","Brutal",69,"W Berserku wspierasz ataki sojuszników do 3 m przeciw wrogom, których widzisz.","",0,"Ganger","",""],"p2":["Jeden z nich","Brutal",69,"Zastraszanie z biegłością. Sprawdź zmianę, jeśli już ją masz.","",0,"Ganger","",""],"p3":["Odważny czy głupi","Brutal",69,"Niewrażliwość na Przerażenie i wsparcie sojuszników w promieniu 9 m.","",0,"Ganger","",""],"p4":["Nie do zdarcia","Brutal",69,"Krytyczne trafienie w ciebie staje się zwykłym.","",0,"Gladiator","",""],"p5":["Łyżeczka","Brutal",69,"Improwizowane przedmioty rozlicz według ich wagi z tabeli na s. 70.","",0,"Gladiator","",""],"p6":["Zew areny","Brutal",70,"Berserk chroni przed Przerażeniem i zapewnia doping.","",0,"Gladiator","",""],"p7":["Zawołajcie kolegów","Brutal",70,"Ułatwienie w zwarciu przy przynajmniej dwóch wrogach w promieniu 1,5 m.","",0,"Gladiator","",""],"p8":["Maszyna do zabijania","Brutal",70,"Dodatkowe możliwości w Berserku, w tym Promocja [B].","",0,"Najemnik","",""],"p9":["Reputacja","Brutal",70,"Ułatwienie we Wpływaniu przy negocjowaniu zapłaty.","",0,"Najemnik","",""],"p10":["Skuteczny cios","Brutal",70,"Wydaj kostkę Wściekłego ciosu na wybraną przewagę.","",0,"Najemnik","",""],"p11":["Kakofonia","Cwaniak",74,"Dezorientacja słyszących przeciwników.","",0,"Gwiazda","","[A]"],"p12":["Let’s rock!","Cwaniak",74,"Występ wspiera sojuszników. Premia zależy od wyniku z tabeli koncertu.","",0,"Gwiazda","","[A]"],"p13":["Stylówa","Cwaniak",74,"Korzyści społeczne z drogiego stroju i dodatków.","",0,"Gwiazda","",""],"p14":["Za garść gambli","Cwaniak",74,"Zarobek z koncertu według miejsca i wyniku występu.","",0,"Gwiazda","",""],"p15":["Amen","Cwaniak",75,"Po porażce dodaj 1k6 do testu cechy, ataku lub RO. Zachowaj nowy wynik.","",0,"Kaznodzieja Nowej Ery","long:cha",""],"p16":["Łaska Boża","Cwaniak",75,"Do 18 m, maks. tylu słuchaczy, ile poziomów Cwaniaka. +1k4 do ataków i RO do początku następnej tury.","",0,"Kaznodzieja Nowej Ery","","[B]"],"p17":["Mój Bóg kule nosi","Cwaniak",75,"Raz na turę dodaj obrażenia po spełnieniu warunku trafienia.","",0,"Kaznodzieja Nowej Ery","",""],"p18":["Tarcza wiary","Cwaniak",75,"Bez pancerza dodaj modyfikator CHA do TT.","",0,"Kaznodzieja Nowej Ery","",""],"p19":["Bezlitosny przywódca","Cwaniak",75,"Premie dla członków rodziny oznaczonych wspólnym symbolem.","",0,"Mafiozo","",""],"p20":["Renoma","Cwaniak",75,"Każde noszone 50 G w luksusach daje +1 do Wpływania.","",0,"Mafiozo","",""],"p21":["Moja prawa ręka","Cwaniak",75,"Zwerbuj pomocnika. Zasady jego tworzenia są na s. 76.","",0,"Mafiozo","",""],"p22":["Smakuje jak arszenik","Spec",80,"Odporność na obrażenia od kwasu i trucizny.","",0,"Chemik","",""],"p23":["Pirotechnika","Spec",80,"Dostęp do schematów Chemika, tabela na s. 80.","",0,"Chemik","",""],"p24":["Rusznikarstwo","Spec",81,"Dostęp do schematów Chemika, tabela na s. 81.","",0,"Chemik","",""],"p25":["Doktor Brain","Spec",81,"Efekt fabularny zwiększa INT o 4, maks. do 20.","",0,"Medyk","",""],"p26":["Krwawy anioł","Spec",81,"Mały medyk przywraca więcej PW.","",0,"Medyk","",""],"p27":["Łapiduch","Spec",81,"Próba reanimacji. Sprawdź limit czasu i ST z opisu.","",0,"Medyk","",""],"p28":["Farmacja","Spec",82,"Dostęp do schematów aptecznych z s. 82.","",0,"Medyk","",""],"p29":["Mechanika","Spec",82,"Dostęp do mechanicznych schematów z s. 82.","",0,"Monter","",""],"p30":["Hakerstwo","Spec",83,"Dostęp do schematów komputerowych i dronów z s. 83–84.","",0,"Monter","",""],"p31":["Serwisowanie","Spec",84,"Biegłość małego elektronika i schematy z s. 84.","",0,"Monter","",""],"p32":["Clint","Twardziel",88,"Raz na walkę ponów uprawniony test ataku. Sprawdź pozostałe premie.","",0,"Kowboj","fight:1",""],"p33":["Rewolwerowiec","Twardziel",88,"Zmienia koszt dobycia i zasady niezawodności w grze.","",0,"Kowboj","",""],"p34":["Zawsze w siodle","Twardziel",88,"Wierzchowiec i premie jeździeckie Kowboja.","",0,"Kowboj","",""],"p35":["Drzwi w drzwi","Twardziel",88,"Pojazd jako źródło dodatkowych akcji w starciu.","",0,"Wojownik autostrady","",""],"p36":["Kaskader","Twardziel",88,"Niestandardowe manewry kierowcy.","",0,"Wojownik autostrady","",""],"p37":["Pancerna fura","Twardziel",89,"Premia do TT powiązana z MDR kierowcy.","",0,"Wojownik autostrady","",""],"p38":["Jak dbasz, tak masz","Twardziel",89,"Zasady działania Żołnierza opisane na s. 89.","",0,"Żołnierz","","[B]"],"p39":["Rutyna","Twardziel",89,"Ułatwienie w walce w RO na ZRC i MDR.","",0,"Żołnierz","",""],"p40":["Trening w zbroi","Twardziel",89,"Pomiń utrudnienie od pancerza w Skradaniu i podnieś limit ZRC do TT o 1.","",0,"Żołnierz","",""],"p41":["Skrytka","Złodziej",93,"Ukrywanie przewożonego ładunku.","",0,"Kurier","",""],"p42":["Slang","Złodziej",93,"Łatwiejsze porozumienie z ludźmi miejscowego półświatka.","",0,"Kurier","",""],"p43":["Znajomości","Złodziej",93,"Sprawdź znajomość na podstawie testu CHA z tabeli na s. 93.","",0,"Kurier","",""],"p44":["A co mi tam!","Złodziej",93,"Ułatwienie w obronie m.in. przed chorobami i trucizną.","",0,"Szczur","",""],"p45":["Szary","Złodziej",94,"Wtopienie się w tłum i unikanie uwagi.","",0,"Szczur","",""],"p46":["Truciciel","Złodziej",94,"Dodatkowe możliwości małego chemika podczas odpoczynku.","",0,"Szczur","","[B]"],"p47":["Zwinność szczura","Złodziej",94,"Sprawniejsza wspinaczka i ruch.","",0,"Szczur","",""],"p48":["Jeden strzał","Złodziej",94,"Dodatkowe opcje Bolesnego ataku po spełnieniu wymagań.","",0,"Zabójca","",""],"p49":["Kamuflaż","Złodziej",94,"Maskowanie w wybranym otoczeniu.","",0,"Zabójca","",""],"p50":["Strzelec","Złodziej",94,"Sytuacyjne premie do testów dystansowych.","",0,"Zabójca","",""],"p51":["Bez tajemnic","Zwiadowca",98,"Rozpoznanie napotkanego mutanta lub potwora.","",0,"Łowca mutantów","","[A]"],"p52":["Mutant na śniadanie","Zwiadowca",98,"Przeciw mutantom i potworom dodaj PB do Inicjatywy.","",0,"Łowca mutantów","",""],"p53":["Pogromca","Zwiadowca",99,"Pozyskaj zmutowanego towarzysza. Statystyki na s. 99–100.","",0,"Łowca mutantów","",""],"p54":["Jeden z nas","Zwiadowca",100,"Rozpoznanie przez lokalnych stróżów prawa.","",0,"Sędzia","",""],"p55":["Rzuć broń i gleba!","Zwiadowca",100,"Próba wymuszenia posłuszeństwa głosem.","",0,"Sędzia","","[B]"],"p56":["Partner","Zwiadowca",100,"Wybierz zwierzę lub ucznia. Statystyki na s. 100–101.","",0,"Sędzia","",""],"p57":["Emiter EMP","Zwiadowca",101,"Specjalny zasób Zwiadowcy przeciw maszynom.","",0,"Zabójca maszyn","",""],"p58":["Empiryk","Zwiadowca",101,"Po trafieniu przez maszynę dodaj PB do TT przeciw temu atakowi.","",0,"Zabójca maszyn","","[R]"],"p59":["Słaby punkt","Zwiadowca",101,"Rozpoznaj słabość przeciwnika mechanicznego.","",0,"Zabójca maszyn","","[A]"],"oas1":["Nówka sztuka","Pochodzenie",60,"Na starcie weź z bunkra jeden przedmiot o wartości do 100 gambli.","Asgard",0,"","",""],"oas2":["Przedwojenna edukacja","Pochodzenie",60,"Masz Ułatwienie w testach INT o świecie sprzed wojny z Molochem. Wybierz jeden zestaw narzędzi i zaznacz w nim biegłość.","Asgard",0,"","",""],"oas3":["Nano-Tech","Pochodzenie",60,"Zyskujesz biegłość w narzędziach małego elektronika i Ułatwienie przy budowie oraz naprawie elektroniki.","Asgard",0,"","",""],"ocp1":["Dieta cud","Pochodzenie",60,"Na dzień wystarczą ci 1 l wody i 250 g żywności. Środki lecznicze przywracają podwójne PW. Masz biegłość w narzędziach małego kucharza.","Człowiek pustyni",0,"","",""],"ocp2":["Duch pustyni","Pochodzenie",60,"Na pustyni i piaszczystym terenie masz Ułatwienie do Skradania się (ZRC) oraz Survivalu (MĄD).","Człowiek pustyni",0,"","",""],"ocp3":["Polegam tylko na sobie","Pochodzenie",60,"Masz biegłość w narzędziach małego kowala. Własnoręcznie wykonany oręż daje ci +1 do testów ataku i obrażeń. Premia nie dotyczy broni palnej.","Człowiek pustyni",0,"","",""],"ode1":["Siódme poty","Pochodzenie",61,"Masz biegłość w Pojazdach. Prowadzony przez ciebie pojazd zyskuje 50% szybkości.","Detroit",0,"","",""],"ode2":["Jeśli ma silnik, to ruszy","Pochodzenie",61,"Masz biegłość w narzędziach małego mechanika i Ułatwienie przy budowie lub naprawie pojazdów mechanicznych.","Detroit",0,"","",""],"ode3":["Ale jazda!","Pochodzenie",61,"Przy strzelaniu z jadącego pojazdu, z wierzchowca lub w trakcie spadania pomijasz Utrudnienie wynikające z niestabilnego podłoża.","Detroit",0,"","",""],"ofa1":["Górnik z dziada pradziada","Pochodzenie",61,"Masz Ułatwienie do Atletyki (SIŁ) i dwukrotnie większy udźwig.","Federacja Appalachów",0,"","",""],"ofa2":["Wychuchana spluwa","Pochodzenie",61,"Wybrany egzemplarz broni palnej nie zacina się w grze. Wybór można zmienić podczas Długiego odpoczynku. Masz biegłość w narzędziach małego rusznikarza.","Federacja Appalachów",0,"","",""],"ofa3":["Szlachetne urodzenie","Pochodzenie",61,"Wybierz dwie biegłości spośród Historii, Oszustwa, Perswazji i Zastraszania.","Federacja Appalachów",0,"","",""],"omi1":["Człowiek-aligator","Pochodzenie",62,"Twoja szybkość pływania jest równa bazowej Szybkości.","Miami",0,"","",""],"omi2":["Ja już swoje odchorowałem","Pochodzenie",62,"Masz Ułatwienie w rzutach obronnych na KON.","Miami",0,"","",""],"omi3":["Włóczykij","Pochodzenie",62,"Bagna i rozległe piaski nie stanowią dla ciebie trudnego terenu. Masz biegłość w narzędziach małego kartografa.","Miami",0,"","",""],"o62":["Coś mi tu śmierdzi","Pochodzenie",62,"Automatycznie wyczuwasz mutantów w promieniu 9 m, nawet poza zasięgiem wzroku. Wskazanie konkretnej istoty wymaga testu Percepcji o ST 15.","Missisipi",0,"","",""],"oms2":["Kwas w żyłach","Pochodzenie",62,"Masz Ułatwienie w rzutach obronnych przed działaniem trucizn oraz kwasów.","Missisipi",0,"","",""],"oms3":["Chodźmy, na pewno już utonął","Pochodzenie",62,"Wstrzymujesz oddech na liczbę minut równą 2 × modyfikator KON. Masz Ułatwienie do Atletyki (SIŁ) podczas pływania.","Missisipi",0,"","",""],"ony1":["Edukacja","Pochodzenie",63,"Wybierz dwie biegłości spośród Przyrody, Medycyny, Historii, Techniki i dowolnego zestawu narzędzi.","Nowy Jork",0,"","",""],"ony2":["Gambling we krwi","Pochodzenie",63,"Gambling cię nie męczy. Dostępność towarów wzrasta dla ciebie o 5%.","Nowy Jork",0,"","",""],"ony3":["Czas patriotów","Pochodzenie",63,"Dodaj +5 do jednego testu cechy lub rzutu obronnego. Użycie wraca po Długim odpoczynku.","Nowy Jork",0,"","long:1",""],"ohg1":["Urodzony morderca","Pochodzenie",63,"Każdą kość obrażeń, na której wypadło 1, możesz jednokrotnie przerzucić.","Południowa Hegemonia",0,"","",""],"ohg2":["Wiesz, zjadłem własnego psa","Pochodzenie",63,"Masz biegłość i Ułatwienie w Zastraszaniu oraz biegłość w narzędziach małego rzeźnika.","Południowa Hegemonia",0,"","",""],"ohg3":["Zawzięty sukinkot","Pochodzenie",63,"Gdy spadniesz do 0 PW, na początku swojej następnej tury przed rzutem przeciw śmierci możesz wstać z 1 PW i rozegrać turę normalnie. Użycie wraca po Długim odpoczynku.","Południowa Hegemonia",0,"","long:1",""],"opo1":["Na symulatorach to działało","Pochodzenie",64,"Wybierz dwie biegłości spośród Pojazdów, Techniki, narzędzi małego mechanika i narzędzi małego elektronika.","Posterunek",0,"","",""],"opo2":["Hi-Tech","Pochodzenie",64,"Masz Ułatwienie w testach cech przy obsłudze urządzeń elektronicznych.","Posterunek",0,"","",""],"opo3":["Moloch? Coś słyszałem","Pochodzenie",64,"Masz Ułatwienie w testach INT o maszynach Molocha oraz w rzutach obronnych przeciw ich zdolnościom i atakom obszarowym.","Posterunek",0,"","",""],"osl1":["Cholerny kaznodzieja","Pochodzenie",64,"Masz biegłość w Perswazji i Ułatwienie przy nawracaniu na swoją wiarę. Ułatwienie obejmuje też Wpływanie na współwyznawców.","Salt Lake City",0,"","",""],"osl2":["Przed wojną wszystko było lepsze","Pochodzenie",64,"Masz biegłość w Historii i Medycynie oraz Ułatwienie w testach wiedzy o przedwojennych czasach.","Salt Lake City",0,"","",""],"osl3":["Wierzę","Pochodzenie",64,"Wymyśl poręczny drobiazg wart do 5 gambli. MG wprowadza go do gry, aby twoja postać mogła go znaleźć. Użycie wraca po Długim odpoczynku.","Salt Lake City",0,"","long:1",""],"otx1":["Człowiek zwany koniem","Pochodzenie",65,"Wybierz dwie biegłości spośród Atletyki, Tresury i Medycyny.","Teksas",0,"","",""],"otx2":["Doktor Quinn","Pochodzenie",65,"Masz biegłość w Medycynie i Ułatwienie w jej testach.","Teksas",0,"","",""],"otx3":["Zdrowa okolica","Pochodzenie",65,"Masz biegłość oraz Ułatwienie w rzutach obronnych na KON.","Teksas",0,"","",""],"ove1":["Hazardzista","Pochodzenie",65,"Zyskujesz biegłość w Zwinnych dłoniach i Oszustwie.","Vegas",0,"","",""],"ove2":["Telepata","Pochodzenie",65,"Masz biegłość w Intuicji i Ułatwienie w jej testach opartych na Mądrości.","Vegas",0,"","",""],"ove3":["Fart","Pochodzenie",65,"Po naturalnej 1 w teście ataku, cechy lub rzucie obronnym przerzuć k20. Drugi wynik obowiązuje. Użycie wraca po Krótkim odpoczynku.","Vegas",0,"","short:1",""]},nsFxMap={"k25":"charge","k27":"paranoia","k49":"half","k58":"saves","k76":"step","k78":"sport","k79":"senses","t105":"stand","t111":"instinct","t126":"bill","t128":"ciezki","t129":"sredni","p40":"armor","ode1":"prof_pojazdy","ofa1":"miner","omi1":"alligator","omi2":"con_adv","oms3":"swimmer","ohg2":"prof_zastraszanie|fear_adv","osl1":"prof_perswazja","osl2":"prof_historia|prof_medycyna","otx2":"prof_medycyna|med_adv","otx3":"con_prof|con_adv","ove1":"prof_zwinne_dlonie|prof_oszustwo","ove2":"prof_intuicja|intuition_adv"};
+var nsOriginAliases={"Asgard":"","Człowiek pustyni":"pustynia ludzie pustyni","Detroit":"","Federacja Appalachów":"appalachy federacja appalachow","Miami":"","Missisipi":"mississippi missisippi mississipi","Nowy Jork":"new york nyc ny nj","Południowa Hegemonia":"hegemonia poludniowa hegemony","Posterunek":"","Salt Lake City":"slc","Teksas":"texas","Vegas":"las vegas new vegas nowe vegas"};
+var nsBookFields=["sheet_mode","book_id","book_group","book_find","poziom","premia_bieglosci","npc_pb","klasa_profesja","pochodzenie"].concat(NS_ABILITIES);
 NS_SKILLS.forEach(function(s){nsBookFields.push(s.name+"_prof",s.name+"_spec");});
 NS_ABILITIES.forEach(function(k){nsBookFields.push("npc_"+k);});
 function nsLimit(str,v){
@@ -4131,11 +4194,21 @@ function nsLimit(str,v){
  ["sila","zrecznosc","kondycja","inteligencja","madrosc","charyzma"].forEach(function(k,i){val[["str","dex","con","int","wis","cha"][i]]=nsAbilityMod(v[k]||10);});
  return {reset:a[0]||"none",max:Math.max(0,val[a[1]]||0)};
 }
+function nsOriginName(raw){
+ var q=nsPlain(raw).replace(/\s+/g," ");
+ if(!q)return "";
+ return Object.keys(nsOriginAliases).filter(function(n){
+  var alias=nsOriginAliases[n];
+  return nsPlain(n)===q || !!alias&&(" "+alias+" ").indexOf(" "+q+" ")>=0;
+ })[0]||"";
+}
 function nsLearn(v,act){
  var npc=v.sheet_mode==="statblock",q=act==="choose"?"":nsPlain(v.book_find),group=act==="choose"?"all":v.book_group||"all",o={};
+ var region=nsOriginName(q);
  var ids=Object.keys(nsLibrary).filter(function(k){
   var e=nsLibrary[k];
-  return (group==="all"||group===e[1]||group==="jobs"&&e[6]||group==="core"&&k[0]==="k")&&nsPlain([e[0],e[1],e[6]].join(" ")).indexOf(q)>=0;
+  return (group==="all"||group===e[1]||group==="jobs"&&e[6]||group==="core"&&k[0]==="k")&&
+   (e[1]==="Pochodzenie"&&region?e[4]===region:nsPlain([e[0],e[1],e[6],e[1]==="Pochodzenie"?e[4]+" "+(k==="o62"?"mutant mutanci":""):""].join(" ")).indexOf(q)>=0);
  });
  ids.sort(function(a,b){var x=nsLibrary[a],y=nsLibrary[b];return (x[1]===y[1]&&x[5]!==y[5]&&!x[6]&&!y[6])?x[5]-y[5]:nsPlain(x[0])<nsPlain(y[0])?-1:1;});
  var ix=ids.indexOf(v.book_id||"s0");
@@ -4146,17 +4219,29 @@ function nsLearn(v,act){
  if(!ids.length)return {o:Object.assign(o,{book_title:"Brak wyników",book_hint:"Sprawdź grupę lub wyczyść nazwę.",book_note:"\u200b",book_kind:"none",book_id:"empty"})};
  var id=ids[ix],e=nsLibrary[id],skill=id[0]==="s"?NS_SKILLS[Number(id.slice(1))]:null;
  var u=npc?{max:0,reset:"none"}:nsLimit(e[7],v);
- var source=e[1]+(e[6]?" / "+e[6]:"")+(e[5]?" · poz. "+e[5]:"")+" · s. "+e[2];
- var hints=[source];if(e[4])hints.push("Wymaga · "+e[4]);
+ var source=(e[1]==="Pochodzenie"?"Pochodzenie · "+e[4]:e[1])+(e[6]?" / "+e[6]:"")+(e[5]?" · poz. "+e[5]:"")+" · s. "+e[2];
+ var hints=[source];if(e[4]&&e[1]!=="Pochodzenie")hints.push("Wymaga · "+e[4]);
  if(!npc&&e[5]>nsInt(v.poziom||1))hints.push("Ponad obecnym poziomem");
  if(!npc&&e[7])hints.push("Pula "+u.max+" · "+nsRecoveryLabel(u.reset));
  if(!npc&&nsFxMap[id])hints.push("Automatyczna premia");
+ if(!npc&&e[1]==="Pochodzenie"&&nsOriginName(v.pochodzenie)&&e[4]!==nsOriginName(v.pochodzenie))hints.push("Inne pochodzenie niż na karcie");
  if(skill)hints.push(npc?"Premia z cechy NPC i PB przy dodaniu":nsChecked(v[skill.name+"_spec"])?"Masz specjalizację":nsChecked(v[skill.name+"_prof"])?"Masz biegłość":"Bez biegłości");
  if(npc&&!skill)hints.push("Limity NPC wpisz indywidualnie");
  o.book_id=id;o.book_title=(ix+1)+" / "+ids.length+"   ·   "+e[0]+(e[8]?" "+e[8]:"");
  o.book_hint=hints.join("   ·   ");o.book_note=e[3];o.book_kind=skill?"skill":"feat";
  return {o:o,id:id,e:e,skill:skill,u:u,npc:npc,desc:(e[8]?e[8]+" ":"")+e[3]+" ("+source+")"};
 }
+on("clicked:book_origin",function(){
+ getAttrs(nsBookFields,function(v){
+  if(v.sheet_mode==="statblock")return;
+  var region=nsOriginName(v.pochodzenie);
+  v.book_group="Pochodzenie";v.book_find=region;
+  var o=nsLearn(v,"find").o;
+  o.book_group=v.book_group;o.book_find=region;
+  o.book_msg=region?"Wybierz zdolność strzałkami. Wybory biegłości i zmiany cech wpisz osobno.":"Wpisz region w zakładce Postać lub wyszukaj go tutaj. Pokazano wszystkie pochodzenia.";
+  setAttrs(o,{silent:true});
+ });
+});
 function nsBook(act){getAttrs(nsBookFields,function(v){setAttrs(nsLearn(v,act).o,{silent:true});});}
 on("change:book_find change:book_group",function(){nsBook("find");});
 on("change:book_id",function(){nsBook("choose");});
@@ -4202,6 +4287,7 @@ function nsAddBook(kind){
    }
    o[p+"nazwa"]=e[0];o[p+"opis"]=z.desc;o[p+"link"]=z.id;o[p+"odnowienie"]=z.u.reset;
    o[p+"max"]=z.u.max;o[p+"akt"]=z.u.max;o[p+"auto"]=e[7]||nsFxMap[z.id]?"1":"0";
+   if(e[1]==="Pochodzenie")return msg(e[0]+" → Walka · Zdolności i Sztuczki. "+(nsFxMap[z.id]?"Stała premia aktywna. ":"")+(e[7]?"Licznik aktywny. ":"")+"Cechy, wybory i zestawy narzędzi uzupełnij osobno.",nsEffects);
    msg(e[0]+" → Walka · Zdolności i Sztuczki. "+(nsFxMap[z.id]?"Stała premia aktywna. ":"")+(e[7]?"Limit aktualizowany przez kartę. ":"")+"Wybory i wzrost cech wpisz ręcznie.",nsEffects);
   });
  });
@@ -4215,7 +4301,7 @@ function nsEffects(){
    rows.forEach(function(p){
     var id=d[p+"link"],e=nsLibrary[id];
     if(!Array.isArray(e)||!nsChecked(d[p+"auto"]))return;
-    if(nsFxMap[id])effects.push(nsFxMap[id]);
+    if(nsFxMap[id])nsFxMap[id].split("|").forEach(function(f){if(effects.indexOf(f)<0)effects.push(f);});
     if(e[7]){
      var mx=nsLimit(e[7],v).max,old=nsInt(d[p+"max"]);
      if(mx!==old){out[p+"max"]=mx;out[p+"akt"]=nsClamp(nsInt(d[p+"akt"])+mx-old,0,mx);}
@@ -4223,7 +4309,7 @@ function nsEffects(){
    });
    var key=effects.sort().join("|");
    if(key!==(v.book_effects||""))out.book_effects=key;
-   if(Object.keys(out).length)setAttrs(out,{silent:true},nsUpdateCore);
+   if(Object.keys(out).length)setAttrs(out,{silent:true},nsFx(v,"miner")!==(effects.indexOf("miner")>=0)?nsUpdateEncumbrance:nsUpdateCore);
   });
  });
 }
@@ -4274,7 +4360,7 @@ function nsMigrateSheet() {
   getAttrs(names, function (values) {
     var selectedMode = values.sheet_mode === "statblock" ? "statblock" : "player";
     var updates = {
-      sheet_version: "6.0.0-beta.9",
+      sheet_version: "6.0.0-beta.10",
       sheet_mode: selectedMode,
       sheet_mode_state: selectedMode
     };
@@ -4360,7 +4446,7 @@ function nsMigrateNpcSections(done) {
 
 on("sheet:opened", function () { nsMigrateNpcSections(nsMigrateSheet); });
 
-// 6.0.0-beta.9 — panel sesji
+// 6.0.0-beta.10 — panel sesji
 on("clicked:tab_battle", function(){ nsSetTab("battle"); });
 on("clicked:tab_health clicked:open_death", function(){ nsSetTab("health"); });
 on("clicked:kit_toggle",function(){ getAttrs(["kit_edit"],function(v){setAttrs({kit_edit:nsChecked(v.kit_edit)?"0":"1"});});});
